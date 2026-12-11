@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tallybird — UI screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!--
+  Tallybird UI screens for the case study.
+  - Every screen is a 1200 x 800 .stage: a soft gradient with the app window (.frame) floating on it.
+    The app keeps its own 1200 x 800 layout and is zoomed to --app-zoom. Edit the copy right in the HTML.
+  - Colours, font and sizes live in :root below. Change them once, every screen follows.
+  - Before / after pairs use the same frame and the same layout grid, so the slider lines up.
+    The "before" screens are rebuilt from memory of the old app: swap in real screenshots if you have them.
+  - Export: open this file with #screen-id on the end (e.g. tallybird-screens.html#hero).
+    Only that frame shows, at its exact size, top-left. Then DevTools > right-click the .stage >
+    "Capture node screenshot".
+-->
+<style>
+@font-face { font-family: "Google Sans"; src: url("../../Fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf") format("truetype"); font-weight: 300 800; }
+:root {
+    --w: 1200px; --h: 800px;
+    --font: "Google Sans", system-ui, sans-serif;
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --ink: #14161a;
+    --ink-2: #3d424b;
+    --muted: #6b7280;
+    --line: #e6e7eb;
+    --field: #c9ced8;
+    --accent: #2f5bea;  --accent-soft: #eef2fe;
+    --ok: #1a8d4f;      --ok-soft: #e3f4ea;
+    --must: #c2410c;    --must-soft: #fff1e8;
+    --r: 14px; --r-sm: 10px;
+    /* the old app */
+    --old-bg: #eef0f2; --old-head: #5b6b7f; --old-faint: #b8bec8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ---------- the sheet around the screens (not part of the exports) ---------- */
+body { background: #dcdde1; font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.sheet-head { max-width: var(--w); margin: 40px auto 8px; font-size: 14px; color: #555; line-height: 1.6; }
+.sheet-head h1 { font-size: 20px; font-weight: 500; color: var(--ink); }
+.board { width: var(--w); margin: 48px auto; }
+.board-label { display: flex; gap: 12px; align-items: baseline; margin-bottom: 10px; font-size: 13px; color: #555; }
+.board-label b { color: var(--ink); font-weight: 500; }
+.board-label a { color: inherit; margin-left: auto; }
+.tag { padding: 1px 8px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 11px; }
+.tag.opt { background: #888; } .tag.old { background: #a3a9b3; }
+body:has(.board:target) { background: #0d1a52; }
+body:has(.board:target) :is(.sheet-head, .board:not(:target), .board-label) { display: none; }
+.board:target { margin: 0; }
+
+/* ---------- shared building blocks (new app) ---------- */
+.frame { width: var(--w); height: var(--h); overflow: hidden; background: var(--bg); font-size: 14px; line-height: 1.45; display: grid; grid-template-rows: 60px 1fr; }
+.top { display: flex; align-items: center; gap: 20px; padding: 0 28px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.logo { font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
+.top .sub { font-size: 13px; }
+.top .right { margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+.av { width: 32px; height: 32px; border-radius: 50%; background: #d9dde4; display: inline-grid; place-items: center; font-size: 12px; font-weight: 500; color: var(--ink-2); }
+.body { display: grid; grid-template-columns: 280px 1fr; min-height: 0; }
+.side { background: var(--panel); border-right: 1px solid var(--line); padding: 20px 14px; display: grid; align-content: start; gap: 2px; font-size: 14px; }
+.nav { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r-sm); color: var(--ink-2); }
+.nav .amt { margin-left: auto; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.nav.open { color: var(--ink); font-weight: 500; }
+.nav.child { padding-left: 34px; font-size: 13.5px; }
+.nav.here { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.nav.here .amt { color: var(--accent); }
+.nav .ic { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #c9ced8; flex: none; }
+.nav .ic.done { background: var(--ok); border-color: var(--ok); }
+.nav .ic.now { border-color: var(--accent); border-width: 5px; }
+.content { padding: 32px 48px; display: grid; align-content: start; gap: 22px; min-height: 0; overflow: hidden; }
+.crumb { font-size: 13px; color: var(--muted); }
+.h { font-size: 26px; font-weight: 500; letter-spacing: -.015em; }
+.h2 { font-size: 16px; font-weight: 500; }
+.sub { font-size: 13px; color: var(--muted); }
+.row { display: flex; gap: 12px; align-items: center; }
+.between { justify-content: space-between; }
+.stack { display: grid; gap: 10px; align-content: start; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; }
+.choice { border: 1.5px solid var(--line); border-radius: var(--r); padding: 16px 18px; background: var(--panel); display: grid; gap: 6px; align-content: start; }
+.choice.sel { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.radio { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--field); flex: none; }
+.choice.sel .radio { border: 5px solid var(--accent); }
+.field { display: grid; gap: 6px; }
+.field > span { font-size: 13px; color: var(--ink-2); }
+.input { height: 46px; border: 1.5px solid var(--field); border-radius: var(--r-sm); background: #fff; display: flex; align-items: center; padding: 0 14px; font-size: 15px; }
+.note { display: flex; gap: 10px; align-items: center; padding: 12px 16px; border-radius: var(--r-sm); background: var(--ok-soft); color: #145c36; font-size: 13.5px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 24px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; font-size: 12px; background: #eef0f3; color: var(--ink-2); }
+.pill.must { background: var(--must-soft); color: var(--must); }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.stepper div { display: grid; gap: 8px; font-size: 13px; color: var(--muted); }
+.stepper div::before { content: ""; height: 4px; border-radius: 2px; background: var(--line); }
+.stepper .done::before { background: var(--ok); }
+.stepper .now { color: var(--ink); font-weight: 500; }
+.stepper .now::before { background: var(--accent); }
+.money { font-variant-numeric: tabular-nums; }
+
+/* ---------- the old app (before screens) ---------- */
+.frame.old { background: var(--old-bg); font-size: 13px; }
+.old .top { background: var(--old-head); color: #fff; border: 0; }
+.old .top .sub, .old .top .right { color: #d5dbe3; }
+.old .side { background: #fafbfc; font-size: 13px; }
+.old .nav { color: #6b7280; padding: 9px 12px; }
+.old .content { gap: 16px; }
+.old .input { border: 1px solid #e3e6eb; height: 36px; font-size: 13px; color: var(--old-faint); }
+.old .field > span { font-size: 11px; color: var(--old-faint); }
+.old .card { border-radius: 4px; }
+.old .btn { background: #a9bce8; height: 34px; font-size: 12px; border-radius: 4px; padding: 0 16px; }
+/* flat fills only, never gradients */
+.illo { border-radius: 8px; height: 340px; display: grid; place-items: center; background: #f6efe4; }
+.illo svg { width: 78%; height: auto; }
+/* ---------- the stage: each screen floats on a soft gradient, like a slide ----------
+   The app keeps its 1200 x 800 layout inside and is zoomed down to sit on the stage,
+   so before/after pairs still line up exactly. Export the .stage, not the .frame. */
+:root {
+    --stage-w: 1200px; --stage-h: 800px;
+    --app-zoom: .8;
+    --mono: "Google Sans Code", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --stage-bg:
+        radial-gradient(110% 80% at 8% 0%, #eef2ff 0%, rgba(238, 242, 255, 0) 55%),
+        radial-gradient(80% 70% at 92% 22%, #9db2f7 0%, rgba(157, 178, 247, 0) 60%),
+        radial-gradient(120% 90% at 100% 100%, #0b1650 0%, rgba(11, 22, 80, 0) 62%),
+        linear-gradient(165deg, #cfd9fc 0%, #7f98ec 42%, #2f4cc4 74%, #0d1a52 100%);
+}
+.stage {
+    position: relative;
+    width: var(--stage-w);
+    height: var(--stage-h);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: var(--stage-bg);
+}
+/* a little film grain so the gradient doesn't band */
+.stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .18;
+    mix-blend-mode: overlay;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+}
+.stage > .frame {
+    zoom: var(--app-zoom);
+    border-radius: 40px;
+    /* soft, never harsh: a wide faint lift plus a whisper of contact shadow */
+    box-shadow: 0 30px 70px rgba(8, 18, 70, .13), 0 2px 8px rgba(8, 18, 70, .05);
+    position: relative;
+    margin-top: 12px;
+}
+.st {
+    position: absolute;
+    z-index: 1;
+    font-family: var(--font);
+    font-size: 12px;
+    letter-spacing: .01em;
+}
+.st-kick { top: 30px; left: 40px; color: rgba(20, 30, 70, .6); }
+/* bottom labels are off: in the case study the slider puts its own Before / After tags in those corners */
+.st-brand, .st-num { display: none; }
+.st-brand { bottom: 28px; left: 40px; color: rgba(255, 255, 255, .85); }
+.st-num { bottom: 28px; right: 40px; color: rgba(255, 255, 255, .6); }
+
+/* ---------- squircles everywhere: bigger radii, smooth corners ----------
+   Browsers without corner-shape keep plain rounded corners. Dots, avatars and
+   radio buttons stay true circles. */
+@supports (corner-shape: squircle) {
+    :root { --r: 26px; --r-sm: 18px; }
+    .frame *, .stage > .frame, .tag { corner-shape: squircle; }
+    .stage > .frame { border-radius: 64px; }
+    .old .card, .old .btn, .old .input { border-radius: 10px; }
+    .illo { border-radius: 18px; }
+    :is(.av, .radio, .nav .ic) { corner-shape: round; }
+}
+</style>
+</head>
+<body>
+
+<header class="sheet-head">
+    <h1>Tallybird — UI screens</h1>
+    <p>The hero, three before/after pairs for the sliders, review and submit, and tax planning. Edit text in place. Add #id to the URL to export one screen, e.g. <code>#hero</code>.</p>
+</header>
+
+<!-- ============ 1. Hero ============ -->
+<section class="board" id="hero">
+    <div class="board-label"><span class="tag">Must</span><b>1 · Hero: the redesigned filing screen</b> Top of the page + home card (replaces tb-cover.svg)<a href="#hero">export ↗</a></div>
+    <div class="stage">
+    <span class="st st-kick">Filing · UK property</span><span class="st st-brand">Tallybird</span><span class="st st-num">01 / 09</span>
+    <div class="frame">
+        <div class="top"><span class="logo">tallybird</span><span class="sub">Tax year 2021–22</span><div class="right">Saved 2 min ago<span class="av">RP</span></div></div>
+        <div class="body">
+            <nav class="side">
+                <div class="nav"><span class="ic done"></span>Personal info</div>
+                <div class="nav open"><span class="ic now"></span>Income<span class="amt money">£60,440</span></div>
+                <div class="nav child">Employment<span class="amt money">£42,300</span></div>
+                <div class="nav child here">UK property<span class="amt money">£14,400</span></div>
+                <div class="nav child">Self-employment<span class="amt">—</span></div>
+                <div class="nav child">Savings &amp; dividends<span class="amt money">£640</span></div>
+                <div class="nav child">Capital gains<span class="amt money">£3,100</span></div>
+                <div class="nav"><span class="ic"></span>Reliefs</div>
+                <div class="nav"><span class="ic"></span>Tax paid</div>
+                <div class="nav"><span class="ic"></span>Review &amp; submit</div>
+            </nav>
+            <main class="content">
+                <span class="crumb">Income / UK property</span>
+                <div class="h">How do you let this property?</div>
+                <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:12px;">
+                    <div class="choice sel"><div class="row"><span class="radio"></span><b style="font-weight:500">Standard let</b></div><span class="sub">You rent the whole place to tenants</span></div>
+                    <div class="choice"><div class="row"><span class="radio"></span><b style="font-weight:500">Rent a Room</b></div><span class="sub">You rent a room in the home you live in</span></div>
+                    <div class="choice"><div class="row"><span class="radio"></span><b style="font-weight:500">Furnished holiday let</b></div><span class="sub">Short stays, available 210+ days a year</span></div>
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+                    <label class="field"><span>Rent received this year</span><div class="input money">£ 14,400</div></label>
+                    <label class="field"><span>Your share of ownership</span><div class="input">100%</div></label>
+                </div>
+                <label class="field"><span>Address</span><div class="input">14 Elm Grove, Bristol BS6 5AB</div></label>
+                <div class="note"><b>✓</b>Property allowance checked: you can deduct expenses or claim £1,000 tax-free</div>
+                <div class="row between" style="margin-top:6px;"><span class="sub">Step 1 of 4 · Income</span><span class="btn">Save &amp; continue</span></div>
+            </main>
+        </div>
+    </div>
+    </div>
+</section>
+
+<!-- ============ 2. Moment 1: "Where am I?" ============ -->
+<section class="board" id="m1-before">
+    <div class="board-label"><span class="tag old">Before</span><b>2a · Moment 1, "Where am I?" (old)</b> "The fixes", slider 1, left side<a href="#m1-before">export ↗</a></div>
+    <div class="stage">
+    <span class="st st-kick">Before · Where am I?</span><span class="st st-brand">Tallybird</span><span class="st st-num">02 / 09</span>
+    <div class="frame old">
+        <div class="top"><span class="logo">tallybird</span><span class="sub">Dashboard · Returns · Documents · Help</span><div class="right"><span class="av">RP</span></div></div>
+        <div class="body">
+            <nav class="side">
+                <div class="nav">Personal info</div>
+                <div class="nav">Income</div>
+                <div class="nav">Reliefs</div>
+                <div class="nav">Tax paid</div>
+                <div class="nav">Documents</div>
+                <div class="nav">Income summary</div>
+                <div class="nav">Review</div>
+            </nav>
+            <main class="content">
+                <div style="font-size:18px; color:#6b7280;">Property details</div>
+                <label class="field"><span>Property type</span><div class="input">Select…</div></label>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+                    <label class="field"><span>Rental income</span><div class="input"></div></label>
+                    <label class="field"><span>Ownership %</span><div class="input"></div></label>
+                </div>
+                <label class="field"><span>Address line 1</span><div class="input"></div></label>
+                <label class="field"><span>Address line 2</span><div class="input"></div></label>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+                    <label class="field"><span>City</span><div class="input"></div></label>
+                    <label class="field"><span>Postcode</span><div class="input"></div></label>
+                </div>
+                <div class="row" style="justify-content:flex-end;"><span class="btn">Next</span></div>
+            </main>
+        </div>
+    </div>
+    </div>
+</section>
+<section class="board" id="m1-after">
+    <div class="board-label"><span class="tag">After</span><b>2b · Moment 1, "Where am I?" (new)</b> "The fixes", slider 1, right side<a href="#m1-after">export ↗</a></div>
+    <div class="stage">
+    <span class="st st-kick">After · Where am I?</span><span class="st st-brand">Tallybird</span><span class="st st-num">03 / 09</span>
+    <div class="frame">
+        <div class="top"><span class="logo">tallybird</span><span class="sub">Tax year 2021–22</span><div class="right">Saved just now<span class="av">RP</span></div></div>
+        <div class="body">
+            <nav class="side">
+                <div class="nav"><span class="ic done"></span>Personal info</div>
+                <div class="nav open"><span class="ic now"></span>Income<span class="amt money">£60,440</span></div>
+                <div class="nav child">Employment<span class="amt money">£42,300</span></div>
+                <div class="nav child here">UK property<span class="amt money">£14,400</span></div>
+                <div class="nav child">Self-employment<span class="amt">—</span></div>
+                <div class="nav child">Savings &amp; dividends<span class="amt money">£640</span></div>
+                <div class="nav child">Capital gains<span class="amt money">£3,100</span></div>
+                <div class="nav"><span class="ic"></span>Reliefs</div>
+                <div class="nav"><span class="ic"></span>Tax paid</div>
+                <div class="nav"><span class="ic"></span>Review &amp; submit</div>
+            </nav>
+            <main class="content">
+                <span class="crumb">Income / UK property · 2 of 5 income types done</span>
+                <div class="h">Your rental property</div>
+                <div class="row" style="gap:8px;"><span class="sub">Type</span><span class="pill" style="background:var(--accent-soft); color:var(--accent);">Standard let</span><span class="sub">· change</span></div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+                    <label class="field"><span>Rent received this year</span><div class="input money">£ 14,400</div></label>
+                    <label class="field"><span>Your share of ownership</span><div class="input">100% <span class="sub" style="margin-left:8px;">pre-filled</span></div></label>
+                </div>
+                <label class="field"><span>Address</span><div class="input">14 Elm Grove, Bristol BS6 5AB</div></label>
+                <label class="field"><span>Expenses</span><div class="input"><span class="sub" style="font-size:15px;">Use the £1,000 property allowance instead</span><span class="pill ok" style="margin-left:auto;">better for you</span></div></label>
+                <div class="row between" style="margin-top:6px;"><span class="sub">Next: Self-employment</span><span class="btn">Save &amp; continue</span></div>
+            </main>
+        </div>
+    </div>
+    </div>
+</section>
+
+<!-- ============ 3. Moment 2: "I thought I was done" ============ -->
+<section class="board" id="m2-before">
+    <div class="board-label"><span class="tag old">Before</span><b>3a · Moment 2, "I thought I was done" (old)</b> "The fixes", slider 2, left side<a href="#m2-before">export ↗</a></div>
+    <div class="stage">
+    <span class="st st-kick">Before · I thought I was done</span><span class="st st-brand">Tallybird</span><span class="st st-num">04 / 09</span>
+    <div class="frame old">
+        <div class="top"><span class="logo">tallybird</span><span class="sub">Dashboard · Returns · Documents · Help</span><div class="right"><span class="av">RP</span></div></div>
+        <div class="body">
+            <nav class="side">
+                <div class="nav">Personal info</div><div class="nav">Income</div><div class="nav">Reliefs</div><div class="nav">Tax paid</div><div class="nav">Documents</div><div class="nav">Income summary</div><div class="nav">Review</div>
+            </nav>
+            <main class="content">
+                <div style="font-size:18px; color:#6b7280;">Your income</div>
+                <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:14px;">
+                    <div class="card stack"><b style="font-weight:500">Employment</b><span class="sub">Add details</span></div>
+                    <div class="card stack"><b style="font-weight:500">Self-employment</b><span class="sub">Add details</span></div>
+                    <div class="card stack"><b style="font-weight:500">UK property</b><span class="sub">Add details</span></div>
+                    <div class="card stack"><b style="font-weight:500">Savings</b><span class="sub">Add details</span></div>
+                    <div class="card stack"><b style="font-weight:500">Dividends</b><span class="sub">Add details</span></div>
+                    <div class="card stack"><b style="font-weight:500">Capital gains</b><span class="sub">Add details</span></div>
+                    <div class="card stack"><b style="font-weight:500">Pensions</b><span class="sub">Add details</span></div>
+                    <div class="card stack"><b style="font-weight:500">Foreign income</b><span class="sub">Add details</span></div>
+                    <div class="card stack"><b style="font-weight:500">Other income</b><span class="sub">Add details</span></div>
+                </div>
+                <div class="row" style="justify-content:flex-end;"><span class="btn" style="background:#5b7fd6;">Next</span></div>
+            </main>
+        </div>
+    </div>
+    </div>
+</section>
+<section class="board" id="m2-after">
+    <div class="board-label"><span class="tag">After</span><b>3b · Moment 2, "I thought I was done" (new)</b> "The fixes", slider 2, right side<a href="#m2-after">export ↗</a></div>
+    <div class="stage">
+    <span class="st st-kick">After · I thought I was done</span><span class="st st-brand">Tallybird</span><span class="st st-num">05 / 09</span>
+    <div class="frame">
+        <div class="top"><span class="logo">tallybird</span><span class="sub">Tax year 2021–22</span><div class="right">Saved just now<span class="av">RP</span></div></div>
+        <div class="body">
+            <nav class="side">
+                <div class="nav"><span class="ic done"></span>Personal info</div>
+                <div class="nav open here"><span class="ic now"></span>Income<span class="amt money">£60,440</span></div>
+                <div class="nav"><span class="ic"></span>Reliefs</div>
+                <div class="nav"><span class="ic"></span>Tax paid</div>
+                <div class="nav"><span class="ic"></span>Review &amp; submit</div>
+            </nav>
+            <main class="content">
+                <div class="stepper"><div class="done">Personal info</div><div class="now">Income</div><div>Reliefs &amp; tax paid</div><div>Review &amp; submit</div></div>
+                <div class="row between"><div class="h">Your income</div><span class="pill must">2 must-do left</span></div>
+                <div class="stack" style="gap:10px;">
+                    <span class="sub">Must do · from what you told us</span>
+                    <div class="card row" style="border-color:var(--must); background:var(--must-soft);"><span class="pill must">Must do</span><b style="font-weight:500; flex:1">UK property</b><span class="sub">You said you rent out a property</span><span class="btn" style="height:38px;">Add</span></div>
+                    <div class="card row" style="border-color:var(--must); background:var(--must-soft);"><span class="pill must">Must do</span><b style="font-weight:500; flex:1">Capital gains</b><span class="sub">You sold shares this year</span><span class="btn" style="height:38px;">Add</span></div>
+                    <div class="card row"><span class="pill ok">Done</span><b style="font-weight:500; flex:1">Employment</b><span class="money">£42,300</span></div>
+                </div>
+                <div class="stack" style="gap:8px; opacity:.62;">
+                    <span class="sub">Only if they apply to you</span>
+                    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px;">
+                        <div class="card" style="padding:12px 16px;">Savings &amp; dividends</div><div class="card" style="padding:12px 16px;">Pensions</div><div class="card" style="padding:12px 16px;">Foreign income</div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    </div>
+</section>
+
+<!-- ============ 4. Moment 3: "What do I click?" ============ -->
+<section class="board" id="m3-before">
+    <div class="board-label"><span class="tag old">Before</span><b>4a · Moment 3, "What do I click?" (old)</b> "The fixes", slider 3, left side<a href="#m3-before">export ↗</a></div>
+    <div class="stage">
+    <span class="st st-kick">Before · What do I click?</span><span class="st st-brand">Tallybird</span><span class="st st-num">06 / 09</span>
+    <div class="frame old">
+        <div class="top"><span class="logo">tallybird</span><span class="sub">Dashboard · Returns · Documents · Help</span><div class="right"><span class="av">RP</span></div></div>
+        <div class="body">
+            <nav class="side">
+                <div class="nav">Personal info</div><div class="nav">Income</div><div class="nav">Reliefs</div><div class="nav">Tax paid</div><div class="nav">Documents</div><div class="nav">Income summary</div><div class="nav">Review</div>
+            </nav>
+            <main class="content" style="position:relative;">
+                <!-- What was wrong here (matches the notes under slider 3):
+                     1. big illustrations steal attention from the actual choice
+                     2. tiny, unexplained labels ("FHL"?)
+                     3. a pale button tucked away in the corner -->
+                <span style="font-size:11px; color:var(--old-faint);">Income &gt; Property &gt; Type</span>
+                <div class="row" style="gap:10px;"><div style="font-size:18px; color:#6b7280;">Select property type</div><span style="width:16px; height:16px; border-radius:50%; border:1px solid var(--old-faint); color:var(--old-faint); font-size:10px; display:inline-grid; place-items:center;">?</span></div>
+                <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:18px;">
+                    <div class="stack" style="gap:8px;">
+                        <div class="illo">
+                            <svg viewBox="0 0 200 150" aria-hidden="true"><rect x="0" y="122" width="200" height="28" fill="#cfe3c4"/><rect x="128" y="28" width="16" height="34" fill="#a55a43"/><polygon points="38,72 100,22 162,72" fill="#e07a5f"/><rect x="50" y="70" width="100" height="56" fill="#f2cc8f"/><rect x="90" y="90" width="22" height="36" fill="#3d405b"/><rect x="60" y="82" width="20" height="18" fill="#81b29a"/><rect x="122" y="82" width="20" height="18" fill="#81b29a"/><circle cx="22" cy="112" r="14" fill="#81b29a"/><rect x="20" y="112" width="4" height="12" fill="#a55a43"/></svg>
+                        </div>
+                        <span style="font-size:11px; color:var(--old-faint);">Standard</span>
+                    </div>
+                    <div class="stack" style="gap:8px;">
+                        <div class="illo" style="background:#eaf3ee;">
+                            <svg viewBox="0 0 200 150" aria-hidden="true"><rect x="0" y="122" width="200" height="28" fill="#d9c7b0"/><rect x="128" y="26" width="46" height="46" fill="#bfe0f0"/><rect x="149" y="26" width="4" height="46" fill="#ffffff"/><rect x="128" y="47" width="46" height="4" fill="#ffffff"/><rect x="24" y="62" width="10" height="64" fill="#3d405b"/><rect x="24" y="92" width="112" height="22" fill="#ffb703"/><rect x="34" y="82" width="34" height="12" fill="#ffffff"/><rect x="128" y="108" width="8" height="18" fill="#3d405b"/><rect x="158" y="98" width="20" height="24" fill="#e07a5f"/><circle cx="168" cy="88" r="12" fill="#81b29a"/></svg>
+                        </div>
+                        <span style="font-size:11px; color:var(--old-faint);">Rent a room</span>
+                    </div>
+                    <div class="stack" style="gap:8px;">
+                        <div class="illo" style="background:#e8f1fb;">
+                            <svg viewBox="0 0 200 150" aria-hidden="true"><circle cx="158" cy="36" r="18" fill="#ffb703"/><rect x="0" y="96" width="200" height="24" fill="#8ecae6"/><rect x="0" y="120" width="200" height="30" fill="#f2cc8f"/><path d="M44 74 a34 26 0 0 1 68 0 Z" fill="#e63946"/><rect x="76" y="72" width="4" height="54" fill="#3d405b"/><polygon points="122,92 142,74 162,92" fill="#e07a5f"/><rect x="126" y="92" width="32" height="30" fill="#ffffff"/><rect x="136" y="104" width="12" height="18" fill="#3d405b"/></svg>
+                        </div>
+                        <span style="font-size:11px; color:var(--old-faint);">FHL</span>
+                    </div>
+                </div>
+                <span style="font-size:11px; color:var(--old-faint); position:absolute; left:48px; bottom:40px;">Back</span>
+                <span class="btn" style="position:absolute; right:48px; bottom:32px;">Continue</span>
+            </main>
+        </div>
+    </div>
+    </div>
+</section>
+<section class="board" id="m3-after">
+    <div class="board-label"><span class="tag">After</span><b>4b · Moment 3, "What do I click?" (new)</b> "The fixes", slider 3, right side<a href="#m3-after">export ↗</a></div>
+    <div class="stage">
+    <span class="st st-kick">After · What do I click?</span><span class="st st-brand">Tallybird</span><span class="st st-num">07 / 09</span>
+    <div class="frame">
+        <div class="top"><span class="logo">tallybird</span><span class="sub">Tax year 2021–22</span><div class="right">Saved just now<span class="av">RP</span></div></div>
+        <div class="body">
+            <nav class="side">
+                <div class="nav"><span class="ic done"></span>Personal info</div>
+                <div class="nav open"><span class="ic now"></span>Income<span class="amt money">£46,040</span></div>
+                <div class="nav child">Employment<span class="amt money">£42,300</span></div>
+                <div class="nav child here">UK property<span class="amt">—</span></div>
+                <div class="nav child">Capital gains<span class="amt money">£3,100</span></div>
+                <div class="nav"><span class="ic"></span>Reliefs</div>
+                <div class="nav"><span class="ic"></span>Tax paid</div>
+                <div class="nav"><span class="ic"></span>Review &amp; submit</div>
+            </nav>
+            <main class="content">
+                <span class="crumb">Income / UK property</span>
+                <div class="h">How do you let this property?</div>
+                <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:14px;">
+                    <div class="choice" style="padding:22px;"><div class="row"><span class="radio"></span><b style="font-weight:500; font-size:16px;">Standard let</b></div><span class="sub" style="font-size:14px;">You rent the whole place to tenants for months at a time.</span></div>
+                    <div class="choice" style="padding:22px;"><div class="row"><span class="radio"></span><b style="font-weight:500; font-size:16px;">Rent a Room</b></div><span class="sub" style="font-size:14px;">You rent out a furnished room in the home you live in.</span></div>
+                    <div class="choice" style="padding:22px;"><div class="row"><span class="radio"></span><b style="font-weight:500; font-size:16px;">Furnished holiday let</b></div><span class="sub" style="font-size:14px;">Short stays. Available at least 210 days a year.</span></div>
+                </div>
+                <div class="card row" style="background:var(--accent-soft); border-color:transparent;"><span style="color:var(--accent); font-weight:500;">Not sure?</span><span style="color:var(--ink-2);">Answer two quick questions and we'll pick for you.</span></div>
+                <div class="row between" style="margin-top:6px;"><span class="sub">Step 1 of 4 · Income</span><span class="btn">Continue</span></div>
+            </main>
+        </div>
+    </div>
+    </div>
+</section>
+
+<!-- ============ 5. Review & submit ============ -->
+<section class="board" id="review">
+    <div class="board-label"><span class="tag">Must</span><b>5 · Review and submit</b> New, before "Results"<a href="#review">export ↗</a></div>
+    <div class="stage">
+    <span class="st st-kick">Review &amp; submit</span><span class="st st-brand">Tallybird</span><span class="st st-num">08 / 09</span>
+    <div class="frame">
+        <div class="top"><span class="logo">tallybird</span><span class="sub">Tax year 2021–22</span><div class="right">Saved just now<span class="av">RP</span></div></div>
+        <div class="body">
+            <nav class="side">
+                <div class="nav"><span class="ic done"></span>Personal info</div>
+                <div class="nav"><span class="ic done"></span>Income<span class="amt money">£60,440</span></div>
+                <div class="nav"><span class="ic done"></span>Reliefs<span class="amt money">−£2,400</span></div>
+                <div class="nav"><span class="ic done"></span>Tax paid<span class="amt money">£6,620</span></div>
+                <div class="nav here"><span class="ic now"></span>Review &amp; submit</div>
+            </nav>
+            <main class="content" style="grid-template-columns: 1fr 320px; column-gap: 28px;">
+                <div class="stack" style="gap:18px;">
+                    <div class="stepper"><div class="done">Personal info</div><div class="done">Income</div><div class="done">Reliefs &amp; tax paid</div><div class="now">Review &amp; submit</div></div>
+                    <div class="h">Check everything before it goes to HMRC</div>
+                    <div class="card stack" style="gap:0; padding:6px 20px;">
+                        <div class="row between" style="padding:12px 0;"><span>Employment</span><span class="row" style="gap:16px;"><span class="money">£42,300</span><span class="sub">edit</span></span></div>
+                        <div class="row between" style="padding:12px 0; border-top:1px solid var(--line);"><span>UK property</span><span class="row" style="gap:16px;"><span class="money">£14,400</span><span class="sub">edit</span></span></div>
+                        <div class="row between" style="padding:12px 0; border-top:1px solid var(--line);"><span>Savings &amp; dividends</span><span class="row" style="gap:16px;"><span class="money">£640</span><span class="sub">edit</span></span></div>
+                        <div class="row between" style="padding:12px 0; border-top:1px solid var(--line);"><span>Capital gains</span><span class="row" style="gap:16px;"><span class="money">£3,100</span><span class="sub">edit</span></span></div>
+                        <div class="row between" style="padding:12px 0; border-top:1px solid var(--line);"><span>Reliefs and allowances</span><span class="row" style="gap:16px;"><span class="money">−£2,400</span><span class="sub">edit</span></span></div>
+                    </div>
+                    <div class="stack" style="gap:8px;">
+                        <div class="note"><b>✓</b>All must-do sections are complete</div>
+                        <div class="note" style="background:var(--must-soft); color:#7c2d12;"><b>!</b>Your pension contribution looks low compared with last year. Worth a quick check.</div>
+                    </div>
+                </div>
+                <div class="card stack" style="gap:14px; align-self:start; padding:24px;">
+                    <span class="sub">You owe</span>
+                    <div class="money" style="font-size:40px; font-weight:500; letter-spacing:-.02em;">£4,182.40</div>
+                    <span class="sub">Due by 31 January 2023</span>
+                    <div style="border-top:1px solid var(--line); padding-top:14px;" class="stack">
+                        <div class="row between"><span class="sub">Total income</span><span class="money">£60,440</span></div>
+                        <div class="row between"><span class="sub">Tax already paid</span><span class="money">£6,620</span></div>
+                    </div>
+                    <span class="btn" style="margin-top:6px;">Submit to HMRC</span>
+                    <span class="sub" style="text-align:center;">You can't change it after this</span>
+                </div>
+            </main>
+        </div>
+    </div>
+    </div>
+</section>
+
+<!-- ============ 6. Tax planning (optional) ============ -->
+<section class="board" id="planning">
+    <div class="board-label"><span class="tag opt">Optional</span><b>6 · Tax planning next to filing</b> "The problem", after the scalability card<a href="#planning">export ↗</a></div>
+    <div class="stage">
+    <span class="st st-kick">Tax planning</span><span class="st st-brand">Tallybird</span><span class="st st-num">09 / 09</span>
+    <div class="frame">
+        <div class="top"><span class="logo">tallybird</span><div class="row" style="gap:6px; margin-left:12px;"><span class="pill">Filing</span><span class="pill" style="background:var(--accent-soft); color:var(--accent);">Planning</span></div><div class="right"><span class="av">RP</span></div></div>
+        <div class="body">
+            <nav class="side">
+                <div class="nav here">This year so far</div>
+                <div class="nav">Payments on account</div>
+                <div class="nav">Ways to pay less</div>
+                <div class="nav">Next year's estimate</div>
+            </nav>
+            <main class="content">
+                <span class="crumb">Planning · tax year 2022–23</span>
+                <div class="h">On track to owe about £3,900 next January</div>
+                <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:14px;">
+                    <div class="card stack"><span class="sub">Earned so far</span><b class="money" style="font-size:24px; font-weight:500;">£31,200</b><span class="sub">Apr–Oct</span></div>
+                    <div class="card stack"><span class="sub">Set aside for tax</span><b class="money" style="font-size:24px; font-weight:500;">£2,600</b><span class="sub">67% of what you'll need</span></div>
+                    <div class="card stack"><span class="sub">Next payment</span><b class="money" style="font-size:24px; font-weight:500;">£2,091</b><span class="sub">due 31 July</span></div>
+                </div>
+                <div class="card stack"><div class="row between"><span class="h2">Ways to pay less</span><span class="sub">based on your return</span></div>
+                    <div class="row between" style="padding:10px 0; border-top:1px solid var(--line);"><span>Pay more into your pension</span><span class="pill ok">could save ~£400</span></div>
+                    <div class="row between" style="padding:10px 0; border-top:1px solid var(--line);"><span>Claim actual property expenses instead of the £1,000 allowance</span><span class="pill">check</span></div>
+                    <div class="row between" style="padding:10px 0; border-top:1px solid var(--line);"><span>Use this year's £12,300 capital gains allowance</span><span class="pill ok">could save ~£250</span></div>
+                </div>
+            </main>
+        </div>
+    </div>
+    </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thee — Raghav Prasanna</title>
+    <meta name="description" content="Thee: a thinking canvas for a language model running on my own PC. One thought branches into lenses, streamed live from a local model.">
+
+    <meta property="og:title" content="Thee — A thinking canvas for a local model">
+    <meta property="og:description" content="How I built a zero-dependency canvas that streams a local model's replies into a branching graph of ideas.">
+    <meta property="og:image" content="https://dedrox2k.github.io/dedrox/portfolio/images/og-card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Raghav Prasanna's ID card: product designer based in London">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://dedrox2k.github.io/dedrox/portfolio/images/og-card.jpg">
+
+    <link rel="icon" href="logo.png" type="image/png">
+    <meta name="theme-color" content="#dcf0f1">
+    <link rel="preload" href="Fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf" as="font" type="font/ttf" crossorigin>
+    <script>try{var d=document.documentElement,s=localStorage;["font","size","motion","side","read"].forEach(function(k){var v=s.getItem(k);if(v&&v!=="light"&&v!=="default")d.dataset[k]=v});var q=location.search;if(/[?&]tldr(=|&|$)/.test(q))d.dataset.read="tldr";else if(/[?&]full(=|&|$)/.test(q))delete d.dataset.read}catch(e){}</script>
+    <link rel="canonical" href="https://dedrox2k.github.io/dedrox/portfolio/thee.html">
+    <meta property="og:url" content="https://dedrox2k.github.io/dedrox/portfolio/thee.html">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://dedrox2k.github.io/dedrox/portfolio/thee.html#work", "url": "https://dedrox2k.github.io/dedrox/portfolio/thee.html", "name": "Thee: a thinking canvas for a local model", "headline": "Thee: a thinking canvas for a local model", "description": "A zero-dependency canvas that streams a local model's replies into a branching graph of ideas.", "image": "https://dedrox2k.github.io/dedrox/portfolio/images/Thee%20cover.png", "keywords": "Local LLM, Streaming, Node.js, Canvas, Prototype", "inLanguage": "en-GB", "author": {"@type": "Person", "@id": "https://dedrox2k.github.io/dedrox/portfolio/#person", "name": "Raghav Prasanna", "url": "https://dedrox2k.github.io/dedrox/portfolio/"}, "isPartOf": {"@id": "https://dedrox2k.github.io/dedrox/portfolio/#website"}, "dateCreated": "2026"}
+    </script>
+    <script defer data-domain="raghavprasanna.co.uk" src="https://plausible.io/js/script.outbound-links.file-downloads.tagged-events.js"></script>
+    <script>window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}</script>
+    <link rel="stylesheet" href="site.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="site-id">
+            <button class="avatar-ring" type="button" data-stories aria-label="View Raghav's stories"><img src="images/bwme.png" alt="" width="44" height="44" decoding="async"></button>
+            <div class="site-id-text">
+                <a class="site-name" href="./">Raghav Prasanna<span class="verified" role="img" aria-label="Verified"></span></a>
+                <span class="site-loc"><time data-clock>--:--</time> in London<span class="site-activity" data-activity></span></span>
+            </div>
+        </div>
+        <nav class="site-nav" aria-label="Main">
+            <a class="nav-tab" href="./#work" data-nav="cases">Projects<kbd aria-hidden="true">1</kbd></a>
+            <a class="nav-tab" href="./#play" data-nav="play">Play<kbd aria-hidden="true">2</kbd></a>
+            <a class="nav-tab" href="./#about" data-nav="about">About<kbd aria-hidden="true">3</kbd></a>
+        </nav>
+        <span class="nav-title" aria-hidden="true"></span>
+        <div class="site-actions">
+            <a class="nav-resume" href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
+            <a class="nav-cta" href="mailto:raghavprasanna2000@gmail.com" title="Open to roles: email me"><i aria-hidden="true"></i>Hire me</a>
+        </div>
+        <span class="nav-progress" aria-hidden="true"></span>
+    </header>
+
+    <div class="shell">
+
+        <aside class="side case-side" aria-label="Case study navigation">
+            <div class="case-bar">
+                <nav class="crumbs" aria-label="Breadcrumb"><a href="./#work">Projects</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Thee</span></nav>
+            </div>
+            <div class="read-mode" role="group" aria-label="Reading length" data-read-toggle>
+                <button type="button" data-read-btn="full" aria-pressed="true">Full</button>
+                <button type="button" data-read-btn="tldr" aria-pressed="false">TL;DR</button>
+            </div>
+            <p class="read-mode-note" data-read-time></p>
+            <nav aria-label="On this page">
+                <ul class="toc">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#challenge">Challenge</a></li>
+                    <li><a href="#lenses">How it works</a></li>
+                    <li><a href="#setup">The setup</a></li>
+                    <li><a href="#architecture">Architecture</a></li>
+                    <li><a href="#prompting">Prompting</a></li>
+                    <li><a href="#layout">Layout</a></li>
+                    <li><a href="#failures">When it fails</a></li>
+                    <li><a href="#versions">How it evolved</a></li>
+                    <li><a href="#next">What's next</a></li>
+                    <li><a href="#differently">What I'd do differently</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="case-body has-tldr">
+
+            <section class="case-section case-intro" id="overview" data-tldr>
+                <h1 class="case-title">Thee</h1>
+                <p class="case-sub">A thinking canvas for a model running on my own PC</p>
+                <p>It's deliberately not a chat box. You write one thought, and it branches out across an endless canvas into <strong>lenses</strong>: different ways of looking at the same idea, each written by a language model running entirely on my own Windows PC. Zoom out far enough and the whole thing turns into a map of how the idea grew.</p>
+
+                <dl class="case-meta is-3">
+                    <div><dt>Role</dt><dd>Solo: design and build</dd></div>
+                    <div><dt>Year</dt><dd>2026 · Working prototype</dd></div>
+                    <div><dt>Scope</dt><dd>Local AI, streaming, canvas UI</dd></div>
+                </dl>
+            </section>
+
+            <figure class="case-hero is-43">
+                <img src="images/Thee%20cover.png" width="1600" height="1200" alt="A grey canvas card with the Tamil word எழுது (write) in white" loading="eager" fetchpriority="high" decoding="async">
+            </figure>
+
+            <section class="case-section case-row" id="challenge" data-tldr>
+                <h3>Challenge</h3>
+                <div>
+                    <p>Three hard rules: <span class="cs-mark">Windows only, this PC only, and a fully local model</span>. No cloud API, no account, nothing leaves the machine. And the machine is a laptop whose 4 GB graphics card can't fit the 9B model, so part of it runs on the much slower CPU.</p>
+                    <p>The job was to make six AI replies writing at once still feel quick and calm on that hardware.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="numbers" data-tldr>
+                <h3>In numbers</h3>
+                <div class="case-stats is-2">
+                    <div><b>0</b><span>npm packages and no build step</span></div>
+                    <div><b>6</b><span>lenses grow from every new thought</span></div>
+                    <div><b>4</b><span>replies streaming at the same time</span></div>
+                    <div><b>~1 min</b><span>for all six lenses on a 4 GB GPU</span></div>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="lenses" data-tldr>
+                <h3>How it works</h3>
+                <div>
+                    <p>Your thought sits at the centre of the canvas. Around it, each lens writes its own card:</p>
+                    <dl class="cs-defs">
+                        <div><dt>Against</dt><dd>The strongest case for the opposite.</dd></div>
+                        <div><dt>Beyond</dt><dd>The optimistic version: the bigger vision and the next step.</dd></div>
+                        <div><dt>Ethical</dt><dd>The most ethical way to pursue it.</dd></div>
+                        <div><dt>Dark side</dt><dd>How it could be abused, named plainly, as ideas rather than instructions.</dd></div>
+                        <div><dt>Business</dt><dd>Who pays, the model, the first customer.</dd></div>
+                        <div><dt>Soul</dt><dd>How it could help meaning, wellbeing and connection.</dd></div>
+                        <div><dt>Your own</dt><dd>Any lens you invent, with its own name, colour and instructions.</dd></div>
+                    </dl>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="growing">
+                <h3>Keep growing</h3>
+                <div>
+                    <p>Every card can keep going. <strong>Reply</strong> to a lens and the same lens answers back in character. <strong>Grow</strong> any card with another lens, or ask the model to <strong>suggest lenses</strong> that fit the topic and save the good ones.</p>
+                    <p><strong>Select any text</strong> inside a card to reply to just that part, argue with it, expand it, or run any lens on it. The quoted bit stays on the new card, so you can always see what it's answering.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="graph">
+                <h3>Graph view</h3>
+                <div>
+                    <p>Zoom out below 42% (or press G) and the cards fade into a graph, like Obsidian's: one dot per card, coloured by lens, linked by thin lines, with labels that fade in as you zoom. Dots grow with their number of connections.</p>
+                    <p>Hovering a dot lights up its neighbours and dims everything else. Cards still being written pulse. You can drag dots around, and clicking one zooms back into its card.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="setup">
+                <h3>The setup</h3>
+                <div>
+                    <dl class="cs-defs">
+                        <div><dt>Model</dt><dd>Qwen 3.5 9B, compressed to about 6.5 GB. It's a "thinking" model, which reasons before it answers.</dd></div>
+                        <div><dt>Runtime</dt><dd>LM Studio, which serves the model on the PC through an OpenAI-style API and handles 4 requests at once.</dd></div>
+                        <div><dt>Hardware</dt><dd>A laptop RTX 3050 with 4 GB of video memory, on Windows 11.</dd></div>
+                        <div><dt>App</dt><dd>Node.js with no packages, shown in an Edge app window so it feels like a desktop app.</dd></div>
+                    </dl>
+                    <p style="margin-top:24px">Because the model is bigger than the video memory, one card takes 20 to 40 seconds. A new thought's six lenses stream four at a time, so the whole set takes about a minute.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="architecture">
+                <h3>Architecture</h3>
+                <div>
+                    <p>A small local server sits between the page and the model. When a card needs writing, it builds that lens's prompt, asks LM Studio for a streamed reply, and passes each piece to the page as it arrives (server-sent events). The page knows whether each piece is answer text, reasoning, "still waiting", done or an error.</p>
+                    <p>The same server saves pages and lenses as plain JSON files, can start LM Studio and load the model, and shuts itself down when the window closes.</p>
+                    <p>On the page, four plain JavaScript files split the work: the canvas and cards, the layout physics, the graph view, and the icons. Lens cards are tinted from their lens colour.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="saving">
+                <h3>How pages are saved</h3>
+                <div>
+                    <p>A page is one JSON file: a title, where you were looking, and a list of cards. Each card knows its parent, its position and its text. AI cards also keep their reasoning, their status (writing, done, stopped or failed), and a <strong>copy of the lens that wrote them</strong>.</p>
+                    <p>That copy matters: you can edit or delete a lens later and old pages still make sense.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="prompting">
+                <h3>Prompting</h3>
+                <div>
+                    <p>Each lens gets its own system prompt: who it is, how it thinks, and a few strict rules. Be specific. Never open with "Yes", "No", "Sure" or "Great". A lens card is one opening sentence and exactly three one-line points, under 90 words. A reply is 2 to 4 sentences, under 80 words.</p>
+                    <p>The message to the model includes the <strong>whole path from your first thought down to this card</strong>, who said what and any quotes, then the job: the topic, the card to look at, your reply, or "apply your lens only to this excerpt". So every card knows the conversation that led to it.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="deep-think">
+                <h3>Deep think</h3>
+                <div>
+                    <p>A switch that lets the model reason first, which gives better answers but takes longer. Reasoning is capped at 500 tokens. If the model hasn't answered by then, a second call with reasoning off uses what it thought so far as notes. It always ends in an answer, instead of thinking forever.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="layout">
+                <h3>Layout</h3>
+                <div>
+                    <p>The first lenses spread evenly around a new thought, with Against on the left and Beyond on the right. After that, each new card goes into the widest free gap pointing away from where its parent came from, so the tree keeps growing outwards.</p>
+                    <p>A small physics simulation keeps it tidy: springs pull cards towards their parent, cards push each other away, and hard collisions mean they never overlap. It only runs while something is moving. Your first thought and any card you drag stay pinned; <strong>Tidy</strong> lets everything move again.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="failures">
+                <h3>When it fails</h3>
+                <div>
+                    <p>A local model fails in more ways than a cloud service, so every failure shows on its own card with the fix that works. Model not running: start it from the card. Still loading: it retries by itself. Silent for too long (4 minutes before the first word, 90 seconds between words): retry. Too much context: retry with only the last few steps.</p>
+                    <p>If the server stops, a banner offers a one-line restart command, and unsaved changes are kept in the window until it reconnects.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="quirks">
+                <h3>Things I found</h3>
+                <div>
+                    <dl class="cs-defs">
+                        <div><dt>Thinking off</dt><dd>Only one setting actually stops this model reasoning (<code>reasoning_effort: "none"</code>). Three other common ways quietly don't work.</dd></div>
+                        <div><dt>Cold starts</dt><dd>LM Studio unloads the model when idle. Requests that arrive while it reloads fail, which once broke 5 of 6 lenses at once. Now the server retries with a growing wait.</dd></div>
+                    </dl>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="versions">
+                <h3>How it evolved</h3>
+                <div>
+                    <dl class="cs-defs">
+                        <div><dt>v0.1</dt><dd>Two voices: one thought, Against on the left and Beyond on the right.</dd></div>
+                        <div><dt>v0.1.1</dt><dd>A UX audit with 16 fixes: undo, stop and retry on each card, collapsing long replies, editing thoughts, tighter prompts, and friendlier errors.</dd></div>
+                        <div><dt>v0.2</dt><dd>The two voices became lenses: six built in, plus your own and suggested ones. Free-form growth with physics, the graph view, selecting text, and lenses that reply. Older pages upgrade automatically.</dd></div>
+                    </dl>
+                    <p style="margin-top:24px">Tested end to end against the real model: a new thought growing all six lenses, the graph view, arguing with selected text, saving suggested lenses, making a custom lens, a lens replying, and upgrading an old page.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="limits">
+                <h3>Known limits</h3>
+                <div>
+                    <p>Speed is the big one: six lenses take about a minute, and suggestions up to a minute. Cards can drift while you read as their siblings grow. Regenerating a card doesn't refresh the cards grown from it. Undo covers delete, move and edit but not regenerate, and there's no redo, search across pages, export or automated tests yet.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="next" data-tldr>
+                <h3>What's next</h3>
+                <div>
+                    <dl class="cs-defs">
+                        <div><dt>Faster</dt><dd>A smaller model that fits in video memory for lenses, keeping the 9B for Deep think. Or a different model per lens, and letting you choose which lenses grow first.</dd></div>
+                        <div><dt>Smarter</dt><dd>A summary card that merges the lenses into a decision. Compare two cards to see where they agree. Saved lens sets, and chains like "Dark side, then how to defend against it".</dd></div>
+                        <div><dt>Connected</dt><dd>Related thoughts across pages using embeddings, and dropping an image on the canvas to grow lenses from it.</dd></div>
+                        <div><dt>Voice</dt><dd>Talking to it, with offline speech-to-text, and having lenses read aloud.</dd></div>
+                        <div><dt>Platform</dt><dd>An installer with a tray icon and hotkey, and running the model inside the app so it no longer needs LM Studio.</dd></div>
+                    </dl>
+                </div>
+            </section>
+
+            <!-- DRAFT written by Claude from what this page already says. Rewrite it in your own words before publishing. -->
+            <section class="case-section" id="differently" data-tldr>
+                <h2>What I'd do differently</h2>
+                <ul class="cs-learn">
+                    <li><b>Pick the model for the hardware first</b>I built around a 9B model that doesn't fit my 4 GB graphics card, and speed became the biggest limit. I'd start with a model that fits in video memory and move up once the canvas felt right.</li>
+                    <li><b>Write tests as I go</b>Everything was tested by hand against the real model. Automated tests from the start would have made each new version less risky to ship.</li>
+                </ul>
+            </section>
+
+            <nav class="case-pager" aria-label="More case studies">
+                <a class="prev-case" href="./#work" rel="prev"><small>Back to</small><span>All projects</span></a>
+                <a class="next-case" href="waave.html" rel="next"><small>Next case study</small><span>Waave</span></a>
+            </nav>
+
+        </main>
+    </div>
+
+    <script src="site.js" defer></script>
+</body>
+
+</html>

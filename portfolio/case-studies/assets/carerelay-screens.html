@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CareRelay — UI screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<!--
+  CareRelay UI screens for the case study.
+  - Every screen is a fixed frame (.frame): 1200 x 800, or 390 x 844 for the phone one.
+  - Colours, font and sizes live in :root below. Change them once, every screen follows.
+  - Export: open this file with #screen-id on the end (e.g. carerelay-screens.html#vital-alert).
+    Only that frame shows, at its exact size, top-left. Then DevTools > right-click the .frame >
+    "Capture node screenshot".
+  Look: just the UI, calm green accent, Inter + mono, squircle corners, flat fills.
+  Red only ever means "a patient needs you".
+-->
+<style>
+@font-face { font-family: "Google Sans"; src: url("../../Fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf") format("truetype"); font-weight: 300 800; }
+:root {
+    --w: 1200px; --h: 800px;
+    --font: "Google Sans", system-ui, sans-serif;
+    --bg: #f1f3f6;
+    --panel: #ffffff;
+    --ink: #14161a;
+    --ink-2: #3d424b;
+    --muted: #6b7280;
+    --line: #e6e7eb;
+    --accent: #2f7d63;  --accent-soft: #eef2fe;
+    --ok: #1a8d4f;      --ok-soft: #e3f4ea;
+    --warn: #c77700;    --warn-soft: #fff1d9;
+    --red: #d13b3b;     --red-soft: #fdecec;  --red-ink: #8f1d1d;
+    --r: 14px; --r-sm: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ---------- the sheet around the screens (not part of the exports) ---------- */
+body { background: #dcdde1; font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.sheet-head { max-width: var(--w); margin: 40px auto 8px; font-size: 14px; color: #555; line-height: 1.6; }
+.sheet-head h1 { font-size: 20px; font-weight: 500; color: var(--ink); }
+.board { width: max-content; margin: 48px auto; }
+.board-label { display: flex; gap: 12px; align-items: baseline; margin-bottom: 10px; font-size: 13px; color: #555; }
+.board-label b { color: var(--ink); font-weight: 500; }
+.board-label a { color: inherit; margin-left: auto; padding-left: 24px; }
+.tag { padding: 1px 8px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 11px; }
+.tag.opt { background: #888; }
+body:has(.board:target) { background: var(--bg); }
+body:has(.board:target) :is(.sheet-head, .board:not(:target), .board-label) { display: none; }
+.board:target { margin: 0; }
+
+/* ---------- shared building blocks ---------- */
+.frame { width: var(--w); height: var(--h); overflow: hidden; background: var(--bg); position: relative; font-size: 14px; line-height: 1.45; display: flex; flex-direction: column; }
+.top { display: flex; align-items: center; gap: 16px; height: 60px; padding: 0 24px; background: var(--panel); border-bottom: 1px solid var(--line); flex: none; }
+.logo { font-weight: 600; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.logo::before { content: ""; width: 22px; height: 22px; border-radius: 7px; background: var(--accent); }
+.top .who { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.av { width: 32px; height: 32px; border-radius: 50%; background: #d9dde4; display: inline-grid; place-items: center; font-size: 12px; font-weight: 500; color: var(--ink-2); flex: none; }
+.main { flex: 1; display: grid; gap: 20px; padding: 20px 24px; min-height: 0; }
+.card { background: var(--panel); border-radius: var(--r); padding: 18px; border: 1px solid var(--line); min-height: 0; }
+.label { font-size: 12px; color: var(--muted); }
+.h { font-size: 18px; font-weight: 500; }
+.h2 { font-size: 15px; font-weight: 500; }
+.sub { font-size: 13px; color: var(--muted); }
+.row { display: flex; gap: 12px; align-items: center; }
+.between { justify-content: space-between; }
+.stack { display: grid; gap: 12px; align-content: start; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 99px; background: var(--ink); color: #fff; font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; flex: none; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn.red { background: var(--red); }
+.btn.white { background: #fff; color: var(--red-ink); }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; font-size: 12px; background: #eef0f3; color: var(--ink-2); }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.red { background: var(--red-soft); color: var(--red); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+.dot.red { background: var(--red); } .dot.warn { background: var(--warn); } .dot.grey { background: #b8bdc6; }
+
+/* vitals */
+.vitals { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.vital { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; display: grid; gap: 4px; }
+.vital b { font-size: 26px; font-weight: 500; letter-spacing: -.01em; }
+.vital b small { font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 3px; }
+.vital svg { width: 100%; height: 26px; }
+.vital path { fill: none; stroke: var(--accent); stroke-width: 2; }
+.vital.alert { background: var(--red-soft); border-color: var(--red); }
+.vital.alert b, .vital.alert .label { color: var(--red); }
+.vital.alert path { stroke: var(--red); }
+
+/* patient list */
+.plist { display: grid; }
+.prow { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: var(--r-sm); }
+.prow + .prow { border-top: 1px solid var(--line); }
+.prow .n { flex: 1; } .prow .n b { font-weight: 500; display: block; font-size: 14px; } .prow .n span { font-size: 12px; color: var(--muted); }
+.prow.sel { background: var(--accent-soft); border-color: transparent; }
+.prow.alert { background: var(--red-soft); }
+.prow.alert .n b { color: var(--red-ink); }
+
+/* alert history */
+.hist { display: grid; gap: 10px; font-size: 13px; }
+.hist div { display: flex; gap: 10px; }
+.hist time { color: var(--muted); width: 48px; flex: none; }
+
+.banner { display: flex; align-items: center; gap: 16px; padding: 14px 24px; background: var(--red); color: #fff; flex: none; }
+.banner b { font-weight: 500; font-size: 16px; }
+.field { display: grid; gap: 6px; }
+.input { height: 40px; border: 1px solid var(--line); border-radius: var(--r-sm); display: flex; align-items: center; padding: 0 12px; background: #fff; }
+.chart { width: 100%; height: 100%; }
+/* ==================== v2: calm green ====================
+   Just the UI, full-bleed. Inter for reading, mono for readings, times and labels.
+   One calm green accent; red only ever means "a patient needs you".
+   Flat fills only (no gradients), squircle corners, true circles for dots and avatars. */
+:root {
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* no monospace in the UI: readings, times and labels use Inter too, with tabular figures */
+    --mono: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --accent: #2f7d63;  --accent-soft: #e7f2ec;  --accent-ink: #1d5a46;
+    --ok: #2f9e6e;      --ok-soft: #e4f4ec;
+    --bg: #f3f5f3;
+    --line: #e3e7e4;
+}
+body { font-family: var(--font); font-variant-numeric: tabular-nums; }
+.frame { font-size: 13.5px; letter-spacing: -.005em; }
+.h { font-weight: 600; letter-spacing: -.015em; }
+.h2 { font-weight: 600; letter-spacing: -.01em; }
+.btn { font-weight: 500; }
+.label, .pill, .hist time, .vital .sub, .prow .n span, .live, .mono { font-family: var(--mono); }
+.label { font-size: 11px; letter-spacing: .04em; }
+.vital b { font-family: var(--mono); font-weight: 500; letter-spacing: -.03em; }
+.pill { font-size: 11px; letter-spacing: .02em; }
+.logo { font-weight: 700; letter-spacing: -.02em; }
+.logo::before { background: var(--accent); }
+.prow.sel { background: var(--accent-soft); }
+.prow.sel .n b { color: var(--accent-ink); }
+
+/* live status in the top bar */
+.live { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); margin-left: auto; }
+.live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px var(--ok-soft); }
+.top .live + .who { margin-left: 20px; }
+
+/* limit slider, flat */
+.range { height: 6px; border-radius: 3px; background: var(--line); position: relative; }
+.range b { position: absolute; top: 0; bottom: 0; left: 20%; right: 28%; background: var(--accent); border-radius: 3px; }
+.range i { position: absolute; left: 72%; top: -6px; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); transform: translateX(-50%); }
+
+/* squircles everywhere, bigger radii */
+@supports (corner-shape: squircle) {
+    :root { --r: 26px; --r-sm: 16px; }
+    .frame * { corner-shape: squircle; }
+    .logo::before { border-radius: 10px; }
+    :is(.av, .dot, .live::before, .range i) { corner-shape: round; }
+}
+</style>
+</head>
+<body>
+
+<header class="sheet-head">
+    <h1>CareRelay — UI screens</h1>
+    <p>The four switcher states, the relay screen, and the optional extras. Edit text in place. Add #id to the URL to export one screen, e.g. <code>#vital-alert</code>.</p>
+</header>
+
+<!-- ============ 1. Nurse dashboard, normal ============ -->
+<section class="board" id="nurse-normal">
+    <div class="board-label"><span class="tag">Must</span><b>1 · Nurse dashboard, normal</b> "Final designs", switcher state 1<a href="#nurse-normal">export ↗</a></div>
+    <div class="frame">
+        <div class="top"><span class="logo">CareRelay</span><span class="sub">Ward 4 · Home monitoring</span><span class="live">Live · 12 devices online</span><div class="who">Priya Shah, nurse · 14:02<span class="av">PS</span></div></div>
+        <div class="main" style="grid-template-columns: 1fr 320px;">
+            <div class="stack" style="gap:16px; grid-template-rows:auto auto 1fr; align-content:stretch;">
+                <div class="card row" style="gap:16px;"><span class="av" style="width:52px;height:52px;font-size:16px;">ME</span><div style="flex:1"><div class="h">Margaret Ellis</div><div class="sub">78 · Heart failure, type 2 diabetes · 14 Elm Grove, Bristol</div></div><span class="pill ok"><span class="dot"></span>All readings normal</span></div>
+                <div class="vitals">
+                    <div class="vital"><span class="label">Heart rate</span><b>82<small>bpm</small></b><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path d="M0 16 L12 15 L24 17 L36 14 L48 16 L60 15 L72 13 L84 14 L100 12"/></svg><span class="sub">Limit 50–110</span></div>
+                    <div class="vital"><span class="label">Blood oxygen</span><b>96<small>%</small></b><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path d="M0 12 L14 13 L28 12 L42 14 L56 13 L70 12 L84 13 L100 12"/></svg><span class="sub">Limit 92+</span></div>
+                    <div class="vital"><span class="label">Blood pressure</span><b>128/82</b><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path d="M0 14 L14 15 L28 13 L42 14 L56 16 L70 14 L84 15 L100 14"/></svg><span class="sub">mmHg</span></div>
+                    <div class="vital"><span class="label">Temperature</span><b>36.8<small>°C</small></b><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path d="M0 15 L14 15 L28 14 L42 15 L56 14 L70 15 L84 14 L100 14"/></svg><span class="sub">Limit 35–38</span></div>
+                    <div class="vital"><span class="label">Breathing</span><b>16<small>/min</small></b><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path d="M0 14 L14 13 L28 15 L42 14 L56 13 L70 14 L84 15 L100 14"/></svg><span class="sub">Limit 12–20</span></div>
+                </div>
+                <div class="card stack" style="flex:1;"><div class="row between"><span class="h2">Recent alerts</span><span class="sub">Last 7 days</span></div>
+                    <div class="hist">
+                        <div><time>Mon</time><span class="dot warn" style="margin-top:6px"></span><span>Blood oxygen dipped to 91%. Priya checked in by phone, back to 95% in 10 min.</span></div>
+                        <div><time>Fri</time><span class="dot grey" style="margin-top:6px"></span><span>Device lost connection for 40 min. Battery replaced.</span></div>
+                        <div><time>Wed</time><span class="dot warn" style="margin-top:6px"></span><span>Heart rate 112 bpm after a walk. Settled without action.</span></div>
+                    </div>
+                    <div class="stack" style="gap:8px; margin-top:10px; padding-top:16px; border-top:1px solid var(--line);"><div class="row between"><span class="h2">Heart rate · 7 days</span><span class="label">Shaded: her normal range</span></div>
+                        <svg viewBox="0 0 700 150" preserveAspectRatio="none" style="width:100%; height:150px;"><rect x="0" y="34" width="700" height="96" fill="#e7f2ec"/><path d="M0 92 L58 88 L116 96 L175 84 L233 90 L291 78 L350 86 L408 30 L466 70 L525 88 L583 82 L641 90 L700 86" fill="none" stroke="#2f7d63" stroke-width="2.5" stroke-linejoin="round"/><circle cx="408" cy="30" r="5" fill="#c77700"/></svg>
+                        <div class="row between label"><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card stack" style="padding:14px; gap:8px;">
+                <div class="row between" style="padding:4px 6px;"><span class="h2">My patients</span><span class="sub">12</span></div>
+                <div class="plist">
+                    <div class="prow sel"><span class="dot"></span><div class="n"><b>Margaret Ellis</b><span>All normal</span></div></div>
+                    <div class="prow"><span class="dot"></span><div class="n"><b>James Okoro</b><span>All normal</span></div></div>
+                    <div class="prow"><span class="dot warn"></span><div class="n"><b>Rita Chen</b><span>Low battery</span></div></div>
+                    <div class="prow"><span class="dot"></span><div class="n"><b>Tom Murphy</b><span>All normal</span></div></div>
+                    <div class="prow"><span class="dot"></span><div class="n"><b>Dana Novak</b><span>All normal</span></div></div>
+                    <div class="prow"><span class="dot grey"></span><div class="n"><b>Leila Haddad</b><span>Offline 2 h</span></div></div>
+                    <div class="prow"><span class="dot"></span><div class="n"><b>Kofi Brown</b><span>All normal</span></div></div>
+                    <div class="prow"><span class="dot"></span><div class="n"><b>Tiago Silva</b><span>All normal</span></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 2. Vital alert (also the hero) ============ -->
+<section class="board" id="vital-alert">
+    <div class="board-label"><span class="tag">Must</span><b>2 · Vital alert</b> "Final designs", state 2 · also the hero + home card (replaces cr-cover.svg)<a href="#vital-alert">export ↗</a></div>
+    <div class="frame">
+        <div class="top"><span class="logo">CareRelay</span><span class="sub">Ward 4 · Home monitoring</span><span class="live">Live · 12 devices online</span><div class="who">Priya Shah, nurse · 14:02<span class="av">PS</span></div></div>
+        <div class="banner"><b>Margaret Ellis · heart rate 128 bpm</b><span>Above her 110 limit for 3 minutes</span><div class="row" style="margin-left:auto;"><span class="sub" style="color:#ffd9d9;">Passes to Sarah (supervisor) in 0:06</span><span class="btn white">Acknowledge</span><span class="btn ghost" style="color:#fff; border-color:rgba(255,255,255,.5);">Escalate</span></div></div>
+        <div class="main" style="grid-template-columns: 1fr 320px;">
+            <div class="stack" style="gap:16px; grid-template-rows:auto auto 1fr; align-content:stretch;">
+                <div class="card row" style="gap:16px;"><span class="av" style="width:52px;height:52px;font-size:16px;">ME</span><div style="flex:1"><div class="h">Margaret Ellis</div><div class="sub">78 · Heart failure, type 2 diabetes · 14 Elm Grove, Bristol</div></div><span class="pill red"><span class="dot red"></span>Heart rate high</span></div>
+                <div class="vitals">
+                    <div class="vital alert"><span class="label">Heart rate</span><b>128<small>bpm</small></b><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path d="M0 18 L12 17 L24 18 L36 15 L48 16 L60 12 L72 9 L84 6 L100 3"/></svg><span class="sub">Limit 50–110</span></div>
+                    <div class="vital"><span class="label">Blood oxygen</span><b>95<small>%</small></b><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path d="M0 12 L14 13 L28 12 L42 14 L56 13 L70 12 L84 13 L100 13"/></svg><span class="sub">Limit 92+</span></div>
+                    <div class="vital"><span class="label">Blood pressure</span><b>134/86</b><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path d="M0 14 L14 15 L28 13 L42 14 L56 13 L70 12 L84 12 L100 11"/></svg><span class="sub">mmHg</span></div>
+                    <div class="vital"><span class="label">Temperature</span><b>36.9<small>°C</small></b><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path d="M0 15 L14 15 L28 14 L42 15 L56 14 L70 15 L84 14 L100 14"/></svg><span class="sub">Limit 35–38</span></div>
+                    <div class="vital"><span class="label">Breathing</span><b>19<small>/min</small></b><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path d="M0 15 L14 14 L28 15 L42 13 L56 12 L70 12 L84 11 L100 10"/></svg><span class="sub">Limit 12–20</span></div>
+                </div>
+                <div class="card stack" style="flex:1;"><div class="row between"><span class="h2">Heart rate, last hour</span><span class="sub">Dashed line: her 110 limit</span></div>
+                    <svg class="chart" viewBox="0 0 600 160" preserveAspectRatio="none" style="height:100%; min-height:150px;"><line x1="0" y1="56" x2="600" y2="56" stroke="#d13b3b" stroke-dasharray="6 6"/><path d="M0 120 L60 118 L120 122 L180 116 L240 118 L300 112 L360 104 L420 90 L480 66 L540 40 L600 30" fill="none" stroke="#d13b3b" stroke-width="2.5"/></svg>
+                </div>
+            </div>
+            <div class="card stack" style="padding:14px; gap:8px;">
+                <div class="row between" style="padding:4px 6px;"><span class="h2">My patients</span><span class="sub">1 needs you</span></div>
+                <div class="plist">
+                    <div class="prow alert"><span class="dot red"></span><div class="n"><b>Margaret Ellis</b><span style="color:var(--red)">Heart rate 128</span></div></div>
+                    <div class="prow"><span class="dot"></span><div class="n"><b>James Okoro</b><span>All normal</span></div></div>
+                    <div class="prow"><span class="dot warn"></span><div class="n"><b>Rita Chen</b><span>Low battery</span></div></div>
+                    <div class="prow"><span class="dot"></span><div class="n"><b>Tom Murphy</b><span>All normal</span></div></div>
+                    <div class="prow"><span class="dot"></span><div class="n"><b>Dana Novak</b><span>All normal</span></div></div>
+                    <div class="prow"><span class="dot grey"></span><div class="n"><b>Leila Haddad</b><span>Offline 2 h</span></div></div>
+                    <div class="prow"><span class="dot"></span><div class="n"><b>Kofi Brown</b><span>All normal</span></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 3. SOS takeover ============ -->
+<section class="board" id="sos">
+    <div class="board-label"><span class="tag">Must</span><b>3 · SOS takeover</b> "Final designs", state 3<a href="#sos">export ↗</a></div>
+    <div class="frame" style="background:var(--red); color:#fff; display:grid; place-items:center;">
+        <div class="stack" style="justify-items:center; text-align:center; gap:18px; width:560px;">
+            <span class="pill" style="background:rgba(255,255,255,.18); color:#fff; font-size:13px; padding:5px 14px;">SOS · pressed 14:06</span>
+            <div style="font-size:44px; font-weight:500; letter-spacing:-.02em; line-height:1.1;">James Okoro needs help</div>
+            <div style="font-size:17px; opacity:.85;">82 · lives alone · 3 Harbour Court, flat 12, Bristol BS1 4QT</div>
+            <div style="position:relative; width:150px; height:150px; margin:12px 0;">
+                <svg viewBox="0 0 100 100" style="width:100%; height:100%; transform:rotate(-90deg)"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="6"/><circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="276" stroke-dashoffset="90" stroke-linecap="round"/></svg>
+                <div style="position:absolute; inset:0; display:grid; place-content:center; text-align:center;"><b style="font-size:40px; font-weight:500;">0:05</b><span style="font-size:12px; opacity:.85;">then it goes to Sarah</span></div>
+            </div>
+            <span class="btn white" style="height:60px; padding:0 48px; font-size:18px;">I'm responding</span>
+            <div class="row" style="gap:20px; font-size:14px; opacity:.9;"><span>Call James</span><span>·</span><span>Call 999</span><span>·</span><span>Pass to Sarah now</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 4. Doctor view ============ -->
+<section class="board" id="doctor">
+    <div class="board-label"><span class="tag">Must</span><b>4 · Doctor view</b> "Final designs", state 4<a href="#doctor">export ↗</a></div>
+    <div class="frame">
+        <div class="top"><span class="logo">CareRelay</span><div class="row" style="gap:6px; margin-left:16px;"><span class="pill" style="background:var(--accent-soft); color:var(--accent);">Overview</span><span class="pill" style="background:none;">Patients</span><span class="pill" style="background:none;">Settings</span></div><span class="live">Live · 4 wards</span><div class="who">Dr Amara Osei · 14:02<span class="av">AO</span></div></div>
+        <div class="main" style="grid-template-rows: auto 1fr;">
+            <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px;">
+                <div class="card"><span class="label">Monitored</span><div style="font-size:30px; font-weight:500;">34</div></div>
+                <div class="card" style="background:var(--red-soft); border-color:var(--red);"><span class="label" style="color:var(--red)">Active alerts</span><div style="font-size:30px; font-weight:500; color:var(--red);">2</div></div>
+                <div class="card"><span class="label">Passed up to you</span><div style="font-size:30px; font-weight:500;">1</div></div>
+                <div class="card"><span class="label">Avg time to respond</span><div style="font-size:30px; font-weight:500;">5.8<small style="font-size:15px; color:var(--muted)"> s</small></div></div>
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 340px; gap:20px; min-height:0;">
+                <div class="card stack" style="gap:6px;">
+                    <div class="row between" style="margin-bottom:6px;"><span class="h2">Patients · all wards</span><div class="row" style="gap:8px;"><span class="btn ghost" style="height:34px;">Edit limits</span><span class="btn" style="height:34px;">+ Add patient</span></div></div>
+                    <div class="row sub" style="padding:0 12px; font-size:12px;"><span style="flex:1">Patient</span><span style="width:90px">Ward</span><span style="width:110px">Heart rate</span><span style="width:110px">Status</span></div>
+                    <div class="prow alert"><span class="dot red"></span><div class="n"><b>Margaret Ellis</b></div><span style="width:90px">Ward 4</span><span style="width:110px; color:var(--red)">128 bpm</span><span style="width:110px" class="pill red">With Priya</span></div>
+                    <div class="prow alert"><span class="dot red"></span><div class="n"><b>Ade Bello</b></div><span style="width:90px">Ward 2</span><span style="width:110px">74 bpm</span><span style="width:110px" class="pill red">Passed to you</span></div>
+                    <div class="prow"><span class="dot"></span><div class="n"><b>James Okoro</b></div><span style="width:90px">Ward 4</span><span style="width:110px">71 bpm</span><span style="width:110px" class="pill ok">Normal</span></div>
+                    <div class="prow"><span class="dot warn"></span><div class="n"><b>Rita Chen</b></div><span style="width:90px">Ward 4</span><span style="width:110px">88 bpm</span><span style="width:110px" class="pill warn">Low battery</span></div>
+                    <div class="prow"><span class="dot"></span><div class="n"><b>Sam Price</b></div><span style="width:90px">Ward 1</span><span style="width:110px">66 bpm</span><span style="width:110px" class="pill ok">Normal</span></div>
+                    <div class="prow"><span class="dot"></span><div class="n"><b>Nina Kaur</b></div><span style="width:90px">Ward 1</span><span style="width:110px">79 bpm</span><span style="width:110px" class="pill ok">Normal</span></div>
+                </div>
+                <div class="card stack" style="gap:14px;">
+                    <span class="h2">Limits · Margaret Ellis</span>
+                    <span class="sub">Alerts fire when a reading goes past these.</span>
+                    <div class="field"><span class="label">Heart rate (bpm)</span><div class="row"><div class="input" style="flex:1">50</div><span class="sub">to</span><div class="input" style="flex:1">110</div></div></div>
+                    <div class="field"><span class="label">Blood oxygen (%)</span><div class="row"><div class="input" style="flex:1">92</div><span class="sub">or more</span></div></div>
+                    <div class="field"><span class="label">Temperature (°C)</span><div class="row"><div class="input" style="flex:1">35</div><span class="sub">to</span><div class="input" style="flex:1">38</div></div></div>
+                    <span class="btn" style="margin-top:4px;">Save limits</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 5. Supervisor gets a passed-up alert ============ -->
+<section class="board" id="supervisor">
+    <div class="board-label"><span class="tag">Must</span><b>5 · Supervisor receives a passed-up alert</b> New, after the four states (the relay)<a href="#supervisor">export ↗</a></div>
+    <div class="frame">
+        <div class="top"><span class="logo">CareRelay</span><span class="sub">Ward 4 · Supervisor</span><span class="live">Live · 3 nurses on shift</span><div class="who">Sarah Walsh, supervisor · 14:02<span class="av">SW</span></div></div>
+        <div class="banner" style="background:var(--warn);"><b>Passed to you: Margaret Ellis</b><span>Priya didn't respond within 8 seconds</span><div class="row" style="margin-left:auto;"><span class="btn white" style="color:#7a4a00;">I'll take it</span><span class="btn ghost" style="color:#fff; border-color:rgba(255,255,255,.55);">Pass to doctor</span></div></div>
+        <div class="main" style="grid-template-columns: 1fr 1fr;">
+            <div class="card stack" style="gap:18px;">
+                <span class="h2">What's happened so far</span>
+                <div class="stack" style="gap:0;">
+                    <div class="row" style="align-items:flex-start; gap:14px; padding-bottom:18px;"><span class="dot red" style="margin-top:6px;"></span><div><b style="font-weight:500">Heart rate went to 128 bpm</b><div class="sub">14:01:52 · above her 110 limit</div></div></div>
+                    <div class="row" style="align-items:flex-start; gap:14px; padding-bottom:18px;"><span class="dot grey" style="margin-top:6px;"></span><div><b style="font-weight:500">Alert sent to Priya Shah</b><div class="sub">14:01:52 · on a call with another patient</div></div></div>
+                    <div class="row" style="align-items:flex-start; gap:14px; padding-bottom:18px;"><span class="dot grey" style="margin-top:6px;"></span><div><b style="font-weight:500">No response after 8 seconds</b><div class="sub">14:02:00 · nothing tried yet</div></div></div>
+                    <div class="row" style="align-items:flex-start; gap:14px;"><span class="dot warn" style="margin-top:6px;"></span><div><b style="font-weight:500">Passed to you</b><div class="sub">14:02:00 · goes to Dr Osei in 0:08 if no one takes it</div></div></div>
+                </div>
+            </div>
+            <div class="stack" style="gap:16px;">
+                <div class="card row" style="gap:16px;"><span class="av" style="width:52px;height:52px;font-size:16px;">ME</span><div style="flex:1"><div class="h">Margaret Ellis</div><div class="sub">78 · Heart failure · Priya's patient</div></div></div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                    <div class="vital alert"><span class="label">Heart rate</span><b>128<small>bpm</small></b><span class="sub">Limit 50–110</span></div>
+                    <div class="vital"><span class="label">Blood oxygen</span><b>95<small>%</small></b><span class="sub">Limit 92+</span></div>
+                </div>
+                <div class="card stack"><span class="h2">Notes from Priya's last check-in</span><p class="sub" style="color:var(--ink-2)">Mon: oxygen dipped after climbing stairs. Daughter visits most afternoons, number on file.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 6. Patient detail (optional) ============ -->
+<section class="board" id="patient-detail">
+    <div class="board-label"><span class="tag opt">Optional</span><b>6 · Patient detail</b> After the doctor view<a href="#patient-detail">export ↗</a></div>
+    <div class="frame">
+        <div class="top"><span class="logo">CareRelay</span><span class="sub">Patients / Margaret Ellis</span><span class="live">Updated 4s ago</span><div class="who">Dr Amara Osei<span class="av">AO</span></div></div>
+        <div class="main" style="grid-template-columns: 1fr 320px;">
+            <div class="stack" style="gap:16px;">
+                <div class="row between"><div><div class="h">Margaret Ellis</div><div class="sub">78 · Heart failure, type 2 diabetes</div></div><div class="row" style="gap:6px;"><span class="pill" style="background:var(--ink); color:#fff;">24 hours</span><span class="pill">7 days</span><span class="pill">30 days</span></div></div>
+                <div class="card stack" style="gap:6px;"><div class="row between"><span class="h2">Heart rate</span><span class="sub">Dashed lines: her limits</span></div>
+                    <svg class="chart" viewBox="0 0 700 180" preserveAspectRatio="none" style="height:180px;"><line x1="0" y1="40" x2="700" y2="40" stroke="#d13b3b" stroke-dasharray="6 6"/><line x1="0" y1="160" x2="700" y2="160" stroke="#d13b3b" stroke-dasharray="6 6" opacity=".5"/><path d="M0 110 L50 112 L100 106 L150 114 L200 108 L250 100 L300 104 L350 98 L400 102 L450 96 L500 88 L550 70 L600 44 L650 30 L700 36" fill="none" stroke="#2f7d63" stroke-width="2.5"/></svg>
+                </div>
+                <div class="card stack" style="gap:6px;"><div class="row between"><span class="h2">Blood oxygen</span><span class="sub">Dashed line: 92% limit</span></div>
+                    <svg class="chart" viewBox="0 0 700 150" preserveAspectRatio="none" style="height:150px;"><line x1="0" y1="110" x2="700" y2="110" stroke="#d13b3b" stroke-dasharray="6 6"/><path d="M0 60 L50 62 L100 58 L150 64 L200 70 L250 104 L300 96 L350 74 L400 62 L450 60 L500 64 L550 58 L600 62 L650 60 L700 62" fill="none" stroke="#2f7d63" stroke-width="2.5"/></svg>
+                </div>
+            </div>
+            <div class="card stack" style="gap:16px;">
+                <span class="h2">Change heart rate limit</span>
+                <div class="field"><span class="label">Alert above</span><div class="input" style="border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft);">110 bpm</div></div>
+                <div class="range"><b></b><i></i></div>
+                <div class="row between sub"><span>40</span><span>160</span></div>
+                <div class="card" style="background:var(--bg); border:0;"><span class="sub" style="color:var(--ink-2)">At 110, she'd have had <b>3</b> alerts this week. At 115, she'd have had <b>1</b>.</span></div>
+                <div class="field"><span class="label">Reason (saved to her record)</span><div class="input" style="height:64px; align-items:flex-start; padding-top:10px;">Resting rate higher since new medication</div></div>
+                <span class="btn">Save limit</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 7. Test variants A and B (optional) ============ -->
+<section class="board" id="variant-a">
+    <div class="board-label"><span class="tag opt">Optional</span><b>7a · Test variant A, dense grid</b> "Testing", next to the find-the-patient game<a href="#variant-a">export ↗</a></div>
+    <div class="frame">
+        <div class="top"><span class="logo">CareRelay</span><span class="sub">Variant A</span></div>
+        <div class="main" style="grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr;">
+            <div class="card stack" style="gap:4px;"><b style="font-weight:500">M. Ellis</b><span class="sub">HR 92 · SpO₂ 96 · BP 128/82</span><span class="sub">T 36.8 · RR 16</span></div>
+            <div class="card stack" style="gap:4px;"><b style="font-weight:500">J. Okoro</b><span class="sub">HR 71 · SpO₂ 97 · BP 122/80</span><span class="sub">T 36.6 · RR 15</span></div>
+            <div class="card stack" style="gap:4px;"><b style="font-weight:500">R. Chen</b><span class="sub">HR 88 · SpO₂ 95 · BP 131/84</span><span class="sub">T 37.0 · RR 17</span></div>
+            <div class="card stack" style="gap:4px;"><b style="font-weight:500">T. Murphy</b><span class="sub">HR 66 · SpO₂ 98 · BP 118/76</span><span class="sub">T 36.5 · RR 14</span></div>
+            <div class="card stack" style="gap:4px;"><b style="font-weight:500">D. Novak</b><span class="sub">HR 79 · SpO₂ 96 · BP 126/82</span><span class="sub">T 36.7 · RR 16</span></div>
+            <div class="card stack" style="gap:4px;"><b style="font-weight:500">L. Haddad</b><span class="sub">HR 74 · SpO₂ 95 · BP 129/85</span><span class="sub">T 36.9 · RR 18</span></div>
+            <div class="card stack" style="gap:4px;"><b style="font-weight:500">K. Brown</b><span class="sub">HR 118 · SpO₂ 96 · BP 134/88</span><span class="sub">T 37.1 · RR 19</span></div>
+            <div class="card stack" style="gap:4px;"><b style="font-weight:500">T. Silva</b><span class="sub">HR 69 · SpO₂ 97 · BP 120/78</span><span class="sub">T 36.6 · RR 15</span></div>
+            <div class="card stack" style="gap:4px;"><b style="font-weight:500">E. Kaur</b><span class="sub">HR 81 · SpO₂ 95 · BP 127/83</span><span class="sub">T 36.8 · RR 16</span></div>
+            <div class="card stack" style="gap:4px;"><b style="font-weight:500">H. Jones</b><span class="sub">HR 76 · SpO₂ 96 · BP 125/81</span><span class="sub">T 36.7 · RR 16</span></div>
+            <div class="card stack" style="gap:4px;"><b style="font-weight:500">P. Walsh</b><span class="sub">HR 84 · SpO₂ 94 · BP 133/86</span><span class="sub">T 37.0 · RR 18</span></div>
+            <div class="card stack" style="gap:4px;"><b style="font-weight:500">S. Price</b><span class="sub">HR 66 · SpO₂ 98 · BP 117/75</span><span class="sub">T 36.4 · RR 14</span></div>
+        </div>
+    </div>
+</section>
+<section class="board" id="variant-b">
+    <div class="board-label"><span class="tag opt">Optional</span><b>7b · Test variant B, alerts first</b> Shown next to variant A<a href="#variant-b">export ↗</a></div>
+    <div class="frame">
+        <div class="top"><span class="logo">CareRelay</span><span class="sub">Variant B</span></div>
+        <div class="main" style="grid-template-rows: auto 1fr;">
+            <div class="card row" style="background:var(--red-soft); border-color:var(--red); padding:22px;"><span class="dot red" style="width:12px;height:12px;"></span><div style="flex:1"><div class="h" style="color:var(--red-ink)">K. Brown · heart rate 118 bpm</div><div class="sub">Above his 110 limit</div></div><span class="btn red">Acknowledge</span></div>
+            <div class="card stack" style="gap:0;">
+                <div class="row between" style="padding:0 12px 10px;"><span class="h2">Everyone else</span><span class="sub">11 · all normal</span></div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; column-gap:24px;">
+                    <div class="prow"><span class="dot"></span><div class="n"><b>M. Ellis</b></div></div><div class="prow"><span class="dot"></span><div class="n"><b>J. Okoro</b></div></div>
+                    <div class="prow"><span class="dot"></span><div class="n"><b>R. Chen</b></div></div><div class="prow"><span class="dot"></span><div class="n"><b>T. Murphy</b></div></div>
+                    <div class="prow"><span class="dot"></span><div class="n"><b>D. Novak</b></div></div><div class="prow"><span class="dot"></span><div class="n"><b>L. Haddad</b></div></div>
+                    <div class="prow"><span class="dot"></span><div class="n"><b>T. Silva</b></div></div><div class="prow"><span class="dot"></span><div class="n"><b>E. Kaur</b></div></div>
+                    <div class="prow"><span class="dot"></span><div class="n"><b>H. Jones</b></div></div><div class="prow"><span class="dot"></span><div class="n"><b>P. Walsh</b></div></div>
+                    <div class="prow"><span class="dot"></span><div class="n"><b>S. Price</b></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 8. Mobile SOS (optional) ============ -->
+<section class="board" id="sos-mobile">
+    <div class="board-label"><span class="tag opt">Optional</span><b>8 · SOS on a phone</b> After the SOS state · 390 × 844<a href="#sos-mobile">export ↗</a></div>
+    <div class="frame" style="--w: 390px; --h: 844px; background:var(--red); color:#fff; padding:56px 24px 32px; display:flex; flex-direction:column; text-align:center; align-items:center; gap:16px;">
+        <span class="pill" style="background:rgba(255,255,255,.18); color:#fff;">SOS · 14:06</span>
+        <div style="font-size:32px; font-weight:500; line-height:1.15; letter-spacing:-.01em;">James Okoro needs help</div>
+        <div style="opacity:.85;">3 Harbour Court, flat 12<br>Bristol BS1 4QT</div>
+        <div style="position:relative; width:170px; height:170px; margin:24px 0;">
+            <svg viewBox="0 0 100 100" style="width:100%; height:100%; transform:rotate(-90deg)"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="6"/><circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="276" stroke-dashoffset="90" stroke-linecap="round"/></svg>
+            <div style="position:absolute; inset:0; display:grid; place-content:center;"><b style="font-size:46px; font-weight:500;">0:05</b><span style="font-size:12px; opacity:.85;">then it goes to Sarah</span></div>
+        </div>
+        <span class="btn white" style="width:100%; height:60px; font-size:18px; margin-top:auto;">I'm responding</span>
+        <div class="row" style="width:100%; gap:10px;"><span class="btn ghost" style="flex:1; color:#fff; border-color:rgba(255,255,255,.5);">Call James</span><span class="btn ghost" style="flex:1; color:#fff; border-color:rgba(255,255,255,.5);">Call 999</span></div>
+    </div>
+</section>
+
+</body>
+</html>

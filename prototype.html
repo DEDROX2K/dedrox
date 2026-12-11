@@ -1,139 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Raghav Prasanna — Product designer</title>
-    <meta name="description" content="Raghav Prasanna is a product designer and creative technologist working across AI, data platforms and early-stage products.">
-
-    <meta property="og:title" content="Raghav Prasanna — Product designer">
-    <meta property="og:description" content="Product designer and creative technologist working across AI, data platforms and early-stage products.">
-    <meta property="og:image" content="images/id-peek-card.png">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Raghav Prasanna — Product designer">
-    <meta name="twitter:image" content="images/id-peek-card.png">
-
-    <link rel="icon" href="logo.png" type="image/png">
-    <meta name="theme-color" content="#ffffff">
-    <link rel="preload" href="Fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf" as="font" type="font/ttf" crossorigin>
-    <script>try{var d=document.documentElement,s=localStorage;["theme","font","size","motion"].forEach(function(k){var v=s.getItem(k);if(v&&v!=="light"&&v!=="default")d.dataset[k]=v})}catch(e){}</script>
-    <link rel="stylesheet" href="site.css">
+    <title>Raghav Prasanna</title>
+    <!-- The portfolio now lives in portfolio/; old links land there. -->
+    <link rel="canonical" href="https://dedrox2k.github.io/dedrox/portfolio/">
+    <meta http-equiv="refresh" content="0; url=portfolio/">
+    <script>location.replace("portfolio/" + location.search + location.hash);</script>
 </head>
-
 <body>
-
-    <header class="site-header">
-        <div class="site-id">
-            <button class="avatar-ring" type="button" data-stories aria-label="View Raghav's stories"><img src="images/bwme.png" alt="" width="44" height="44" decoding="async"></button>
-            <div class="site-id-text">
-                <a class="site-name" href="prototype.html">Raghav Prasanna<span class="verified" role="img" aria-label="Verified"></span></a>
-                <span class="site-loc">London, UK</span>
-            </div>
-        </div>
-        <nav class="site-nav" aria-label="Main">
-            <a href="about.html">About</a>
-            <a href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
-            <span class="site-clock"><time data-clock>--:--</time></span>
-        </nav>
-    </header>
-
-    <div class="shell">
-
-        <aside class="side" aria-label="About Raghav">
-            <h1 class="bio-title">Owning the problem, not just the solution.</h1>
-
-            <p class="bio-copy">
-                I'm Raghav, a product designer and creative technologist currently at
-                <a class="u-link" href="https://www.aircards.co/" target="_blank" rel="noopener"><span class="arrow-out">Aircards</span></a>.
-                I work across AI, data platforms, physical kiosks and early-stage products, and I speak the
-                language of both the user and the engineer, which saves a lot of headaches.
-            </p>
-
-            <nav class="bio-links" aria-label="Contact">
-                <a href="mailto:raghavprasanna2000@gmail.com"><span class="arrow-out is-mail">Email</span></a>
-                <a href="https://www.linkedin.com/in/raghav-prasanna-b530621b0/" target="_blank" rel="noopener"><span class="arrow-out">LinkedIn</span></a>
-                <a href="https://www.behance.net/raghavprasanna" target="_blank" rel="noopener"><span class="arrow-out">Behance</span></a>
-                <a href="https://github.com/dedrox2k" target="_blank" rel="noopener"><span class="arrow-out">GitHub</span></a>
-            </nav>
-
-            <p class="bio-status" data-status>It's late in London, so I'm probably prototyping, testing, or figuring something out.</p>
-        </aside>
-
-        <main>
-            <div class="work-head">
-                <div class="filter" data-filter role="group" aria-label="Filter projects">
-                    <span class="filter-thumb" aria-hidden="true"></span>
-                    <button type="button" data-value="all" aria-pressed="true">All</button>
-                    <button type="button" data-value="case">Case studies</button>
-                    <button type="button" data-value="built">Built &amp; shipped</button>
-                </div>
-                <span class="work-count" data-count aria-live="polite"></span>
-            </div>
-
-            <ul class="project-grid">
-                <li data-category="case">
-                    <a class="card" href="databridge.html">
-                        <div class="card-media is-contain">
-                            <img src="images/case/db-supplier-dashboard.svg" alt="Databridge supplier dashboard" loading="eager" decoding="async">
-                        </div>
-                        <h2 class="card-title">Designing trust for an AI data marketplace</h2>
-                        <ul class="tags"><li>Concept</li><li>Product design</li><li>AI</li></ul>
-                    </a>
-                </li>
-                <li data-category="built">
-                    <a class="card" href="https://dedrox2k.github.io/dedrox/airpaste.html" target="_blank" rel="noopener">
-                        <div class="card-media">
-                            <img src="images/proj-1.png" alt="AirPaste canvas with pinned images, notes and links" width="437" height="437" loading="eager" decoding="async">
-                            <span class="card-badge arrow-out">Try the beta</span>
-                        </div>
-                        <h2 class="card-title">A local-first canvas for people who think in pictures</h2>
-                        <ul class="tags"><li>Personal project</li><li>Desktop app</li><li>Beta</li></ul>
-                    </a>
-                </li>
-                <li data-category="built">
-                    <a class="card" href="https://www.listenr.in/" target="_blank" rel="noopener">
-                        <div class="card-media">
-                            <img src="images/proj-2.png" alt="Listenr website homepage" width="437" height="437" loading="eager" decoding="async">
-                            <span class="card-badge arrow-out">listenr.in</span>
-                        </div>
-                        <h2 class="card-title">Building and running the website and backend behind Listenr</h2>
-                        <ul class="tags"><li>Web</li><li>Backend</li><li>Live</li></ul>
-                    </a>
-                </li>
-                <li data-category="case">
-                    <a class="card" href="Case1.html">
-                        <div class="card-media">
-                            <img src="images/DEDROX.DSGN/CB1.jpg" alt="Clear Breath app screens" loading="lazy" decoding="async">
-                        </div>
-                        <h2 class="card-title">Logging a cigarette in 3 steps instead of 7</h2>
-                        <ul class="tags"><li>Health</li><li>Mobile app</li><li>CBT</li></ul>
-                    </a>
-                </li>
-                <li data-category="case">
-                    <a class="card" href="Case2.html">
-                        <div class="card-media">
-                            <img src="images/DEDROX.DSGN/AN1.jpg" alt="Air Buddy navigation app screens" loading="lazy" decoding="async">
-                        </div>
-                        <h2 class="card-title">Finding your gate, and your family, in a busy airport</h2>
-                        <ul class="tags"><li>Travel</li><li>AR</li><li>Mobile app</li></ul>
-                    </a>
-                </li>
-                <li data-category="case">
-                    <a class="card" href="case3.html">
-                        <div class="card-media">
-                            <img src="images/DEDROX.DSGN/f1.png" alt="Research board for a new app idea" loading="lazy" decoding="async">
-                        </div>
-                        <h2 class="card-title">How I research a new app idea before designing it</h2>
-                        <ul class="tags"><li>UX research</li><li>Desk research</li></ul>
-                    </a>
-                </li>
-            </ul>
-        </main>
-    </div>
-
-    <script src="site.js" defer></script>
+    <p><a href="portfolio/">Raghav Prasanna — portfolio</a></p>
 </body>
-
 </html>

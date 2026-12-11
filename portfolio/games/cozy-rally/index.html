@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Cozy Rally — Raghav Prasanna</title>
+    <meta name="description" content="A small snowy night drive in a PS1-style blizzard. Made in Unity by Raghav Prasanna.">
+    <meta property="og:title" content="Cozy Rally">
+    <meta property="og:description" content="A small snowy night drive in a PS1-style blizzard.">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="favicon.ico">
+    <link rel="canonical" href="https://dedrox2k.github.io/dedrox/portfolio/games/cozy-rally/">
+    <script defer data-domain="raghavprasanna.co.uk" src="https://plausible.io/js/script.outbound-links.file-downloads.tagged-events.js"></script>
+    <style>
+        @font-face { font-family: "Obel"; src: url("ObelMono-Regular.ttf") format("truetype"); font-display: swap; }
+        html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden; }
+        body { font: 14px/1.4 "Obel", ui-monospace, Menlo, Consolas, monospace; letter-spacing: .04em; }
+        #game { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; background: #000; outline: none; touch-action: none; }
+        .box { position: fixed; background: rgba(0, 0, 0, .86); color: #fff; padding: 10px 14px; white-space: pre; z-index: 2; }
+        #loading { left: 24px; bottom: 24px; }
+        /* page bar: top centre (the game has its own buttons in the top corners), hides itself while you play */
+        #bar { left: 50%; top: 14px; transform: translateX(-50%); display: flex; gap: 18px; padding: 8px 14px; transition: opacity .35s, transform .35s; }
+        #bar.away { opacity: 0; transform: translate(-50%, -8px); pointer-events: none; }
+        #bar a, #bar button { color: #fff; text-decoration: none; background: none; border: 0; padding: 0; font: inherit; letter-spacing: inherit; cursor: pointer; opacity: .6; }
+        #bar a:hover, #bar button:hover, #bar a:focus-visible, #bar button:focus-visible { opacity: 1; color: #ffb866; }
+        #msg { left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: min(520px, 86vw); white-space: normal; display: none; }
+        .hide { display: none !important; }
+    </style>
+</head>
+<body>
+    <canvas id="game" tabindex="-1"></canvas>
+    <nav id="bar" class="box"><a id="back" href="../../play.html">&larr; BACK TO PLAY</a><button id="fs" class="hide" type="button">FULLSCREEN</button></nav>
+    <div id="loading" class="box">LOADING COZY RALLY  000%</div>
+    <div id="msg" class="box"></div>
+
+    <script>
+        var canvas = document.getElementById("game");
+        var loading = document.getElementById("loading");
+        var msg = document.getElementById("msg");
+        var glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>?";
+
+        // Same scramble as the in-game boxes: random glyphs that resolve left to right.
+        function scramble(el, text, done) {
+            var t = 0;
+            var id = setInterval(function () {
+                t += 2;
+                var out = "";
+                for (var i = 0; i < text.length; i++)
+                    out += (i < t || text[i] === " ") ? text[i] : glyphs[(Math.random() * glyphs.length) | 0];
+                el.textContent = out;
+                if (t >= text.length) { clearInterval(id); if (done) done(); }
+            }, 28);
+        }
+        function eat(el, done) {
+            var text = el.textContent;
+            var id = setInterval(function () {
+                text = text.slice(0, -2);
+                el.textContent = text;
+                if (!text.length) { clearInterval(id); el.classList.add("hide"); if (done) done(); }
+            }, 18);
+        }
+        function show(text) { msg.style.display = "block"; scramble(msg, text); }
+
+        // Bar shows on load, hides after 4 s, comes back when the mouse goes near the top middle (or on a tap near the top).
+        function autoHideBar() {
+            var bar = document.getElementById("bar"), timer;
+            function wake() { bar.classList.remove("away"); clearTimeout(timer); timer = setTimeout(function () { bar.classList.add("away"); }, 4000); }
+            function near(x, y) { return y < 70 && Math.abs(x - innerWidth / 2) < 220; }
+            addEventListener("mousemove", function (e) { if (near(e.clientX, e.clientY)) wake(); });
+            addEventListener("touchstart", function (e) { var t = e.touches[0]; if (t && near(t.clientX, t.clientY)) wake(); }, { passive: true });
+            bar.addEventListener("mouseenter", function () { clearTimeout(timer); bar.classList.remove("away"); });
+            bar.addEventListener("mouseleave", wake);
+            wake();
+        }
+
+        scramble(loading, "LOADING COZY RALLY  000%");
+
+        var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        var config = {
+            arguments: [],
+            dataUrl: "Build/WebGL.data.unityweb",
+            frameworkUrl: "Build/WebGL.framework.js.unityweb",
+            codeUrl: "Build/WebGL.wasm.unityweb",
+            streamingAssetsUrl: "StreamingAssets",
+            companyName: "Raghav Prasanna",
+            productName: "Cozy Rally",
+            productVersion: "0.1.0",
+            showBanner: function (text, type) { if (type === "error") show(text.toUpperCase()); },
+        };
+        if (isMobile) config.devicePixelRatio = 1; // phones: render at CSS pixels (the game is low-res anyway)
+
+        var script = document.createElement("script");
+        script.src = "Build/WebGL.loader.js";
+        script.onload = function () {
+            createUnityInstance(canvas, config, function (p) {
+                var pct = ("00" + Math.round(p * 100)).slice(-3);
+                loading.textContent = "LOADING COZY RALLY  " + pct + "%";
+            }).then(function (unity) {
+                loading.textContent = "LOADING COZY RALLY  100%";
+                setTimeout(function () { eat(loading); }, 300);
+                var fs = document.getElementById("fs");
+                if (!isMobile) {
+                    fs.classList.remove("hide");
+                    fs.onclick = function () { unity.SetFullscreen(1); };
+                }
+                canvas.focus();
+                autoHideBar();
+            }).catch(function (e) {
+                show("COULDN'T START THE GAME. " + String(e).toUpperCase());
+            });
+        };
+        script.onerror = function () { show("COULDN'T LOAD THE GAME FILES. TRY REFRESHING."); };
+        document.body.appendChild(script);
+    </script>
+</body>
+</html>

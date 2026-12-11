@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waave — Raghav Prasanna</title>
+    <meta name="description" content="Waave case study: a finance app that puts budget nudges inside everyday UPI payments, from a two-week research sprint to tested designs.">
+
+    <meta property="og:title" content="Waave — Payments, budgeting and expense tracking in one app">
+    <meta property="og:description" content="UX case study: nudging people before they overspend, right inside the UPI payment.">
+    <meta property="og:image" content="https://dedrox2k.github.io/dedrox/portfolio/images/og-card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Raghav Prasanna's ID card: product designer based in London">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://dedrox2k.github.io/dedrox/portfolio/images/og-card.jpg">
+
+    <link rel="icon" href="logo.png" type="image/png">
+    <meta name="theme-color" content="#dcf0f1">
+    <link rel="preload" href="Fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf" as="font" type="font/ttf" crossorigin>
+    <script>try{var d=document.documentElement,s=localStorage;["font","size","motion","side","read"].forEach(function(k){var v=s.getItem(k);if(v&&v!=="light"&&v!=="default")d.dataset[k]=v});var q=location.search;if(/[?&]tldr(=|&|$)/.test(q))d.dataset.read="tldr";else if(/[?&]full(=|&|$)/.test(q))delete d.dataset.read}catch(e){}</script>
+    <link rel="canonical" href="https://dedrox2k.github.io/dedrox/portfolio/waave.html">
+    <meta property="og:url" content="https://dedrox2k.github.io/dedrox/portfolio/waave.html">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://dedrox2k.github.io/dedrox/portfolio/waave.html#work", "url": "https://dedrox2k.github.io/dedrox/portfolio/waave.html", "name": "Waave: payments, budgeting and expense tracking in one app", "headline": "Waave: payments, budgeting and expense tracking in one app", "description": "Waave case study: a finance app that puts budget nudges inside everyday UPI payments, from a two-week research sprint to tested designs.", "image": "https://dedrox2k.github.io/dedrox/portfolio/images/case/waave/hero.webp", "keywords": "Fintech, UX design, UPI, Budgeting, Mobile app", "inLanguage": "en-GB", "author": {"@type": "Person", "@id": "https://dedrox2k.github.io/dedrox/portfolio/#person", "name": "Raghav Prasanna", "url": "https://dedrox2k.github.io/dedrox/portfolio/"}, "isPartOf": {"@id": "https://dedrox2k.github.io/dedrox/portfolio/#website"}, "dateCreated": "2025"}
+    </script>
+    <script defer data-domain="raghavprasanna.co.uk" src="https://plausible.io/js/script.outbound-links.file-downloads.tagged-events.js"></script>
+    <script>window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}</script>
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="waave.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="site-id">
+            <button class="avatar-ring" type="button" data-stories aria-label="View Raghav's stories"><img src="images/bwme.png" alt="" width="44" height="44" decoding="async"></button>
+            <div class="site-id-text">
+                <a class="site-name" href="./">Raghav Prasanna<span class="verified" role="img" aria-label="Verified"></span></a>
+                <span class="site-loc"><time data-clock>--:--</time> in London<span class="site-activity" data-activity></span></span>
+            </div>
+        </div>
+        <nav class="site-nav" aria-label="Main">
+            <a class="nav-tab" href="./#work" data-nav="cases">Projects<kbd aria-hidden="true">1</kbd></a>
+            <a class="nav-tab" href="./#play" data-nav="play">Play<kbd aria-hidden="true">2</kbd></a>
+            <a class="nav-tab" href="./#about" data-nav="about">About<kbd aria-hidden="true">3</kbd></a>
+        </nav>
+        <span class="nav-title" aria-hidden="true"></span>
+        <div class="site-actions">
+            <a class="nav-resume" href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
+            <a class="nav-cta" href="mailto:raghavprasanna2000@gmail.com" title="Open to roles: email me"><i aria-hidden="true"></i>Hire me</a>
+        </div>
+        <span class="nav-progress" aria-hidden="true"></span>
+    </header>
+
+    <div class="shell">
+
+        <aside class="side case-side" aria-label="Case study navigation">
+            <div class="case-bar">
+                <nav class="crumbs" aria-label="Breadcrumb"><a href="./#work">Projects</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Waave</span></nav>
+            </div>
+            <div class="read-mode" role="group" aria-label="Reading length" data-read-toggle>
+                <button type="button" data-read-btn="full" aria-pressed="true">Full</button>
+                <button type="button" data-read-btn="tldr" aria-pressed="false">TL;DR</button>
+            </div>
+            <p class="read-mode-note" data-read-time></p>
+            <nav aria-label="On this page">
+                <ul class="toc">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#context">Context</a></li>
+                    <li><a href="#users">Users</a></li>
+                    <li><a href="#market">Competition</a></li>
+                    <li><a href="#insight">The insight</a></li>
+                    <li><a href="#personas">Personas</a></li>
+                    <li><a href="#concept">Concept</a></li>
+                    <li><a href="#flow">Journey &amp; flow</a></li>
+                    <li><a href="#design">The app</a></li>
+                    <li><a href="#results">Results</a></li>
+                    <li><a href="#differently">What I'd do differently</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="case-body has-tldr">
+
+            <section class="case-section case-intro" id="overview" data-tldr>
+                <h1 class="case-title">Waave</h1>
+                <p class="case-sub">An all-in-one finance app for payments, budgeting and expense tracking</p>
+                <p>Most money apps tell you what you spent after it's gone. Waave puts the nudge inside the payment itself: you pick a category as you pay over UPI, and it tells you if that payment takes you over budget.</p>
+
+                <dl class="case-meta is-3">
+                    <div><dt>Industry</dt><dd>Fintech</dd></div>
+                    <div><dt>Duration</dt><dd>Aug – Oct 2025</dd></div>
+                    <div><dt>Role</dt><dd>User experience designer</dd></div>
+                </dl>
+            </section>
+
+            <figure class="case-hero is-43">
+                <img src="images/case/waave/hero.webp" width="1600" height="1200" alt="Waave on desktop and phone: the dashboard with total balance, last seven days of spending, categories and savings jars" loading="eager" fetchpriority="high" decoding="async">
+            </figure>
+
+            <section class="case-section case-row" id="context" data-tldr>
+                <h3>The context</h3>
+                <div>
+                    <p>Finance tools aren't short of features. They're hard to stick with because they feel like work: <span class="cs-mark">too manual, too technical, or too far from how people actually spend</span>. The aim was to make managing money part of everyday routines instead of a chore.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="sprint">
+                <h3>Research sprint</h3>
+                <div>
+                    <p>Two weeks: the first on users, the second on the market.</p>
+                </div>
+            </section>
+
+            <section class="case-section" id="users">
+                <h2>Week 1: Understanding users</h2>
+                <p>I ran a survey with <strong>50 people aged 18 to 35</strong>, 85% of them with their own income, and followed up with <strong>8 in-depth interviews</strong>.</p>
+                <figure class="case-figure">
+                    <img src="images/case/waave/survey-charts.webp" width="1216" height="789" alt="Two pie charts: how often people track expenses, mostly monthly (40%), and the challenges with finance apps, led by manual entry (56%) and lost interest (24%)" loading="lazy" decoding="async">
+                </figure>
+                <div class="cs-pair is-text">
+                    <div>
+                        <h3>From the survey</h3>
+                        <ul>
+                            <li>Manual entry makes tracking expenses hard</li>
+                            <li>Privacy and setup worries put people off</li>
+                            <li>People want automatic tracking and bill reminders</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>From the interviews</h3>
+                        <ul>
+                            <li>Many apps feel demanding and intrusive</li>
+                            <li>Setup is tedious and asks for a lot of commitment</li>
+                            <li>App notifications mostly get ignored</li>
+                        </ul>
+                    </div>
+                </div>
+                <figure class="case-figure">
+                    <img src="images/case/waave/interview-notes.webp" width="1920" height="1734" alt="Interview notes on sticky notes grouped into themes: people don't manage money seriously, tracking habits are weak, and budgeting feels stressful and formal, with two survey quotes about going back to pen and paper or Excel" loading="lazy" decoding="async">
+                </figure>
+                <figure class="case-figure">
+                    <img src="images/case/waave/affinity-map.webp" width="1296" height="1378" alt="Affinity map with four themes: manual entry and forgetting, privacy and setup concerns, wanting automation, and confusing dashboards" loading="lazy" decoding="async">
+                    <figcaption>Everything people said, grouped into four themes.</figcaption>
+                </figure>
+                <figure class="case-figure">
+                    <img src="images/case/waave/research-quotes.webp" width="1920" height="1448" alt="Four quotes from articles and founders saying no money app has made everyday finances engaging, and that budgeting feels like adult responsibility rather than fun" loading="lazy" decoding="async">
+                    <figcaption>Desk research said the same thing: no one has made everyday money feel engaging yet.</figcaption>
+                </figure>
+            </section>
+
+            <section class="case-section" id="market">
+                <h2>Week 2: The competition</h2>
+                <p>I audited the main money apps to see how they tackle the problem, how well it works, and who they're really built for.</p>
+                <figure class="case-figure">
+                    <img src="images/case/waave/competitor-audit.webp" width="1488" height="2000" alt="UX audit of Spendee, Quicken Simplifi and Goodbudget: their core features, onboarding, adding income and expenses, insights and notifications" loading="lazy" decoding="async">
+                </figure>
+                <figure class="wv-board">
+                    <div class="wv-board-scroll" tabindex="0" role="region" aria-label="Competitor comparison, scrolls sideways">
+                    <table class="wv-tbl is-compare">
+                        <thead><tr><th scope="col">Compared on</th><th scope="col"><span class="wv-brand" style="--c:#f59e0b">Spendee</span></th><th scope="col"><span class="wv-brand" style="--c:#5b3fe0">Quicken Simplifi</span></th><th scope="col"><span class="wv-brand" style="--c:#43a047">Goodbudget</span></th></tr></thead>
+                        <tbody>
+                            <tr class="wv-group"><th colspan="4" scope="colgroup">General</th></tr>
+                            <tr><th scope="row">Type</th><td>Direct</td><td>Direct</td><td>Direct</td></tr>
+                            <tr><th scope="row">Based in</th><td>Czech Republic</td><td>United States and Canada</td><td>United States</td></tr>
+                            <tr><th scope="row">What it offers</th><td><ul><li>Income and expense tracking</li><li>Budgets</li><li>Goal tracking</li><li>Personalised calculations and predictions</li><li>Reports and insights</li><li>Different types of wallets</li><li>Bank connections</li><li>Alerts and reminders</li></ul></td><td><ul><li>Spending plan</li><li>Savings goals</li><li>Watchlists</li><li>Account aggregation</li><li>Custom reports</li><li>Achievements</li><li>No ads</li></ul></td><td><ul><li>Envelope budgeting</li><li>Expense tracking</li><li>Sharing across devices</li><li>Bill tracking</li><li>Reports and graphs</li></ul></td></tr>
+                            <tr><th scope="row">Website</th><td><a href="https://www.spendee.com/" rel="noopener" target="_blank">spendee.com</a></td><td><a href="https://www.quicken.com/products/simplifi/" rel="noopener" target="_blank">quicken.com/products/simplifi</a></td><td><a href="https://goodbudget.com/" rel="noopener" target="_blank">goodbudget.com</a></td></tr>
+                            <tr><th scope="row">Built for</th><td>Individuals and households who want to track spending, tune their budgets and understand their habits</td><td><ul><li>Young professionals</li><li>Families</li><li>Tech-savvy users</li><li>Anyone after financial clarity</li></ul></td><td>Young professionals and students managing expenses, and families tracking household spending and saving</td></tr>
+                            <tr><th scope="row">Promise</th><td>Manage all your money in one place</td><td><ul><li>Personalised planning</li><li>User-centred design</li><li>Positive reinforcement</li><li>Every account in one view</li><li>No ads</li></ul></td><td>The envelope method, made simple</td></tr>
+                            <tr class="wv-group"><th colspan="4" scope="colgroup">First impressions</th></tr>
+                            <tr><th scope="row">Website</th><td>Confusing to add new expenses and income</td><td>Clean, customisable dashboard, but the web app lags</td><td>Clean and easy: everything goes into envelopes</td></tr>
+                            <tr><th scope="row">App</th><td>Easy to follow; adding income and expenses is simple</td><td>Card-based app that gives a full picture on the go</td><td>Setting a monthly budget is quick and the UI gets to the point</td></tr>
+                            <tr class="wv-group"><th colspan="4" scope="colgroup">Interactions</th></tr>
+                            <tr><th scope="row">Features</th><td>Everything works well and is easy to find and categorise</td><td>No multiple or rollover budgets, and no year-long budgeting</td><td>Everything works well and is easy to find</td></tr>
+                            <tr><th scope="row">Accessibility</th><td><ul><li>Many languages, currencies and banks</li><li>Web, iOS and Android</li></ul></td><td><ul><li>Small, low-contrast icons are hard to find</li><li>Charts give an at-a-glance view</li></ul></td><td><ul><li>Many languages, currencies and banks</li><li>Web, iOS and Android</li></ul></td></tr>
+                            <tr><th scope="row">Setup</th><td>Straightforward</td><td>Simple: an email and a phone number for two-factor sign-in</td><td>Hard for beginners, fine after that</td></tr>
+                            <tr><th scope="row">Navigation</th><td>Simple</td><td>Logical layout that looks good and feels intuitive</td><td>One simple menu: envelopes, transactions, accounts, reports, settings</td></tr>
+                            <tr class="wv-group"><th colspan="4" scope="colgroup">Look and content</th></tr>
+                            <tr><th scope="row">Visual design</th><td>Clean and pleasant</td><td>Modern and intuitive, with a dark mode</td><td>Clean and pleasant</td></tr>
+                            <tr><th scope="row">Tone</th><td>Friendly and easy to understand</td><td>Friendly and engaging; makes money feel less daunting</td><td>Practical, supportive, easy</td></tr>
+                            <tr><th scope="row">Detail</th><td>All the key information</td><td>Explains every feature in detail</td><td>All the key information</td></tr>
+                            <tr class="wv-group"><th colspan="4" scope="colgroup">Premium</th></tr>
+                            <tr><th scope="row">Plans</th><td>3 plans: ₹410 a month, ₹2,450 a year, ₹10,600 for life</td><td>Yes</td><td>Plus and Premium tiers on top of the free version</td></tr>
+                            <tr><th scope="row">Price</th><td>Affordable for working people</td><td><ul><li>$2.99 a month (billed yearly) in year one</li><li>$5.99 a month after that</li><li>30-day money-back guarantee</li></ul></td><td><ul><li>Plus: $8 a month or $70 a year</li><li>Premium: $10 a month or $80 a year</li></ul></td></tr>
+                            <tr><th scope="row">Value for money</th><td>Yes</td><td>Yes: a strong feature set for less than YNAB or Monarch</td><td>Yes</td></tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </figure>
+                <p class="cs-pull">Most tools explain your spending after it happens. Very few help in the moment you decide.</p>
+                <figure class="wv-board">
+                    <div class="wv-board-scroll">
+                    <table class="wv-tbl">
+                        <thead><tr><th scope="col">What users struggle with</th><th scope="col">What the market offers</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Manual entry</th><td>Most apps, like Spendee and Monefy, need you to type everything in. Only Walnut tracks automatically, through SMS.</td></tr>
+                            <tr><th scope="row">Privacy worries</th><td>Walnut and Money View need access to your SMS.</td></tr>
+                            <tr><th scope="row">Patchy automation</th><td>Automatic sync in Quicken and Goodbudget is limited or paid-only.</td></tr>
+                            <tr><th scope="row">Too simple or too complex</th><td>YNAB and Quicken are powerful but complex. Monefy is simple but does little.</td></tr>
+                            <tr><th scope="row">Weak support for India</th><td>PocketGuard, YNAB and Mint have no UPI and limited support for Indian banks.</td></tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </figure>
+                <figure class="wv-board">
+                    <div class="wv-board-scroll">
+                    <table class="wv-tbl">
+                        <thead><tr><th scope="col">App</th><th scope="col">What it offers</th><th scope="col">What's missing</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Jupiter</th><td>UPI, multiple banks, insights, budgets</td><td><span class="is-gap">No nudge before you pay</span></td></tr>
+                            <tr><th scope="row">PhonePe, GPay</th><td>Basic UPI summaries</td><td><span class="is-gap">No savings features</span></td></tr>
+                            <tr><th scope="row">MoneyFy</th><td>UPI, with planning focused on investments</td><td><span class="is-gap">Not built for daily spending or budgets</span></td></tr>
+                            <tr><th scope="row">CRED</th><td>UPI, credit card payments, rewards, spend insights, credit score</td><td><span class="is-gap">No category pick, no real-time nudge</span></td></tr>
+                            <tr class="is-us"><th scope="row">Waave</th><td>UPI with categories, budgets and savings jars</td><td><span class="is-win">Nudges you before you pay</span></td></tr>
+                        </tbody>
+                    </table>
+                    </div>
+                    <figcaption>UPI apps handle the payment, but none of them nudges you before it goes through.</figcaption>
+                </figure>
+            </section>
+
+            <section class="case-section case-row" id="insight" data-tldr>
+                <h3>The insight</h3>
+                <div>
+                    <p>UPI is how people in India pay for almost everything, every day. But even the UPI apps with money tools don't guide spending habits, and none of them step in before a payment.</p>
+                    <p class="cs-pull">How can we help people manage daily spending and build saving habits through the payments they already make?</p>
+                </div>
+            </section>
+
+            <section class="case-section" id="personas">
+                <h2>Who it's for</h2>
+                <p>Two personas put the patterns from research into real lives: one with a steady salary who spends on impulse, and one with an unpredictable income who keeps trying to save.</p>
+                <figure class="wv-board">
+                    <div class="wv-persona">
+                        <div class="wv-p-side">
+                            <img src="images/case/waave/abhishek.webp" width="409" height="304" alt="Abhishek smiling at his desk with a laptop" loading="lazy" decoding="async">
+                            <span class="wv-p-tag">Primary persona</span>
+                            <div class="wv-p-name">Abhishek, 25</div>
+                            <div class="wv-p-role">Software engineer, Bangalore</div>
+                            <div class="wv-p-bio">Rents an apartment in a housing society and works at a major tech firm.</div>
+                            <div class="wv-p-traits"><span>Impulsive</span><span>Techy</span><span>Lazy</span></div>
+                            <dl class="wv-p-facts"><dt>Income</dt><dd>Stable, ₹90,000 a month</dd></dl>
+                        </div>
+                        <div class="wv-p-main">
+                            <div class="wv-p-group"><div class="wv-p-h">Behaviours</div><div class="wv-p-notes"><div>Pays by UPI for nearly everything: coffee, dining, shopping</div><div>Tracks big monthly costs like rent and EMIs, but ignores small daily spends</div><div>Often buys on impulse: fashion, gadgets, eating out</div></div></div>
+                            <div class="wv-p-group is-pain"><div class="wv-p-h">Pain points</div><div class="wv-p-notes"><div>Surprised by his credit card bill at the end of the month</div><div>Knows he overspends, but tracking feels tedious</div><div>Budgeting apps feel too complex, or far from the moment he spends</div></div></div>
+                            <div class="wv-p-group is-want"><div class="wv-p-h">Wants and needs</div><div class="wv-p-notes"><div>Simple reminders to rein in lifestyle spending</div><div>To save more, with nudges at the right moment</div><div>Automatic suggestions, not heavy manual tracking</div></div></div>
+                        </div>
+                    </div>
+                </figure>
+                <figure class="wv-board">
+                    <div class="wv-persona is-green">
+                        <div class="wv-p-side">
+                            <img src="images/case/waave/deepa.webp" width="409" height="304" alt="Deepa smiling at a table with her laptop" loading="lazy" decoding="async">
+                            <span class="wv-p-tag">Secondary persona</span>
+                            <div class="wv-p-name">Deepa, 19</div>
+                            <div class="wv-p-role">Student and freelance designer, Pune</div>
+                            <div class="wv-p-bio">Studying for a BA and freelancing on the side. Lives in a hostel.</div>
+                            <div class="wv-p-traits"><span>Spontaneous</span><span>Resourceful</span><span>Ambitious</span></div>
+                            <dl class="wv-p-facts"><dt>Income</dt><dd>Unpredictable: an allowance from her parents plus freelance gigs</dd></dl>
+                        </div>
+                        <div class="wv-p-main">
+                            <div class="wv-p-group"><div class="wv-p-h">Behaviours</div><div class="wv-p-notes"><div>Makes lots of small UPI payments for food, travel and bills</div><div>Money comes in bursts: sometimes plenty, sometimes she has to ration</div><div>Tries to save for a phone, a trip or a course, but always ends up spending</div></div></div>
+                            <div class="wv-p-group is-pain"><div class="wv-p-h">Pain points</div><div class="wv-p-notes"><div>Money vanishes through tiny spends</div><div>Anxious at the end of the month, and guilty about missed goals</div><div>Money apps don’t fit her freelance, up-and-down income</div></div></div>
+                            <div class="wv-p-group is-want"><div class="wv-p-h">Wants and needs</div><div class="wv-p-notes"><div>Daily reminders and simple, visual goals</div><div>Motivated by goal progress, not abstract budgets</div><div>To be more aware of spending she doesn’t need</div></div></div>
+                        </div>
+                    </div>
+                </figure>
+            </section>
+
+            <section class="case-section" id="concept" data-tldr>
+                <h2>The concept</h2>
+                <p>Because UPI is at the centre of daily spending, the idea was to build awareness straight into that flow, instead of asking people to open a separate app.</p>
+                <div class="cs-pair is-text">
+                    <div>
+                        <h3>What it does</h3>
+                        <ul>
+                            <li>Builds better habits through daily, conscious spending over UPI</li>
+                            <li>Fits into how people already pay, with nothing new to learn</li>
+                            <li>Gives simple insights and helps people reach their goals</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Key features</h3>
+                        <ul>
+                            <li>Payments through UPI</li>
+                            <li>Spending categories, each with its own limit</li>
+                            <li>Alerts and nudges before you overspend</li>
+                            <li>Savings goals</li>
+                            <li>Quick setup and onboarding</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="case-section" id="flow">
+                <h2>Journey, flow and wireframes</h2>
+                <p>I mapped the whole journey, from hearing about the app to using it every day, then drew the flow for each key task.</p>
+                <figure class="wv-board">
+                    <div class="wv-board-scroll" tabindex="0" role="region" aria-label="Customer journey map, scrolls sideways">
+                    <div class="wv-journey">
+                        <div></div>
+                        <div class="wv-j-stage" style="--o:0.35"><i></i><small>01</small>Awareness</div>
+                        <div class="wv-j-stage" style="--o:0.5"><i></i><small>02</small>Consideration</div>
+                        <div class="wv-j-stage" style="--o:0.65"><i></i><small>03</small>Acquisition</div>
+                        <div class="wv-j-stage" style="--o:0.8"><i></i><small>04</small>Service</div>
+                        <div class="wv-j-stage" style="--o:1"><i></i><small>05</small>Loyalty</div>
+                        <div class="wv-j-row">Doing</div>
+                        <div class="wv-j-cell">Sees an ad or hears about the app</div>
+                        <div class="wv-j-cell">Explores features and compares apps</div>
+                        <div class="wv-j-cell">Downloads the app and onboards</div>
+                        <div class="wv-j-cell">Pays and tags categories</div>
+                        <div class="wv-j-cell">Uses it often and shares feedback</div>
+                        <div class="wv-j-row">Goals</div>
+                        <div class="wv-j-cell">Get spending under control and track savings</div>
+                        <div class="wv-j-cell">Find an app that’s easy, secure and insightful</div>
+                        <div class="wv-j-cell">Quick onboarding and setup</div>
+                        <div class="wv-j-cell">Payment done, categories set up</div>
+                        <div class="wv-j-cell">Feels empowered and in control</div>
+                        <div class="wv-j-row">Feeling</div>
+                        <div class="wv-j-cell is-feel"><span class="wv-mood" role="img" aria-label="Mood 4 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Curious and excited</div>
+                        <div class="wv-j-cell is-feel"><span class="wv-mood" role="img" aria-label="Mood 3 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>Hopeful, still weighing it up</div>
+                        <div class="wv-j-cell is-feel"><span class="wv-mood" role="img" aria-label="Mood 4 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Motivated, trying the features</div>
+                        <div class="wv-j-cell is-feel"><span class="wv-mood" role="img" aria-label="Mood 3 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>Interested, wants clarity on features</div>
+                        <div class="wv-j-cell is-feel"><span class="wv-mood" role="img" aria-label="Mood 5 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Confident and satisfied; the habit starts</div>
+                        <div class="wv-j-row">Opportunities</div>
+                        <div class="wv-j-cell is-opp">Clear branding and social proof</div>
+                        <div class="wv-j-cell is-opp">Quick setup and a short demo</div>
+                        <div class="wv-j-cell is-opp">Easy sign-up, with tips and guidance</div>
+                        <div class="wv-j-cell is-opp">Easy category setup and positive feedback</div>
+                        <div class="wv-j-cell is-opp">Rewards, referrals, regular insights</div>
+                        <div class="wv-j-row">Pain points</div>
+                        <div class="wv-j-cell is-pain">Distrust, and inertia about a new app</div>
+                        <div class="wv-j-cell is-pain">Privacy fears, worry it’s complex</div>
+                        <div class="wv-j-cell is-pain">Confusing steps and setup</div>
+                        <div class="wv-j-cell is-pain">Too much information, unclear purpose</div>
+                        <div class="wv-j-cell is-pain">The habit doesn’t stick; motivation drops</div>
+                    </div>
+                    </div>
+                </figure>
+                <figure class="wv-board">
+                    <div class="wv-flow-wrap"><div class="wv-board-scroll" tabindex="0" role="region" aria-label="User flow diagram, scrolls sideways">
+                        <svg class="wv-flow" viewBox="0 0 1000 425" role="img" aria-labelledby="wv-flow-t"><title id="wv-flow-t">The conscious payment flow. From the home page you start a payment and enter an amount. You can skip and pay straight away, or pick a category. If the payment is within that category’s budget, it goes through. If not, you see an overspending alert and can cancel, edit the amount, or continue anyway.</title><defs><marker id="wv-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9" fill="none" stroke="#9aa3b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g marker-end="url(#wv-ah)"><path class="e" d="M130 140 H158"/><path class="e" d="M290 140 H318"/><path class="e" d="M450 140 H488"/><path class="e" d="M466 140 V60 H488"/><path class="e" d="M620 140 H654"/><path class="e" d="M784 140 H818"/><path class="e" d="M620 60 H890 V118"/><path class="e" d="M720 188 V226"/><path class="e" d="M565 300 V328"/><path class="e" d="M720 300 V328"/><path class="e" d="M875 300 V328"/><path class="e" d="M940 350 H985 V140 H962"/><path class="e is-back" d="M720 370 V402 H385 V162"/></g><path class="e" d="M720 268 V300 M565 300 H875"/><g class="n is-start"><rect x="10" y="120" width="120" height="40" rx="10"/><text x="70" y="140">Home</text></g><g class="n"><rect x="160" y="120" width="130" height="40" rx="10"/><text x="225" y="140">Start payment</text></g><g class="n"><rect x="320" y="120" width="130" height="40" rx="10"/><text x="385" y="140">Enter amount</text></g><g class="n"><rect x="490" y="40" width="130" height="40" rx="10"/><text x="555" y="60">Skip and pay</text></g><g class="n"><rect x="490" y="120" width="130" height="40" rx="10"/><text x="555" y="140">Pick a category</text></g><g class="n is-ask"><path d="M720 92 L784 140 L720 188 L656 140 Z"/><text x="720" y="132">Within</text><text x="720" y="148">budget?</text></g><g class="n is-done"><rect x="820" y="120" width="140" height="40" rx="10"/><text x="890" y="140">Payment made</text></g><g class="n is-alert"><rect x="640" y="228" width="160" height="40" rx="10"/><text x="720" y="248">Overspending alert</text></g><g class="n"><rect x="500" y="330" width="130" height="40" rx="20"/><text x="565" y="350">Cancel payment</text></g><g class="n"><rect x="655" y="330" width="130" height="40" rx="10"/><text x="720" y="350">Edit amount</text></g><g class="n"><rect x="810" y="330" width="130" height="40" rx="10"/><text x="875" y="350">Continue anyway</text></g><text class="lbl" x="801" y="128">Yes</text><text class="lbl" x="734" y="207" style="text-anchor:start">No</text><text class="lbl" x="552" y="390">Back to the amount</text></svg>
+                    </div>
+                    <div class="wv-flow-key" aria-hidden="true"><span style="--k:#2d6aff">Start</span><span style="--k:#f0c35a">Decision</span><span style="--k:#f2a7a7">Alert</span><span style="--k:#8fd3b2">Payment made</span></div></div>
+                    <figcaption>The key flow: a payment that checks your budget before it goes through.</figcaption>
+                </figure>
+                <figure class="case-figure">
+                    <img src="images/case/waave/wireframes.webp" width="2000" height="1108" alt="Low-fidelity wireframes for onboarding, linking UPI accounts, payments, categories, jars and the dashboard" loading="lazy" decoding="async">
+                    <figcaption>Wireframes to settle the structure before any visual design.</figcaption>
+                </figure>
+            </section>
+
+            <section class="case-section" id="design" data-tldr>
+                <h2>The app</h2>
+                <p class="wv-lead">Each screen below is live. Tap through it the way you would on a phone.</p>
+
+                <div class="wv-feature">
+                    <div>
+                        <h3>Onboarding</h3>
+                        <p>A few short screens with light animation explain what the app is for, so people can start quickly.</p>
+                        <p class="wv-try">Try it: pick the goal that fits you</p>
+                    </div>
+                    <div class="wv-phone" data-demo="onboarding" role="group" aria-label="Try the onboarding"></div>
+                </div>
+
+                <div class="wv-feature">
+                    <div>
+                        <h3>Account setup</h3>
+                        <p>New users sign up and link their bank accounts to get going.</p>
+                        <p class="wv-try">Try it: verify, then link a bank</p>
+                    </div>
+                    <div class="wv-phone" data-demo="setup" role="group" aria-label="Try the account setup"></div>
+                </div>
+
+                <div class="wv-feature">
+                    <div>
+                        <h3>The smarter way to UPI</h3>
+                        <p>You choose a category before each payment. If the payment takes you over that category's budget, you get an alert in the moment, so every payment is a conscious one.</p>
+                        <p class="wv-try">Try it: change the amount and switch categories</p>
+                    </div>
+                    <div class="wv-phone" data-demo="pay" role="group" aria-label="Try a payment"></div>
+                </div>
+
+                <div class="wv-feature">
+                    <div>
+                        <h3>Not now? No problem</h3>
+                        <p>Forgot to pick a category? You're asked to assign it the next time you open the app.</p>
+                        <p class="wv-try">Try it: pay now, sort it later</p>
+                    </div>
+                    <div class="wv-phone" data-demo="later" role="group" aria-label="Try categorising later"></div>
+                </div>
+
+                <div class="wv-feature">
+                    <div>
+                        <h3>Smart categories</h3>
+                        <p>All your spending categories in one place, with how much of each you've used. You can edit or add categories to fit how you live.</p>
+                        <p class="wv-try">Try it: tap a category to edit its limit</p>
+                    </div>
+                    <div class="wv-phone" data-demo="categories" role="group" aria-label="Try the categories"></div>
+                </div>
+
+                <div class="wv-feature">
+                    <div>
+                        <h3>Jars for goals</h3>
+                        <p>Jars help you save for longer-term goals. Add money any time, watch a progress bar fill, and see how many days are left to hit your target.</p>
+                        <p class="wv-try">Try it: add money, or start a new jar</p>
+                    </div>
+                    <div class="wv-phone" data-demo="jars" role="group" aria-label="Try the savings jars"></div>
+                </div>
+
+                <div class="wv-feature">
+                    <div>
+                        <h3>Home</h3>
+                        <p>Send or receive money over UPI, see your latest transactions, and jump to your categories and jars, all from one screen.</p>
+                        <p class="wv-try">Try it: hide your balance, swipe the cards, scroll</p>
+                    </div>
+                    <div class="wv-phone" data-demo="home" role="group" aria-label="Try the home screen"></div>
+                </div>
+
+                <div class="wv-after">
+                    <h3>Dashboards</h3>
+                    <p>Dashboards built for quick checks on mobile and more depth on desktop: compare categories, follow your progress and spot what to change.</p>
+                    <figure class="case-figure">
+                        <img src="images/case/waave/dashboard-analytics.webp" width="2000" height="1540" alt="Desktop dashboard with balance, weekly spend, total spend by month, jars status and categories, next to the phone analytics screen with a spending trend chart" loading="lazy" decoding="async">
+                    </figure>
+                    <figure class="case-figure">
+                        <img src="images/case/waave/transactions.webp" width="2000" height="1436" alt="Manage transactions on desktop: spending by category, spending trend, totals spent and received, a transaction list, and a six-month breakdown for one merchant" loading="lazy" decoding="async">
+                    </figure>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="results" data-tldr>
+                <h3>Results from testing</h3>
+                <div class="case-stats">
+                    <div><b>80%</b><span>set up savings jars and tracked goals in testing</span></div>
+                    <div><b>85%</b><span>categorised expenses without any help</span></div>
+                    <div><b>60%</b><span>more confidence with money, in post-demo surveys</span></div>
+                </div>
+            </section>
+
+            <!-- DRAFT written by Claude from what this page already says. Rewrite it in your own words before publishing. -->
+            <section class="case-section" id="differently" data-tldr>
+                <h2>What I'd do differently</h2>
+                <ul class="cs-learn">
+                    <li><b>Test with real payments, not a demo</b>The numbers come from testing and post-demo surveys. Next time I'd get a working build onto people's phones for a few weeks, to see if picking a category as you pay holds up in real life.</li>
+                    <li><b>Measure the habit, not the first go</b>The brief was about sticking with it, but testing showed first use. I'd track how many people are still categorising in week three.</li>
+                </ul>
+            </section>
+
+            <nav class="case-pager" aria-label="More case studies">
+                <a class="prev-case" href="thee.html" rel="prev"><small>Previous case study</small><span>Thee</span></a>
+                <a class="next-case" href="case3.html" rel="next"><small>Next case study</small><span>Research process</span></a>
+            </nav>
+
+        </main>
+    </div>
+
+    <script src="site.js" defer></script>
+    <script src="waave.js" defer></script>
+</body>
+
+</html>

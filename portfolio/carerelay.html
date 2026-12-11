@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareRelay — Raghav Prasanna</title>
+    <meta name="description" content="CareRelay case study: designing the alert and escalation dashboard for a white-label remote patient monitoring platform.">
+
+    <meta property="og:title" content="CareRelay — Designing an alert system for remote patient monitoring">
+    <meta property="og:description" content="UX case study: escalation flows, data prioritisation and nurse and doctor dashboards for a white-label RPM platform.">
+    <meta property="og:image" content="https://dedrox2k.github.io/dedrox/portfolio/images/og-card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Raghav Prasanna's ID card: product designer based in London">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://dedrox2k.github.io/dedrox/portfolio/images/og-card.jpg">
+
+    <link rel="icon" href="logo.png" type="image/png">
+    <meta name="theme-color" content="#dcf0f1">
+    <link rel="preload" href="Fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf" as="font" type="font/ttf" crossorigin>
+    <script>try{var d=document.documentElement,s=localStorage;["font","size","motion","side","read"].forEach(function(k){var v=s.getItem(k);if(v&&v!=="light"&&v!=="default")d.dataset[k]=v});var q=location.search;if(/[?&]tldr(=|&|$)/.test(q))d.dataset.read="tldr";else if(/[?&]full(=|&|$)/.test(q))delete d.dataset.read}catch(e){}</script>
+    <link rel="canonical" href="https://dedrox2k.github.io/dedrox/portfolio/carerelay.html">
+    <meta property="og:url" content="https://dedrox2k.github.io/dedrox/portfolio/carerelay.html">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://dedrox2k.github.io/dedrox/portfolio/carerelay.html#work", "url": "https://dedrox2k.github.io/dedrox/portfolio/carerelay.html", "name": "Designing an alert system where eight seconds matter", "headline": "Designing an alert system where eight seconds matter", "description": "The alert system and dashboard for a remote patient monitoring platform.", "image": "https://dedrox2k.github.io/dedrox/portfolio/images/case/screens/carerelay-vital-alert.png", "keywords": "Healthcare, IoT, Dashboard, Clinical UX", "inLanguage": "en-GB", "author": {"@type": "Person", "@id": "https://dedrox2k.github.io/dedrox/portfolio/#person", "name": "Raghav Prasanna", "url": "https://dedrox2k.github.io/dedrox/portfolio/"}, "isPartOf": {"@id": "https://dedrox2k.github.io/dedrox/portfolio/#website"}}
+    </script>
+    <script defer data-domain="raghavprasanna.co.uk" src="https://plausible.io/js/script.outbound-links.file-downloads.tagged-events.js"></script>
+    <script>window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}</script>
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="carerelay.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="site-id">
+            <button class="avatar-ring" type="button" data-stories aria-label="View Raghav's stories"><img src="images/bwme.png" alt="" width="44" height="44" decoding="async"></button>
+            <div class="site-id-text">
+                <a class="site-name" href="./">Raghav Prasanna<span class="verified" role="img" aria-label="Verified"></span></a>
+                <span class="site-loc"><time data-clock>--:--</time> in London<span class="site-activity" data-activity></span></span>
+            </div>
+        </div>
+        <nav class="site-nav" aria-label="Main">
+            <a class="nav-tab" href="./#work" data-nav="cases">Projects<kbd aria-hidden="true">1</kbd></a>
+            <a class="nav-tab" href="./#play" data-nav="play">Play<kbd aria-hidden="true">2</kbd></a>
+            <a class="nav-tab" href="./#about" data-nav="about">About<kbd aria-hidden="true">3</kbd></a>
+        </nav>
+        <span class="nav-title" aria-hidden="true"></span>
+        <div class="site-actions">
+            <a class="nav-resume" href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
+            <a class="nav-cta" href="mailto:raghavprasanna2000@gmail.com" title="Open to roles: email me"><i aria-hidden="true"></i>Hire me</a>
+        </div>
+        <span class="nav-progress" aria-hidden="true"></span>
+    </header>
+
+    <div class="shell">
+
+        <aside class="side case-side" aria-label="Case study navigation">
+            <div class="case-bar">
+                <nav class="crumbs" aria-label="Breadcrumb"><a href="./#work">Projects</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">CareRelay</span></nav>
+            </div>
+            <div class="read-mode" role="group" aria-label="Reading length" data-read-toggle>
+                <button type="button" data-read-btn="full" aria-pressed="true">Full</button>
+                <button type="button" data-read-btn="tldr" aria-pressed="false">TL;DR</button>
+            </div>
+            <p class="read-mode-note" data-read-time></p>
+            <nav aria-label="On this page">
+                <ul class="toc">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#basics">The basics</a></li>
+                    <li><a href="#relay">The key idea</a></li>
+                    <li><a href="#incident">One alert, start to finish</a></li>
+                    <li><a href="#sos">When a patient presses SOS</a></li>
+                    <li><a href="#speed">Designing for speed</a></li>
+                    <li><a href="#scope">The first version</a></li>
+                    <li><a href="#outcome">Where it landed</a></li>
+                    <li><a href="#learnings">What I learned</a></li>
+                    <li><a href="#differently">What I'd do differently</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="case-body has-tldr">
+
+            <!-- Intro: the whole case study in one screen -->
+            <section class="case-section case-intro" id="overview" data-tldr>
+                <h1 class="case-title">CareRelay</h1>
+                <p class="case-sub">Designing the alert system for a remote patient monitoring platform, where eight seconds can matter.</p>
+
+                <dl class="case-meta">
+                    <div><dt>Timeline</dt><dd>Fixed MVP timeline</dd></div>
+                    <div><dt>Team</dt><dd>PMs, engineers, clinical stakeholders</dd></div>
+                    <div><dt>Role</dt><dd>Product designer, research to final UI</dd></div>
+                    <div><dt>Skills</dt><dd>System mapping, interviews, prioritisation, IA, UI</dd></div>
+                </dl>
+            </section>
+
+            <figure class="case-hero is-43">
+                <img src="images/CareRelay%20cover.png" width="1600" height="1200" alt="Nurse dashboard during a vital alert: a red banner across the top, the heart rate card flagged in red, and the patient highlighted in the list on the right" loading="eager" fetchpriority="high" decoding="async">
+            </figure>
+
+            <section class="case-section case-row" id="the-problem" data-tldr>
+                <h3>The problem</h3>
+                <div>
+                    <p>Patients at home press SOS and someone needs to respond in about eight seconds. The old idea was a screen full of numbers.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="what-i-did" data-tldr>
+                <h3>What I did</h3>
+                <div>
+                    <p>Mapped how an alert really travels, and designed the product as a relay: nurse, then supervisor, then doctor.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="where-it-landed" data-tldr>
+                <h3>Where it landed</h3>
+                <div>
+                    <p>The client took on my recommendations, including several new features, and built the first version around them.</p>
+                </div>
+            </section>
+
+            <section class="case-section" id="basics">
+                <h2>Patients at home, nurses on a screen</h2>
+                <p>
+                    Patients wear small devices at home that read their heart rate, oxygen, blood pressure, temperature
+                    and breathing. They also have an SOS button. A healthcare company wanted to sell this to clinics and
+                    hospitals, but had no product yet. Three people use it:
+                </p>
+                <div class="cs-people is-3">
+                    <div>
+                        <span class="cs-snap-k">Responds first</span>
+                        <b>The nurse</b>
+                        <p>Watches a list of patients and needs to see who needs help at a glance.</p>
+                    </div>
+                    <div>
+                        <span class="cs-snap-k">Steps in</span>
+                        <b>The supervisor</b>
+                        <p>Picks up an alert when the nurse can't, and needs to know what's already been tried.</p>
+                    </div>
+                    <div>
+                        <span class="cs-snap-k">Sets the rules</span>
+                        <b>The doctor</b>
+                        <p>Sees every ward, and sets the limits that decide when an alert fires.</p>
+                    </div>
+                </div>
+                <p class="cs-pull">Nobody asked for more data. They all wanted fewer interruptions.</p>
+                <p style="margin-top:24px">Get too many minor alerts and you start ignoring all of them. That shaped every decision after this.</p>
+            </section>
+
+            <section class="case-section" id="relay">
+                <h2>An alert is a relay, not a notification</h2>
+                <p>
+                    Mapping what happens to one alert changed how I saw the product. It isn't a screen full of data. It's
+                    a relay: the alert goes to the nurse first, and if nobody takes it in time, it moves up to the next
+                    person. Try it: trigger an SOS, then respond, or wait and watch it climb.
+                </p>
+                <div class="rp-esc" data-escalation>
+                    <div class="rp-lanes">
+                        <div class="rp-lane">
+                            <div class="rp-lane-head"><span class="rp-lvl">P1</span><div><b>Nurse</b><small>Gets the alert first</small></div></div>
+                            <div class="rp-meter"><i></i></div>
+                            <span class="rp-state">Waiting</span>
+                        </div>
+                        <div class="rp-lane">
+                            <div class="rp-lane-head"><span class="rp-lvl">P2</span><div><b>Supervisor nurse</b><small>If the nurse can't take it</small></div></div>
+                            <div class="rp-meter"><i></i></div>
+                            <span class="rp-state">Waiting</span>
+                        </div>
+                        <div class="rp-lane">
+                            <div class="rp-lane-head"><span class="rp-lvl">P3</span><div><b>Doctor</b><small>Final level</small></div></div>
+                            <div class="rp-meter"><i></i></div>
+                            <span class="rp-state">Waiting</span>
+                        </div>
+                    </div>
+                    <div class="rp-controls">
+                        <button type="button" class="rp-btn is-primary" data-trigger>Trigger SOS</button>
+                        <button type="button" class="rp-btn is-go" data-ack disabled>Respond</button>
+                        <button type="button" class="rp-btn" data-reset>Reset</button>
+                        <span class="rp-log" aria-live="polite">Press Trigger SOS to start.</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="case-section" id="incident" data-tldr>
+                <h2>Following Margaret's afternoon</h2>
+                <p>To show how the screens work together, here's one alert from start to finish. Margaret Ellis is 78, has heart failure, and is monitored at home.</p>
+
+                <div class="cs-beat">
+                    <p class="cs-beat-time">13:55 · A normal afternoon</p>
+                    <h3>Calm by default</h3>
+                    <p>When nothing's wrong, nothing shouts. The nurse sees her patients, the one she's looking at, and how their week has gone.</p>
+                    <p class="cr-try">Try it: pick another patient from the list</p>
+                    <div class="cr-stage" data-cr="calm"></div>
+                    <ol class="cs-changes">
+                        <li><b>Five readings, not fifty</b>Only what a nurse acts on, each with its limit underneath.</li>
+                        <li><b>Who needs you</b>Every patient has one status dot. Green means you can look away.</li>
+                        <li><b>The week at a glance</b>Her normal range is shaded, so a spike stands out on its own.</li>
+                    </ol>
+                </div>
+
+                <div class="cs-beat">
+                    <p class="cs-beat-time">14:01 · Her heart rate climbs</p>
+                    <h3>The alert finds the nurse</h3>
+                    <p>Margaret's heart rate passes the limit her doctor set. The alert reads from anywhere on the screen, with the action right next to it.</p>
+                    <p class="cr-try">Try it: watch her heart rate climb, then acknowledge or escalate</p>
+                    <div class="cr-stage" data-cr="alert"></div>
+                    <button type="button" class="cr-replay" data-replay><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>Replay</button>
+                    <ol class="cs-changes">
+                        <li><b>Act in one tap</b>The banner names the patient, the reading and the limit, with Acknowledge right there, and shows when it will pass on.</li>
+                        <li><b>The reading turns red</b>Colour, words and the trend line all point at the same problem.</li>
+                        <li><b>Her row moves to the top</b>Even if the nurse is looking at someone else, the list shows who needs her.</li>
+                    </ol>
+                </div>
+
+                <div class="cs-beat">
+                    <p class="cs-beat-time">14:02 · No answer in 8 seconds</p>
+                    <h3>The supervisor picks it up, with context</h3>
+                    <p>The nurse is on a call with another patient. The alert moves to her supervisor, who sees what's happened so far instead of starting from scratch.</p>
+                    <p class="cr-try">Try it: take the alert, or let the timer run out</p>
+                    <div class="cr-stage" data-cr="supervisor"></div>
+                    <button type="button" class="cr-replay" data-replay><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>Replay</button>
+                    <ol class="cs-changes">
+                        <li><b>Why it's here</b>Who missed it and why, in one line, with "I'll take it" or "Pass to doctor".</li>
+                        <li><b>What's been tried</b>A timeline of the alert so far, and how long until it goes to the doctor.</li>
+                        <li><b>The same readings</b>The supervisor sees exactly what the nurse would have seen.</li>
+                    </ol>
+                </div>
+
+                <div class="cs-beat">
+                    <p class="cs-beat-time">16:30 · The doctor reviews</p>
+                    <h3>Adjusting the limit, not ignoring the alert</h3>
+                    <p>Margaret's resting heart rate has been higher since a new medication. Instead of the team learning to ignore her alerts, the doctor changes her limit, and sees what that would have meant this week before saving it.</p>
+                    <p class="cr-try">Try it: drag the red line or the slider, then save</p>
+                    <div class="cr-stage" data-cr="limit"></div>
+                    <ol class="cs-changes">
+                        <li><b>Limits on the chart</b>Dashed lines show exactly where alerts fire.</li>
+                        <li><b>Change it in place</b>The doctor drags or types a new limit, with a reason saved to her record.</li>
+                        <li><b>See the effect first</b>"At 110 she'd have had 3 alerts this week. At 115, 1."</li>
+                    </ol>
+                    <h3 style="margin-top:56px">The doctor’s whole picture</h3>
+                    <p>Nurses spot problems and respond. Doctors manage the bigger picture: every ward, what’s been passed up to them, and the limits that drive every alert.</p>
+                    <p class="cr-try">Try it: filter by ward, tap Active alerts, or change a patient’s limits</p>
+                    <div class="cr-stage" data-cr="overview"></div>
+                </div>
+            </section>
+
+            <section class="case-section" id="sos">
+                <h2>When a patient presses SOS</h2>
+                <p>An SOS is the one thing allowed to take over the whole screen: who, where, a countdown, and one big button. Both screens below are the same alert, so answering on one clears the other.</p>
+                <p class="cr-try">Try it: respond on either screen, or let the countdown run out</p>
+                <div class="cr-sos-pair" data-cr-sos>
+                    <div class="cr-stage" data-cr-desk></div>
+                    <div class="cr-phone" data-cr-phone></div>
+                </div>
+                <button type="button" class="cr-replay" data-replay><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>Replay</button>
+                <ol class="cs-changes is-2">
+                    <li><b>A visible countdown</b>Everyone can see exactly when it will pass to the supervisor.</li>
+                    <li><b>One obvious action</b>"I'm responding", big enough to hit under pressure, on a desk or on a phone.</li>
+                </ol>
+            </section>
+
+            <section class="case-section" id="speed">
+                <h2>Deciding what's loud, and what stays quiet</h2>
+                <p>Before any layout, I sorted every piece of information by how urgent it is. The higher the level, the louder it gets. Tap a level to see what's in it.</p>
+                <div class="stages rp-tiers">
+                    <div class="stage-tabs" role="tablist" aria-label="Data priority tiers">
+                        <button type="button" class="stage-tab" role="tab">Critical<small>Interrupts</small></button>
+                        <button type="button" class="stage-tab" role="tab">Primary<small>Always visible</small></button>
+                        <button type="button" class="stage-tab" role="tab">Context<small>One glance away</small></button>
+                        <button type="button" class="stage-tab" role="tab">Reference<small>On demand</small></button>
+                    </div>
+                    <div class="stage-panels">
+                        <div class="stage-panel" role="tabpanel"><h4>Critical: stop what you're doing</h4><ul><li>SOS from a patient</li><li>A vital outside the doctor's threshold</li></ul><p>Takes over the screen or the top of it, in colour and words, with the action right there.</p></div>
+                        <div class="stage-panel" role="tabpanel" hidden><h4>Primary: always on screen</h4><ul><li>Heart rate, SpO₂, blood pressure, temperature, breathing rate</li><li>Patient status in the list</li></ul></div>
+                        <div class="stage-panel" role="tabpanel" hidden><h4>Context: one glance away</h4><ul><li>Recent alert history and who handled it</li><li>Short trend lines</li><li>Device connection and battery</li></ul></div>
+                        <div class="stage-panel" role="tabpanel" hidden><h4>Reference: when you ask for it</h4><ul><li>Full history and graphs</li><li>Demographics, conditions, notes</li><li>Threshold settings (doctor only)</li></ul></div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top:48px">Two ways to show twelve patients</h3>
+                <p>I drew two layouts for the same twelve patients: a dense grid of every number, and one that puts the alert first and keeps everyone else calm. Try finding the patient who needs help in each, with the test below.</p>
+                <div class="rp-test" data-spot>
+                    <div class="rp-test-frame">
+                        <div class="rp-wire-head" aria-hidden="true"><i></i><i></i><i></i></div>
+                        <div class="rp-tiles"></div>
+                        <div class="rp-cover">
+                            <p>One of these twelve patients has a heart rate above threshold. Find them and click as fast as you can.</p>
+                            <button type="button" class="rp-btn" data-start>Start variant A</button>
+                        </div>
+                    </div>
+                    <div class="rp-results">
+                        <div class="rp-result"><span>Variant A · dense grid</span><b data-result="a">–</b></div>
+                        <div class="rp-result"><span>Variant B · alert first</span><b data-result="b">–</b></div>
+                    </div>
+                </div>
+
+                <p style="margin-top:48px">Here are the two layouts side by side. Drag across to go from the dense grid to the alert-first layout.</p>
+                <div class="cs-compare" data-compare>
+                    <div class="cs-frame is-shot">
+                        <div class="cs-screen is-before"><img src="images/case/screens/carerelay-variant-a.png" width="2400" height="1600" alt="Variant A: twelve patient cards in a grid, each listing heart rate, oxygen, blood pressure, temperature and breathing rate in the same grey text, so K. Brown's heart rate of 118 doesn't stand out" loading="lazy" decoding="async"></div>
+                        <div class="cs-screen is-after"><img src="images/case/screens/carerelay-variant-b.png" width="2400" height="1600" alt="Variant B: a red banner across the top reads K. Brown, heart rate 118, above his 110 limit, with an Acknowledge button. The other eleven patients sit below in a calm list marked all normal" loading="lazy" decoding="async"></div>
+                        <span class="cs-handle" aria-hidden="true"></span>
+                        <span class="cs-tag is-l">A · Dense grid</span>
+                        <span class="cs-tag is-r">B · Alert first</span>
+                        <input type="range" min="0" max="100" value="50" aria-label="Compare variant A and variant B. Slide right to see more of variant A.">
+                    </div>
+                    <div class="cs-compare-bar">
+                        <div class="cs-seg" role="group" aria-label="Show">
+                            <button type="button" data-pos="100">A</button>
+                            <button type="button" data-pos="50">Split</button>
+                            <button type="button" data-pos="0">B</button>
+                        </div>
+                        <span class="cs-hint">Drag to compare</span>
+                    </div>
+                </div>
+
+                <p class="cs-rule-tag">I went with alerts first: one loud thing, everything else calm</p>
+            </section>
+
+            <section class="case-section" id="scope">
+                <h2>What went in, and what waited</h2>
+                <p>With a short timeline and a small team, I sorted every feature into must, should, could and won't. The first version got enough to fix the main problems, and nothing that would blow the schedule.</p>
+                <div class="rp-moscow">
+                    <div>
+                        <h4>Must<small>MVP</small></h4>
+                        <ul><li>Real-time alert feed</li><li>Full-screen SOS</li><li>Assigned patient list with status</li><li>Key vitals per patient</li><li>Acknowledge and auto-escalate</li></ul>
+                    </div>
+                    <div>
+                        <h4>Should<small>Soon</small></h4>
+                        <ul><li>Alert history</li><li>Vitals trend graphs</li><li>Doctor-set thresholds</li><li>Add a patient</li></ul>
+                    </div>
+                    <div>
+                        <h4>Could<small>Later</small></h4>
+                        <ul><li>Shift handover notes</li><li>Ward-level analytics</li><li>Device health view</li></ul>
+                    </div>
+                    <div>
+                        <h4>Won't<small>Not now</small></h4>
+                        <ul><li>Video consultations</li><li>Patient-facing app</li><li>Full records integration</li></ul>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="case-section" id="outcome" data-tldr>
+                <h2>Where it landed</h2>
+                <p>
+                    I took the interviews, a review of the existing designs and the competitor research back to the
+                    client. They agreed to the changes I recommended, including several new features, and the first
+                    version was scoped around the alerts-first layout, with separate screens for nurses and doctors.
+                </p>
+            </section>
+
+            <section class="case-section" id="learnings" data-tldr>
+                <h2>What I learned</h2>
+                <ul class="cs-learn">
+                    <li><b>Map the whole thing before drawing screens</b>Seeing everything an alert goes through showed me it's a relay. That shaped every screen after it.</li>
+                    <li><b>Saying no is part of the design</b>On a fixed timeline, cutting features early protected the ones that mattered.</li>
+                    <li><b>Getting on the same page saves time</b>One shared plan and quick feedback kept decisions moving, and helped a top-down team trust a process built around the people using it.</li>
+                </ul>
+            </section>
+
+            <!-- DRAFT written by Claude from what this page already says. Rewrite it in your own words before publishing. -->
+            <section class="case-section" id="differently" data-tldr>
+                <h2>What I'd do differently</h2>
+                <ul class="cs-learn">
+                    <li><b>Test the layout with nurses on shift</b>The spot test shows alerts-first is quicker to read. I'd run it with nurses during a real shift before the layout was locked, not only in a demo.</li>
+                    <li><b>Agree how we'll measure success</b>The client took on the recommendations. I'd also agree a number up front, like time to acknowledge an alert, so the first version can prove itself.</li>
+                </ul>
+            </section>
+
+            <nav class="case-pager" aria-label="More case studies">
+                <a class="prev-case" href="case3.html" rel="prev"><small>Previous case study</small><span>Research process</span></a>
+                <a class="next-case" href="Case1.html" rel="next"><small>Next case study</small><span>Clear Breath</span></a>
+            </nav>
+
+        </main>
+    </div>
+
+    <script src="site.js" defer></script>
+    <script src="carerelay.js" defer></script>
+</body>
+
+</html>

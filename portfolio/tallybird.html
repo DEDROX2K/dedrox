@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tallybird — Raghav Prasanna</title>
+    <meta name="description" content="Tallybird case study: redesigning a UK Self Assessment tax filing web app. Self-filed returns went from 7,934 to 24,072 in a year.">
+
+    <meta property="og:title" content="Tallybird — Simplifying taxes for everyone">
+    <meta property="og:description" content="Product design case study: the full redesign of Tallybird's Self Assessment filing web app, and a 3× jump in self-filed returns.">
+    <meta property="og:image" content="https://dedrox2k.github.io/dedrox/portfolio/images/og-card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Raghav Prasanna's ID card: product designer based in London">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://dedrox2k.github.io/dedrox/portfolio/images/og-card.jpg">
+
+    <link rel="icon" href="logo.png" type="image/png">
+    <meta name="theme-color" content="#dcf0f1">
+    <link rel="preload" href="Fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf" as="font" type="font/ttf" crossorigin>
+    <script>try{var d=document.documentElement,s=localStorage;["font","size","motion","side","read"].forEach(function(k){var v=s.getItem(k);if(v&&v!=="light"&&v!=="default")d.dataset[k]=v});var q=location.search;if(/[?&]tldr(=|&|$)/.test(q))d.dataset.read="tldr";else if(/[?&]full(=|&|$)/.test(q))delete d.dataset.read}catch(e){}</script>
+    <link rel="canonical" href="https://dedrox2k.github.io/dedrox/portfolio/tallybird.html">
+    <meta property="og:url" content="https://dedrox2k.github.io/dedrox/portfolio/tallybird.html">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://dedrox2k.github.io/dedrox/portfolio/tallybird.html#work", "url": "https://dedrox2k.github.io/dedrox/portfolio/tallybird.html", "name": "Tripling self-filed tax returns by redesigning Tallybird", "headline": "Tripling self-filed tax returns by redesigning Tallybird", "description": "Redesigning UK Self Assessment tax filing so people could finish on their own. Self-filed returns went up 3×.", "image": "https://dedrox2k.github.io/dedrox/portfolio/images/case/screens/tallybird-hero.jpg", "keywords": "Fintech, Web app, UX research, Information architecture", "inLanguage": "en-GB", "author": {"@type": "Person", "@id": "https://dedrox2k.github.io/dedrox/portfolio/#person", "name": "Raghav Prasanna", "url": "https://dedrox2k.github.io/dedrox/portfolio/"}, "isPartOf": {"@id": "https://dedrox2k.github.io/dedrox/portfolio/#website"}}
+    </script>
+    <script defer data-domain="raghavprasanna.co.uk" src="https://plausible.io/js/script.outbound-links.file-downloads.tagged-events.js"></script>
+    <script>window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}</script>
+    <link rel="stylesheet" href="site.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="site-id">
+            <button class="avatar-ring" type="button" data-stories aria-label="View Raghav's stories"><img src="images/bwme.png" alt="" width="44" height="44" decoding="async"></button>
+            <div class="site-id-text">
+                <a class="site-name" href="./">Raghav Prasanna<span class="verified" role="img" aria-label="Verified"></span></a>
+                <span class="site-loc"><time data-clock>--:--</time> in London<span class="site-activity" data-activity></span></span>
+            </div>
+        </div>
+        <nav class="site-nav" aria-label="Main">
+            <a class="nav-tab" href="./#work" data-nav="cases">Projects<kbd aria-hidden="true">1</kbd></a>
+            <a class="nav-tab" href="./#play" data-nav="play">Play<kbd aria-hidden="true">2</kbd></a>
+            <a class="nav-tab" href="./#about" data-nav="about">About<kbd aria-hidden="true">3</kbd></a>
+        </nav>
+        <span class="nav-title" aria-hidden="true"></span>
+        <div class="site-actions">
+            <a class="nav-resume" href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
+            <a class="nav-cta" href="mailto:raghavprasanna2000@gmail.com" title="Open to roles: email me"><i aria-hidden="true"></i>Hire me</a>
+        </div>
+        <span class="nav-progress" aria-hidden="true"></span>
+    </header>
+
+    <div class="shell">
+
+        <aside class="side case-side" aria-label="Case study navigation">
+            <div class="case-bar">
+                <nav class="crumbs" aria-label="Breadcrumb"><a href="./#work">Projects</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Tallybird</span></nav>
+            </div>
+            <div class="read-mode" role="group" aria-label="Reading length" data-read-toggle>
+                <button type="button" data-read-btn="full" aria-pressed="true">Full</button>
+                <button type="button" data-read-btn="tldr" aria-pressed="false">TL;DR</button>
+            </div>
+            <p class="read-mode-note" data-read-time></p>
+            <nav aria-label="On this page">
+                <ul class="toc">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#context">The basics</a></li>
+                    <li><a href="#research">Finding the problem</a></li>
+                    <li><a href="#moment-1">Losing your place</a></li>
+                    <li><a href="#moment-2">Thinking you're finished</a></li>
+                    <li><a href="#moment-3">Not knowing what to click</a></li>
+                    <li><a href="#review">The payoff</a></li>
+                    <li><a href="#grow">Room to grow</a></li>
+                    <li><a href="#impact">Results</a></li>
+                    <li><a href="#learnings">What I learned</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="case-body has-tldr">
+
+            <!-- Intro: the whole case study in one screen -->
+            <section class="case-section case-intro" id="overview" data-tldr>
+                <h1 class="case-title">Tallybird</h1>
+                <p class="case-sub">Redesigning UK Self Assessment tax filing so people could finish it on their own.</p>
+
+                <dl class="case-meta">
+                    <div><dt>Timeline</dt><dd>3 months</dd></div>
+                    <div><dt>Team</dt><dd>1 PM, 4 engineers, me</dd></div>
+                    <div><dt>Role</dt><dd>Product designer</dd></div>
+                    <div><dt>Skills</dt><dd>UX research, IA, prototyping, user testing, visual design</dd></div>
+                </dl>
+            </section>
+
+            <figure class="case-hero is-43">
+                <img src="images/Tallybird%20cover.png" width="1600" height="1200" alt="The redesigned filing screen: an expandable Income menu on the left showing five income types with amounts, and a UK property form with pre-shown options on the right" loading="eager" fetchpriority="high" decoding="async">
+            </figure>
+
+            <section class="case-section case-row" id="the-problem" data-tldr>
+                <h3>The problem</h3>
+                <div>
+                    <p>People got lost halfway through their tax return, skipped things they had to fill in, and only found out when they tried to submit.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="what-i-did" data-tldr>
+                <h3>What I did</h3>
+                <div>
+                    <p>Found the three screens where people gave up, and redesigned each one around a simple rule.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="the-result" data-tldr>
+                <h3>The result</h3>
+                <div class="case-stats">
+                    <div><b>3×</b><span>as many people filed on their own the following year.</span></div>
+                </div>
+            </section>
+
+            <section class="case-section" id="context">
+                <h2>A tax return in four steps</h2>
+                <p>
+                    Anyone in the UK with income outside a normal salary files Self Assessment once a year: freelancers,
+                    landlords, people with a job and a bit on the side. Tallybird walks them through it online.
+                </p>
+                <ol class="cs-steps4">
+                    <li><b>Add income</b><span>Everything you earned: job, property, savings, shares.</span></li>
+                    <li><b>Claim reliefs</b><span>Expenses, pension payments and tax already paid.</span></li>
+                    <li><b>Review</b><span>Check every figure against your paperwork.</span></li>
+                    <li><b>Submit</b><span>Send it to HMRC by 31 January and see what you owe.</span></li>
+                </ol>
+                <p class="cs-pull">Miss something in step 1 and you only find out in step 3. Most of the redesign came back to that.</p>
+            </section>
+
+            <section class="case-section" id="research">
+                <h2>Three screens where people gave up</h2>
+                <p>
+                    I didn't want to redesign on hunches, so I put everything we had side by side: recordings of real
+                    sessions, where people dropped out, support tickets, and testing sessions I ran.
+                </p>
+                <div class="cs-research" role="img" aria-label="Diagram: Hotjar, FullStory, Zendesk and user testing are combined to find patterns, which pointed to three moments where people gave up">
+                    <div class="col">
+                        <div class="box">Hotjar<small>Where people click and scroll</small></div>
+                        <div class="box">FullStory<small>Replays, where they drop out</small></div>
+                        <div class="box">Zendesk<small>Support tickets</small></div>
+                        <div class="box">User testing<small>Sessions I ran</small></div>
+                    </div>
+                    <span class="arrow" aria-hidden="true"></span>
+                    <div class="col"><div class="box">Patterns<small>What kept coming up</small></div></div>
+                    <span class="arrow" aria-hidden="true"></span>
+                    <div class="col"><div class="box is-key">3 moments<small>Where people gave up</small></div></div>
+                </div>
+                <p style="margin-top:40px">Before touching those screens, I agreed three rules with the team. Every fix had to pass all of them.</p>
+                <ol class="cs-rules">
+                    <li><b>Always show the next step</b><span>You should never wonder where you are or what's left.</span></li>
+                    <li><b>Fewer clicks, less time</b><span>Every extra step is another chance to give up.</span></li>
+                    <li><b>Earn trust</b><span>Catch mistakes early, so people believe the number at the end.</span></li>
+                </ol>
+            </section>
+
+            <!-- Moment 1 -->
+            <section class="case-section cs-moment" id="moment-1" data-tldr>
+                <h2>Losing your place</h2>
+                <p class="cs-lead">
+                    People landed on the property form with nothing telling them where they were, how much was left,
+                    or what to type into a row of empty fields.
+                </p>
+                <div class="cs-compare" data-compare>
+                    <div class="cs-frame is-shot">
+                        <div class="cs-screen is-before"><img src="images/case/screens/tallybird-m1-before.jpg" width="1200" height="800" alt="The old UK property form: a flat menu, no sign of where you are, and empty pale fields" loading="lazy" decoding="async"></div>
+                        <div class="cs-screen is-after"><img src="images/case/screens/tallybird-m1-after.jpg" width="1200" height="800" alt="The new UK property form: the Income menu open with running totals and the current section highlighted" loading="lazy" decoding="async">
+                        </div>
+                        <span class="cs-handle" aria-hidden="true"></span>
+                        <span class="cs-tag is-l">Before</span>
+                        <span class="cs-tag is-r">After</span>
+                        <input type="range" min="0" max="100" value="12" aria-label="Compare the old and new property form. Slide right to see more of the old design.">
+                    </div>
+                    <div class="cs-compare-bar">
+                        <div class="cs-seg" role="group" aria-label="Show">
+                            <button type="button" data-pos="100">Before</button>
+                            <button type="button" data-pos="50">Split</button>
+                            <button type="button" data-pos="0">After</button>
+                        </div>
+                        <span class="cs-hint">Drag to see the old screen</span>
+                    </div>
+                </div>
+                <ol class="cs-changes">
+                    <li><b>See every income at once</b>The Income menu opens to show each type with a running total.</li>
+                    <li><b>Know where you are</b>A breadcrumb and "2 of 5 done" answer "how much is left?"</li>
+                    <li><b>Confirm, don't type</b>Sensible defaults are already filled in. You check them instead of starting blank.</li>
+                </ol>
+                <p class="cs-rule-tag">Rule: always show the next step</p>
+            </section>
+
+            <!-- Moment 2 -->
+            <section class="case-section cs-moment" id="moment-2" data-tldr>
+                <h2>Thinking you're finished</h2>
+                <p class="cs-lead">
+                    Must-do and optional sections looked exactly the same. People skipped the ones they had to fill in
+                    and only hit errors at the very end. This was one of the biggest reasons people gave up.
+                </p>
+                <div class="cs-compare" data-compare>
+                    <div class="cs-frame is-shot">
+                        <div class="cs-screen is-before"><img src="images/case/screens/tallybird-m2-before.jpg" width="1200" height="800" alt="The old income page: nine identical cards and a Next button, with no progress and nothing marked as required" loading="lazy" decoding="async"></div>
+                        <div class="cs-screen is-after"><img src="images/case/screens/tallybird-m2-after.jpg" width="1200" height="800" alt="The new income page: a row of steps along the top, two must-do items flagged first, and optional items quieter below" loading="lazy" decoding="async">
+                        </div>
+                        <span class="cs-handle" aria-hidden="true"></span>
+                        <span class="cs-tag is-l">Before</span>
+                        <span class="cs-tag is-r">After</span>
+                        <input type="range" min="0" max="100" value="12" aria-label="Compare the old and new income page. Slide right to see more of the old design.">
+                    </div>
+                    <div class="cs-compare-bar">
+                        <div class="cs-seg" role="group" aria-label="Show">
+                            <button type="button" data-pos="100">Before</button>
+                            <button type="button" data-pos="50">Split</button>
+                            <button type="button" data-pos="0">After</button>
+                        </div>
+                        <span class="cs-hint">Drag to see the old screen</span>
+                    </div>
+                </div>
+                <ol class="cs-changes">
+                    <li><b>A sense of progress</b>A row of steps shows where you are in the whole return.</li>
+                    <li><b>Must-do comes first</b>Based on your answers, required sections are flagged, counted and listed at the top.</li>
+                    <li><b>Optional steps back</b>Everything else is quieter, so it doesn't compete for attention.</li>
+                </ol>
+                <p class="cs-rule-tag">Rule: earn trust by catching mistakes early</p>
+            </section>
+
+            <!-- Moment 3 -->
+            <section class="case-section cs-moment" id="moment-3" data-tldr>
+                <h2>Not knowing what to click</h2>
+                <p class="cs-lead">
+                    Picking a property type meant decoding big illustrations with tiny labels like "FHL", then finding
+                    a pale button tucked in the corner.
+                </p>
+                <div class="cs-compare" data-compare>
+                    <div class="cs-frame is-shot">
+                        <div class="cs-screen is-before"><img src="images/case/screens/tallybird-m3-before.jpg" width="1200" height="800" alt="The old property type screen: three large illustrations with tiny unexplained labels and a pale button in the corner" loading="lazy" decoding="async"></div>
+                        <div class="cs-screen is-after"><img src="images/case/screens/tallybird-m3-after.jpg" width="1200" height="800" alt="The new property type screen: three equal options, each with a plain description, a hint for the unsure, and one clear button" loading="lazy" decoding="async">
+                        </div>
+                        <span class="cs-handle" aria-hidden="true"></span>
+                        <span class="cs-tag is-l">Before</span>
+                        <span class="cs-tag is-r">After</span>
+                        <input type="range" min="0" max="100" value="12" aria-label="Compare the old and new property type screen. Slide right to see more of the old design.">
+                    </div>
+                    <div class="cs-compare-bar">
+                        <div class="cs-seg" role="group" aria-label="Show">
+                            <button type="button" data-pos="100">Before</button>
+                            <button type="button" data-pos="50">Split</button>
+                            <button type="button" data-pos="0">After</button>
+                        </div>
+                        <span class="cs-hint">Drag to see the old screen</span>
+                    </div>
+                </div>
+                <ol class="cs-changes">
+                    <li><b>Three equal choices</b>No option looks more "right" than another, so people read instead of guess.</li>
+                    <li><b>Plain words</b>A one-line description under each, and a short helper for anyone unsure.</li>
+                    <li><b>One clear button</b>It sits right where your eye lands after choosing.</li>
+                </ol>
+                <p class="cs-rule-tag">Rule: fewer clicks, less time</p>
+            </section>
+
+            <section class="case-section" id="review">
+                <h2>Catching mistakes before HMRC does</h2>
+                <p>
+                    Review used to be where every earlier slip came back as an error. Because the moments above catch
+                    problems as you go, review becomes a calm final check.
+                </p>
+                <figure class="case-figure cs-annot">
+                    <div class="cs-annot-img">
+                        <img src="images/case/screens/tallybird-review.jpg" width="1200" height="800" alt="Review and submit: every income total with an edit link, a note that all must-do sections are done, a warning about a low pension figure, and the amount owed with a Submit to HMRC button" loading="lazy" decoding="async">
+                    </div>
+                </figure>
+                <ol class="cs-changes is-4">
+                    <li><b>Every total, editable</b>Each figure links straight back to where it came from.</li>
+                    <li><b>Nothing missing</b>A clear confirmation that every must-do section is done.</li>
+                    <li><b>A second look</b>Anything unusual, like a pension figure far lower than last year, is flagged.</li>
+                    <li><b>No surprises</b>What you owe and when, before you press submit.</li>
+                </ol>
+            </section>
+
+            <section class="case-section" id="grow">
+                <h2>Built to hold tax planning too</h2>
+                <div class="cs-split">
+                    <div>
+                        <p>
+                            The company's next step was tax planning: helping people prepare for next year, not just
+                            file this one. The old structure couldn't fit both without starting again.
+                        </p>
+                        <p>
+                            The new menu, steps and cards work the same way in planning, so learning one part of the
+                            app teaches you the rest.
+                        </p>
+                    </div>
+                    <figure class="case-figure">
+                        <img src="images/case/screens/tallybird-planning.jpg" width="1200" height="800" alt="A tax planning view next to filing: what you've earned so far, what to set aside, the next payment, and ways to pay less" loading="lazy" decoding="async">
+                    </figure>
+                </div>
+            </section>
+
+            <section class="case-section" id="impact" data-tldr>
+                <h2>Three times as many people filed on their own</h2>
+                <div class="cs-impact" data-impact>
+                    <div class="cs-impact-top">
+                        <div class="cs-big"><span data-count-to="3.03" data-decimals="1">3.0</span>×<small>self-filed returns</small></div>
+                        <p>Returns filed through Tallybird by people on their own, without a tax expert's help.</p>
+                    </div>
+                    <div class="cs-bars">
+                        <div class="cs-bar">
+                            <span>2020-21</span>
+                            <div class="cs-track"><div class="cs-fill" style="--w:33%"><span data-count-to="7934">7,934</span></div></div>
+                        </div>
+                        <div class="cs-bar is-new">
+                            <span>2021-22</span>
+                            <div class="cs-track"><div class="cs-fill" style="--w:100%"><span data-count-to="24072">24,072</span></div></div>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-top:24px">A few people even tweeted about it, which honestly made my week.</p>
+            </section>
+
+            <section class="case-section" id="learnings" data-tldr>
+                <h2>What I learned</h2>
+                <ul class="cs-learn">
+                    <li><b>Understand the tax return first</b>I'd never worked in finance. I had to learn how Self Assessment actually works before I could make it simpler for anyone else.</li>
+                    <li><b>Watch what people do</b>Real sessions told me more than any guess, and kept our goals honest.</li>
+                    <li><b>Understand the company too</b>Sitting with the people who set the brief showed me why tax planning mattered so much, which shaped the whole structure.</li>
+                </ul>
+            </section>
+
+            <nav class="case-pager" aria-label="More case studies">
+                <a class="prev-case" href="thee.html" rel="prev"><small>Previous case study</small><span>Thee</span></a>
+                <a class="next-case" href="case3.html" rel="next"><small>Next case study</small><span>Research phase</span></a>
+            </nav>
+
+        </main>
+    </div>
+
+    <script src="site.js" defer></script>
+</body>
+
+</html>

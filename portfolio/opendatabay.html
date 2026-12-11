@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opendatabay — Raghav Prasanna</title>
+    <meta name="description" content="Opendatabay case study: how an AI data marketplace can check datasets for sellers and buyers, price them fairly, and handle data that can't leave its owner.">
+
+    <meta property="og:title" content="Opendatabay — Making an AI data marketplace people can trust">
+    <meta property="og:description" content="Product case study on checking uploads automatically, pricing data by how it's used, and keeping sensitive data where it is.">
+    <meta property="og:image" content="https://dedrox2k.github.io/dedrox/portfolio/images/og-card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Raghav Prasanna's ID card: product designer based in London">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://dedrox2k.github.io/dedrox/portfolio/images/og-card.jpg">
+
+    <link rel="icon" href="logo.png" type="image/png">
+    <meta name="theme-color" content="#dcf0f1">
+    <link rel="preload" href="Fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf" as="font" type="font/ttf" crossorigin>
+    <script>try{var d=document.documentElement,s=localStorage;["font","size","motion","side","read"].forEach(function(k){var v=s.getItem(k);if(v&&v!=="light"&&v!=="default")d.dataset[k]=v});var q=location.search;if(/[?&]tldr(=|&|$)/.test(q))d.dataset.read="tldr";else if(/[?&]full(=|&|$)/.test(q))delete d.dataset.read}catch(e){}</script>
+    <link rel="canonical" href="https://dedrox2k.github.io/dedrox/portfolio/opendatabay.html">
+    <meta property="og:url" content="https://dedrox2k.github.io/dedrox/portfolio/opendatabay.html">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://dedrox2k.github.io/dedrox/portfolio/opendatabay.html#work", "url": "https://dedrox2k.github.io/dedrox/portfolio/opendatabay.html", "name": "Making an AI data marketplace people can trust", "headline": "Making an AI data marketplace people can trust", "description": "Checking uploads automatically, pricing data by how it's used, and keeping sensitive data where it is, for the Opendatabay AI data marketplace.", "image": "https://dedrox2k.github.io/dedrox/portfolio/images/case/screens/opendatabay-seller-upload.png", "keywords": "AI, Product design, Concept, Marketplace", "inLanguage": "en-GB", "author": {"@type": "Person", "@id": "https://dedrox2k.github.io/dedrox/portfolio/#person", "name": "Raghav Prasanna", "url": "https://dedrox2k.github.io/dedrox/portfolio/"}, "isPartOf": {"@id": "https://dedrox2k.github.io/dedrox/portfolio/#website"}, "dateCreated": "2026"}
+    </script>
+    <script defer data-domain="raghavprasanna.co.uk" src="https://plausible.io/js/script.outbound-links.file-downloads.tagged-events.js"></script>
+    <script>window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}</script>
+    <link rel="stylesheet" href="site.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="site-id">
+            <button class="avatar-ring" type="button" data-stories aria-label="View Raghav's stories"><img src="images/bwme.png" alt="" width="44" height="44" decoding="async"></button>
+            <div class="site-id-text">
+                <a class="site-name" href="./">Raghav Prasanna<span class="verified" role="img" aria-label="Verified"></span></a>
+                <span class="site-loc"><time data-clock>--:--</time> in London<span class="site-activity" data-activity></span></span>
+            </div>
+        </div>
+        <nav class="site-nav" aria-label="Main">
+            <a class="nav-tab" href="./#work" data-nav="cases">Projects<kbd aria-hidden="true">1</kbd></a>
+            <a class="nav-tab" href="./#play" data-nav="play">Play<kbd aria-hidden="true">2</kbd></a>
+            <a class="nav-tab" href="./#about" data-nav="about">About<kbd aria-hidden="true">3</kbd></a>
+        </nav>
+        <span class="nav-title" aria-hidden="true"></span>
+        <div class="site-actions">
+            <a class="nav-resume" href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
+            <a class="nav-cta" href="mailto:raghavprasanna2000@gmail.com" title="Open to roles: email me"><i aria-hidden="true"></i>Hire me</a>
+        </div>
+        <span class="nav-progress" aria-hidden="true"></span>
+    </header>
+
+    <div class="shell">
+
+        <aside class="side case-side" aria-label="Case study navigation">
+            <div class="case-bar">
+                <nav class="crumbs" aria-label="Breadcrumb"><a href="./#work">Projects</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Opendatabay</span></nav>
+            </div>
+            <div class="read-mode" role="group" aria-label="Reading length" data-read-toggle>
+                <button type="button" data-read-btn="full" aria-pressed="true">Full</button>
+                <button type="button" data-read-btn="tldr" aria-pressed="false">TL;DR</button>
+            </div>
+            <p class="read-mode-note" data-read-time></p>
+            <nav aria-label="On this page">
+                <ul class="toc">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#basics">The basics</a></li>
+                    <li><a href="#decision-1">Check on arrival</a></li>
+                    <li><a href="#decision-2">Search that explains</a></li>
+                    <li><a href="#decision-3">Look before paying</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#private">Private data</a></li>
+                    <li><a href="#next">Next steps</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="case-body has-tldr">
+
+            <!-- Intro: the whole case study in one screen -->
+            <section class="case-section case-intro" id="overview" data-tldr>
+                <h1 class="case-title">Opendatabay</h1>
+                <p class="case-sub">A marketplace where people sell data to companies training AI, designed so both sides can trust what they're getting.</p>
+
+                <dl class="case-meta">
+                    <div><dt>Timeline</dt><dd>2026 · Concept</dd></div>
+                    <div><dt>Team</dt><dd>Solo</dd></div>
+                    <div><dt>Role</dt><dd>Product &amp; UX, AI systems design</dd></div>
+                    <div><dt>Skills</dt><dd>Product strategy, systems design, pricing, UI</dd></div>
+                </dl>
+            </section>
+
+            <figure class="case-hero is-43">
+                <img src="images/Opendatabay%20cover.png" width="1600" height="1200" alt="The seller's upload screen: five steps along the top, a warning that three columns contain names, a table of columns marked as personal or clean, and a listing that has been written automatically" loading="eager" fetchpriority="high" decoding="async">
+            </figure>
+
+            <section class="case-section case-row" id="the-problem" data-tldr>
+                <h3>The problem</h3>
+                <div>
+                    <p>Buyers can't tell what's inside a dataset before paying. Sellers don't have time to explain it. Neither side trusts the other.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="what-i-did" data-tldr>
+                <h3>What I did</h3>
+                <div>
+                    <p>Designed a marketplace that checks every upload automatically, and shows buyers the proof before they pay.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="where-it-stands" data-tldr>
+                <h3>Where it stands</h3>
+                <div>
+                    <p>A concept, designed end to end. It hasn't been built or launched.</p>
+                </div>
+            </section>
+
+            <section class="case-section" id="basics">
+                <h2>Two sides that want the same deal</h2>
+                <p>Companies building AI need data to train on. The people who own good data want to sell it. Picture one of each:</p>
+                <div class="cs-people">
+                    <div>
+                        <span class="cs-snap-k">The seller</span>
+                        <b>A law firm with years of contracts</b>
+                        <p><em>Wants</em> to earn from data it already has.</p>
+                        <p><em>Worries</em> about leaking clients' names, the paperwork, and what the data is even worth.</p>
+                    </div>
+                    <div>
+                        <span class="cs-snap-k">The buyer</span>
+                        <b>An AI startup building a contract-review tool</b>
+                        <p><em>Wants</em> the right data, quickly.</p>
+                        <p><em>Worries</em> about what's actually inside, whether it's clean, and whether they're allowed to use it.</p>
+                    </div>
+                </div>
+                <p class="cs-pull">Having a person check every dataset by hand would cost more than most datasets earn.</p>
+                <p style="margin-top:32px">So the marketplace itself has to do the checking, in the middle, for both of them.</p>
+                <figure class="case-figure">
+                    <img src="images/case/db-marketplace.svg" alt="Diagram: sellers' raw uploads on the left go through Opendatabay's checks in the middle (personal data scan, automatic description, license check, quality gate) and come out as matching datasets for AI teams on the right" loading="lazy" decoding="async">
+                    <figcaption>Every upload passes the same four checks before a buyer can see it.</figcaption>
+                </figure>
+            </section>
+
+            <!-- Decision 1 -->
+            <section class="case-section cs-moment" id="decision-1" data-tldr>
+                <h2>Check everything the moment it arrives</h2>
+                <p class="cs-lead">Instead of reviewing datasets after they're listed, the checking happens while the seller uploads. They review and approve; the system does the work.</p>
+                <figure class="case-figure cs-annot">
+                    <div class="cs-annot-img">
+                        <img src="images/case/screens/opendatabay-seller-upload.png" width="1200" height="600" alt="The seller's upload screen: progress steps, a warning that three columns contain names with a one-click fix, a column table, and a listing written automatically with a quality score" loading="lazy" decoding="async">
+                    </div>
+                </figure>
+                <ol class="cs-changes is-4">
+                    <li><b>Where it's up to</b>Upload, scan, describe, review, publish. The seller always knows what's left.</li>
+                    <li><b>Fix it in one click</b>Columns with names or emails are flagged, with a one-click way to hide them.</li>
+                    <li><b>Written for you</b>Title, description, tags and a suggested license are drafted automatically. The seller just edits.</li>
+                    <li><b>A quality score</b>Buyers see how clean the data is before they ever open it.</li>
+                </ol>
+                <div class="cs-split" style="margin-top:48px;">
+                    <div>
+                        <h3>Sharing less, without deleting anything</h3>
+                        <p>Sellers worried about over-sharing. So they can leave a column out of the listing without touching their file, and a "see it as a buyer" switch shows exactly what will be public.</p>
+                    </div>
+                    <figure class="case-figure">
+                        <img src="images/case/screens/opendatabay-seller-as-buyer.png" width="1200" height="600" alt="The seller's listing shown the way buyers see it, with the name and email columns left out but not deleted" loading="lazy" decoding="async">
+                    </figure>
+                </div>
+                <p class="cs-rule-tag">For the seller: publishing takes minutes, not a week of paperwork</p>
+            </section>
+
+            <!-- Decision 2 -->
+            <section class="case-section cs-moment" id="decision-2" data-tldr>
+                <h2>Show buyers how the search understood them</h2>
+                <p class="cs-lead">Buyers describe what they need in a sentence, like "French legal contracts, fine for commercial use". A plain keyword search can't read that, and a smarter one is hard to trust.</p>
+                <figure class="case-figure cs-annot">
+                    <div class="cs-annot-img">
+                        <img src="images/case/screens/opendatabay-buyer-search.png" width="1200" height="600" alt="The buyer's search: a plain-English request, removable tags showing how it was understood, and results that each say why they matched with a match bar" loading="lazy" decoding="async">
+                    </div>
+                </figure>
+                <ol class="cs-changes">
+                    <li><b>How we read it</b>The request becomes removable tags. If one's wrong, the buyer just removes it.</li>
+                    <li><b>Why it's here</b>Every result says which parts matched, and which didn't.</li>
+                    <li><b>How close it is</b>A match bar lets buyers compare results at a glance.</li>
+                </ol>
+                <p class="cs-rule-tag">For the buyer: the search shows its working</p>
+            </section>
+
+            <!-- Decision 3 -->
+            <section class="case-section cs-moment" id="decision-3" data-tldr>
+                <h2>Let buyers look before they pay</h2>
+                <p class="cs-lead">Buying data you haven't seen is a gamble. The dataset page answers the buyer's worries before the price comes up.</p>
+                <figure class="case-figure cs-annot">
+                    <div class="cs-annot-img">
+                        <img src="images/case/screens/opendatabay-dataset-preview.png" width="1200" height="600" alt="A dataset page before buying: a cleaned sample with names blacked out, the personal data check results, the license, and a check that it covers what the buyer wants to do" loading="lazy" decoding="async">
+                    </div>
+                </figure>
+                <ol class="cs-changes">
+                    <li><b>A real sample</b>A few rows to look at, with personal details already blacked out.</li>
+                    <li><b>Proof it's clean</b>What the personal data check found, and that nothing is left to fix.</li>
+                    <li><b>Am I allowed?</b>Type what you plan to do, and it tells you if the license covers it.</li>
+                </ol>
+                <p class="cs-rule-tag">For both: facts the platform checked, not just the seller's word</p>
+            </section>
+
+            <section class="case-section" id="pricing">
+                <h2>Pricing by use, not by file</h2>
+                <p>One flat price for a whole dataset rarely fits. A team testing a model might need a small slice and would be paying for everything they never touch.</p>
+                <p>So the price depends first on what you'll do with the data, then on how much you use. The buyer picks a level, and the license holds them to it.</p>
+                <figure class="case-figure">
+                    <img src="images/case/lic-tiers.svg" alt="Three ways to license: testing only, commercial training, and open-source release, each with how it's billed, how it's priced, who owns the model and whether the seller can check" loading="lazy" decoding="async">
+                </figure>
+                <figure class="case-figure cs-annot">
+                    <div class="cs-annot-img">
+                        <img src="images/case/screens/opendatabay-license-choice.png" width="1200" height="600" alt="Choosing a license level: testing only, commercial training or public release, with a one-line check that the chosen level covers the buyer's plan" loading="lazy" decoding="async">
+                    </div>
+                </figure>
+                <ol class="cs-changes is-2">
+                    <li><b>Pick what you'll do</b>Three levels, each saying how it's billed and what you get.</li>
+                    <li><b>Check before you commit</b>One line confirms your plan is covered. Doing more later means a new agreement, never a quiet upgrade.</li>
+                </ol>
+                <div class="cs-tradeoff">
+                    <p class="cs-label">A tradeoff I made</p>
+                    <h3>Pay-per-use, but not only pay-per-use</h3>
+                    <dl>
+                        <div><dt>What I wanted</dt><dd>Price everything by use, so using a small slice costs a small amount.</dd></div>
+                        <div><dt>What I chose</dt><dd>Keep a flat full-dataset price next to pay-per-use. Big buyers take the flat deal, everyone else pays as they go.</dd></div>
+                        <div><dt>Why</dt><dd>Teams who use a dataset heavily would end up paying more per use than they would for a flat deal, and sellers would lose those big sales.</dd></div>
+                        <div><dt>The cost</dt><dd>Two pricing models to explain and enforce, instead of one simple story.</dd></div>
+                    </dl>
+                </div>
+            </section>
+
+            <section class="case-section" id="private">
+                <h2>When the data can't leave the building</h2>
+                <div class="cs-split">
+                    <div>
+                        <p>Hospitals and banks won't hand raw records to anyone. So the seller keeps their own storage, our checker runs on their side, and we only get a temporary key.</p>
+                        <p>If they want us out, they change the key. Their lawyers' question goes from "where does our data go?" to "what can this key do?"</p>
+                    </div>
+                    <figure class="case-figure">
+                        <img src="images/case/zt-byos.svg" alt="The seller keeps the raw data, the encryption key and our checker on their side. Opendatabay only holds listings, access records, a usage log and job status, and gets a temporary key" loading="lazy" decoding="async">
+                    </figure>
+                </div>
+                <figure class="case-figure cs-annot" style="margin-top:40px;">
+                    <div class="cs-annot-img">
+                        <img src="images/case/screens/opendatabay-storage-setup.png" width="1200" height="600" alt="Connecting the seller's own storage: where the data lives, a temporary key that can read samples but can't copy raw rows, and an activity log" loading="lazy" decoding="async">
+                    </div>
+                </figure>
+                <ol class="cs-changes is-2">
+                    <li><b>The key, in plain words</b>What it can do, what it can't, and when it expires.</li>
+                    <li><b>Every action, logged</b>The seller sees exactly what happened on their side, and when.</li>
+                </ol>
+            </section>
+
+            <section class="case-section" id="next" data-tldr>
+                <h2>What I'd build first</h2>
+                <ol class="cs-rules">
+                    <li><b>Keep-your-own-storage pilot</b><span>One dataset, two sellers. The test: not a single raw row leaves their system.</span></li>
+                    <li><b>A small pricing trial</b><span>A few sellers and buyers, to learn what people will really pay, with license templates written by a lawyer.</span></li>
+                    <li><b>Training on the seller's side</b><span>Then the extra privacy protections, once a customer needs them.</span></li>
+                </ol>
+            </section>
+
+            <nav class="case-pager" aria-label="More case studies">
+                <a class="prev-case" href="Case2.html" rel="prev"><small>Previous case study</small><span>Air Buddy</span></a>
+                <a class="next-case" href="tallybird.html" rel="next"><small>Next case study</small><span>Tallybird</span></a>
+            </nav>
+
+        </main>
+    </div>
+
+    <script src="site.js" defer></script>
+</body>
+
+</html>

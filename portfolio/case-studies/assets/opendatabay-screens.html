@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Opendatabay — UI screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<!--
+  Opendatabay UI screens for the case study.
+  - Every screen is a fixed 1200 x 600 frame (.frame). Edit the copy right in the HTML.
+  - Colours, font and spacing live in :root below. Change them once, every screen follows.
+  - Export: open this file with #screen-id on the end (e.g. opendatabay-screens.html#seller-upload).
+    Only that frame shows, at its exact size, top-left. Then DevTools > right-click the .frame >
+    "Capture node screenshot", or screenshot a 1200 x 600 window.
+  Look: Inter for reading, mono for labels and data, one orange accent, square corners,
+  a square-cell grid. No rounded corners, no gradient fills, no background art: just the UI.
+-->
+<style>
+:root {
+    --w: 1200px; --h: 600px;
+    --font: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --bg: #f5f5f3;        /* app background */
+    --panel: #ffffff;
+    --ink: #111111;
+    --ink-2: #4b4b4b;
+    --muted: #828282;
+    --line: #e4e2dd;
+    --accent: #ff5a1f;      /* the one accent: Opendatabay orange */
+    --accent-soft: #fff0e8;
+    --accent-ink: #b23a0c;
+    --warn: #c77700; --warn-soft: #fff1d9;
+    --bad: #c8372d;  --bad-soft: #fde7e5;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+
+/* ---------- the sheet around the screens (not part of the exports) ---------- */
+body { background: #dcdcd8; font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.sheet-head { max-width: var(--w); margin: 40px auto 8px; font-size: 13px; color: #555; line-height: 1.6; }
+.sheet-head h1 { font-size: 18px; color: var(--ink); margin-bottom: 4px; }
+.board { width: var(--w); margin: 40px auto; }
+.board-label { display: flex; gap: 12px; align-items: baseline; margin-bottom: 10px; font-size: 12px; color: #555; }
+.board-label b { color: var(--ink); font-size: 13px; }
+.board-label a { color: inherit; margin-left: auto; }
+.tag { padding: 1px 6px; background: var(--ink); color: #fff; font-size: 11px; }
+.tag.opt { background: #888; }
+/* export mode: #screen-id shows that one frame alone, at 0,0 */
+body:has(.board:target) { background: #fff; }
+body:has(.board:target) :is(.sheet-head, .board:not(:target), .board-label) { display: none; }
+.board:target { margin: 0; }
+
+/* ---------- shared building blocks ---------- */
+.frame { width: var(--w); height: var(--h); overflow: hidden; background: var(--bg); position: relative; font-size: 13px; line-height: 1.45; }
+.win { position: absolute; inset: 32px 48px; background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.win-bar { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); flex: none; }
+.win-bar i { width: 9px; height: 9px; border-radius: 50%; background: #dcdad4; }
+.win-bar span { margin-left: 10px; }
+.win-bar .right { margin-left: auto; display: flex; gap: 16px; }
+.win-body { flex: 1; padding: 20px 24px; display: grid; gap: 20px; min-height: 0; }
+.label { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.h { font-size: 16px; font-weight: 700; }
+.sub { color: var(--muted); font-size: 12px; }
+.acc { color: var(--accent); }
+.btn { display: inline-flex; align-items: center; justify-content: center; flex: none; white-space: nowrap; height: 34px; padding: 0 16px; background: var(--ink); color: #fff; font: inherit; font-size: 12px; border: 0; }
+.btn.acc { background: var(--accent); color: #fff; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.chip { display: inline-flex; align-items: center; gap: 8px; height: 26px; padding: 0 10px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; }
+.chip.x::after { content: "×"; color: var(--accent); }
+.pill { display: inline-block; padding: 2px 8px; font-size: 11px; background: var(--accent-soft); color: var(--accent-ink); }
+.pill.pii { background: var(--bad-soft); color: var(--bad); }
+.pill.review { background: var(--warn-soft); color: var(--warn); }
+.pill.grey { background: #f1f0ec; color: var(--ink-2); }
+.box { border: 1px solid var(--line); padding: 16px; }
+.box.soft { background: var(--bg); border-color: transparent; }
+.box.sel { border: 2px solid var(--accent); }
+.row { display: flex; gap: 12px; align-items: center; }
+.between { justify-content: space-between; }
+.stack { display: grid; gap: 10px; align-content: start; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th { text-align: left; font-weight: 400; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 0 8px; }
+td { padding: 9px 0; border-top: 1px solid var(--line); }
+td.m { color: var(--muted); }
+.redact { background: #111; color: #111; user-select: none; }
+.check { display: inline-grid; place-items: center; width: 18px; height: 18px; background: var(--accent); color: #fff; font-size: 11px; border-radius: 50%; }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.step { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--accent); background: var(--accent-soft); }
+.step b { font-size: 12.5px; display: block; }
+.step small { font-size: 11px; color: var(--accent); }
+.step.now { border-color: var(--warn); background: var(--warn-soft); }
+.step.now small { color: var(--warn); }
+.step.later { border-color: #bbb; background: #f1f0ec; }
+.step.later small { color: var(--muted); }
+.num { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; color: #fff; font-size: 10px; background: var(--warn); flex: none; }
+.step.later .num { background: #888; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; }
+.toggle i { width: 30px; height: 16px; background: #ccc; position: relative; }
+.toggle i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; background: #fff; }
+.toggle.on i { background: var(--accent); }
+.toggle.on i::after { left: 16px; }
+.field { display: grid; gap: 6px; }
+.input { height: 36px; border: 1px solid var(--line); display: flex; align-items: center; padding: 0 12px; font-size: 12.5px; }
+/* ==================== v3: just the UI ====================
+   No stage, no background art: the app fills the 1200 x 600 frame.
+   Inter for reading text and buttons, mono for labels, tags, codes and numbers.
+   One orange accent, square corners, flat fills, a square-cell grid. */
+:root {
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* no monospace in the UI: labels, tags and data use Inter too, with tabular figures */
+    --mono: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ok: #16a34a; --ok-soft: #e8f6ee;
+    --bg: #f6f5f2;
+    --line: #e7e4de;
+}
+body { font-family: var(--font); font-variant-numeric: tabular-nums; }
+.frame { background: var(--panel); font-size: 13.5px; letter-spacing: -.005em; }
+.win { inset: 0; border: 0; display: grid; grid-template-columns: 60px minmax(0, 1fr); }
+.win-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.win-body { padding: 22px 28px; gap: 20px; }
+
+/* type: Inter reads, mono labels */
+.h { font-weight: 600; font-size: 17px; letter-spacing: -.015em; }
+.btn { font-family: var(--font); font-weight: 500; font-size: 13px; height: 36px; }
+.label, th, .pill, .chip, .win-bar, .step small, .tip, .meter-label, .mono, td:first-child { font-family: var(--mono); }
+td:first-child { font-size: 12px; }
+.label { font-size: 10.5px; letter-spacing: .1em; }
+
+/* icon rail: square cells */
+.rail { display: flex; flex-direction: column; border-right: 1px solid var(--line); background: var(--bg); }
+.rail > span { display: grid; place-items: center; height: 56px; border-bottom: 1px solid var(--line); color: #3a3a3a; flex: none; position: relative; }
+.rail svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: square; }
+.rail .on { background: var(--accent-soft); color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.rail-logo::before { content: ""; width: 18px; height: 18px; background: var(--accent); }
+.rail-fill { flex: 1 !important; height: auto !important; border-bottom: 1px solid var(--line); }
+
+/* header: one tall cell, with who's signed in at the far right */
+.win-bar { height: 56px; padding: 0 24px; text-transform: uppercase; letter-spacing: .06em; font-size: 11.5px; color: var(--ink-2); }
+.win-bar > i { display: none; }
+.win-bar span { margin-left: 0; }
+.win-bar::after { content: "JM"; margin-left: 16px; display: grid; place-items: center; width: 30px; height: 30px; background: var(--ink); color: #fff; font-size: 11px; letter-spacing: .02em; flex: none; }
+.win-bar:not(:has(.right, .live))::before { content: ""; order: 2; margin-left: auto; }
+.live { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.live::before { content: ""; width: 7px; height: 7px; background: var(--ok); box-shadow: 0 0 0 3px var(--ok-soft); }
+
+/* status tags: outlined cells with a small coloured mark */
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border: 1px solid #dcd8d0; background: #fff; color: var(--ink); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+.pill::before { content: ""; width: 7px; height: 7px; background: var(--ok); flex: none; }
+.pill.pii::before { background: var(--bad); }
+.pill.review::before { background: var(--accent); }
+.pill.grey::before { background: #a29f97; }
+.pill.pii, .pill.review, .pill.grey { background: #fff; color: var(--ink); }
+.chip { background: #fff; border: 1px solid var(--accent); color: var(--accent-ink); text-transform: uppercase; letter-spacing: .05em; font-size: 10.5px; }
+.chip.x::after { color: var(--accent); }
+
+/* steps */
+.step { border-color: var(--line); background: #fff; }
+.step small { color: var(--ok); letter-spacing: .04em; }
+.step.now { border-color: var(--accent); background: var(--accent-soft); }
+.step.now small { color: var(--accent-ink); }
+.step.later { background: var(--bg); }
+.check { background: var(--ok); border-radius: 0; }
+.num { border-radius: 0; background: var(--accent); }
+.box.sel { border: 1px solid var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.toggle i::after { border-radius: 0; }
+
+/* meters: quality, match and scan progress */
+.meter { display: grid; gap: 6px; }
+.meter-label { display: flex; justify-content: space-between; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.meter-label b { color: var(--ink); font-weight: 500; }
+.bar { height: 6px; background: var(--bg); position: relative; overflow: hidden; }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+.bar.ok i { background: var(--ok); }
+.log { display: grid; gap: 0; font-family: var(--mono); font-size: 11.5px; }
+.log div { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); color: var(--ink-2); }
+.log time { color: var(--muted); }
+
+/* cursor + tooltip on a key action */
+.hover-demo { position: relative; display: inline-grid; }
+.hover-demo .tip { position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%); padding: 7px 10px; background: var(--ink); color: #fff; font-size: 11px; white-space: nowrap; z-index: 3; }
+.hover-demo .tip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--ink); }
+.hover-demo .cursor { position: absolute; right: 18px; bottom: -14px; width: 22px; height: 22px; z-index: 3; }
+.hover-demo .cursor path { fill: var(--ink); stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+
+<header class="sheet-head">
+    <h1>Opendatabay — UI screens</h1>
+    <p>Six screens, each 1200 × 600. Edit the text in place. Add #id to the URL to export one screen on its own, e.g. <code>#seller-upload</code>.</p>
+</header>
+
+<!-- ============ 1. Seller upload ============ -->
+<section class="board" id="seller-upload">
+    <div class="board-label"><span class="tag">Must</span><b>1 · Seller upload</b> Hero at the top of the page + home card (replaces db-supplier-dashboard.svg)<a href="#seller-upload">export ↗</a></div>
+    <div class="frame">
+        <div class="win"><nav class="rail" aria-hidden="true"><span class="rail-logo"></span><span class="on"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 14v5h16v-5"/></svg></span><span class=""><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span><span class=""><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg></span><span class=""><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM9 11h6M9 15h6"/></svg></span><span class=""><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></span><span class=""><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2M14 9l1.5 1.5"/></svg></span><span class="rail-fill"></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span></nav><div class="win-main">
+            <div class="win-bar"><i></i><i></i><i></i><span>Opendatabay / Upload · french-contracts.csv</span><div class="right"><span class="toggle"><i></i>See it as a buyer</span></div></div>
+            <div class="win-body" style="grid-template-rows: auto 1fr;">
+                <div class="steps">
+                    <div class="step"><span class="check">✓</span><div><b>Upload</b><small>done</small></div></div>
+                    <div class="step"><span class="check">✓</span><div><b>Scan</b><small>done</small></div></div>
+                    <div class="step"><span class="check">✓</span><div><b>Describe</b><small>done</small></div></div>
+                    <div class="step now"><span class="num">4</span><div><b>Review</b><small>needs you</small></div></div>
+                    <div class="step later"><span class="num">5</span><div><b>Publish</b><small>waiting</small></div></div>
+                </div>
+                <div style="display:grid; grid-template-columns: 1.1fr 1fr; gap: 24px; min-height: 0;">
+                    <div class="stack" style="gap:14px;">
+                        <div class="box" style="background:var(--warn-soft); border-color:transparent;">
+                            <div class="row between">
+                                <div><b>3 columns contain names</b><div class="sub" style="color:var(--ink-2)">Hide them, leave them out, or mark them as not personal.</div></div>
+                                <span class="btn">Hide all names</span>
+                            </div>
+                        </div>
+                        <table>
+                            <tr><th>Column</th><th>Type</th><th>Check</th><th></th></tr>
+                            <tr><td>customer_name</td><td class="m">text</td><td><span class="pill pii">personal</span></td><td class="m">hide · leave out</td></tr>
+                            <tr><td>customer_email</td><td class="m">text</td><td><span class="pill pii">personal</span></td><td class="m">hide · leave out</td></tr>
+                            <tr><td>notes</td><td class="m">free text</td><td><span class="pill review">names inside</span></td><td class="m">hide · leave out</td></tr>
+                            <tr><td>clause_type</td><td class="m">category</td><td><span class="pill">clean</span></td><td></td></tr>
+                            <tr><td>jurisdiction</td><td class="m">category</td><td><span class="pill">clean</span></td><td></td></tr>
+                        </table>
+                    </div>
+                    <div class="box soft stack" style="gap:12px;">
+                        <div class="row between"><span class="label">Listing, written for you</span><span class="sub">edit anything</span></div>
+                        <div class="h">French legal contracts, redlined</div>
+                        <p style="color:var(--ink-2)">Commercial contract clauses with tracked changes, labelled by clause type and country. Useful for training models to read and compare contracts.</p>
+                        <div class="meter" style="margin-top:4px;"><div class="meter-label"><span>Quality score</span><b>94 / 100</b></div><div class="bar ok"><i style="width:94%"></i></div></div>
+                        <div class="label" style="margin-top:6px">Suggested license</div>
+                        <div><span class="chip">Commercial training</span></div>
+                        <div class="label" style="margin-top:6px">Tags</div>
+                        <div class="row" style="gap:6px;"><span class="pill grey">legal</span><span class="pill grey">French</span><span class="pill grey">contracts</span><span class="pill grey">text</span></div>
+                        <div class="row" style="margin-top:auto; justify-content:flex-end; gap:8px;"><span class="btn ghost">Save draft</span><span class="hover-demo"><span class="btn acc">Publish when ready</span><span class="tip">Locks this version</span><svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></span></div>
+                    </div>
+                </div>
+            </div>
+        </div></div>
+    </div>
+</section>
+
+<!-- ============ 2. Buyer search ============ -->
+<section class="board" id="buyer-search">
+    <div class="board-label"><span class="tag">Must</span><b>2 · Buyer search</b> "The screens", second image (replaces db-buyer-explorer.svg)<a href="#buyer-search">export ↗</a></div>
+    <div class="frame">
+        <div class="win"><nav class="rail" aria-hidden="true"><span class="rail-logo"></span><span class=""><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 14v5h16v-5"/></svg></span><span class="on"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span><span class=""><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg></span><span class=""><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM9 11h6M9 15h6"/></svg></span><span class=""><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></span><span class=""><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2M14 9l1.5 1.5"/></svg></span><span class="rail-fill"></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span></nav><div class="win-main">
+            <div class="win-bar"><i></i><i></i><i></i><span>Opendatabay / Find data</span><span class="live" style="margin-left:auto">4,218 datasets · updated live</span></div>
+            <div class="win-body" style="grid-template-rows: auto auto 1fr;">
+                <div class="row" style="gap:0;"><div class="input" style="flex:1; height:42px; font-size:13.5px; background:var(--bg); border-color:transparent;">French legal contracts with redlines, fine for commercial use, under 5 GB</div><span class="btn acc" style="height:42px;">Search</span></div>
+                <div class="row" style="gap:8px;"><span class="sub">We read this as:</span><span class="chip x">Language: French</span><span class="chip x">License: commercial OK</span><span class="chip x">Size: under 5 GB</span><span class="chip x">Topic: legal</span></div>
+                <div style="display:grid; grid-template-columns: 180px 1fr; gap: 28px; min-height:0;">
+                    <div class="stack" style="font-size:12px; gap:8px;">
+                        <span class="label">Filters</span>
+                        <b style="margin-top:4px">Type</b>
+                        <div class="row between"><span><span class="check" style="width:14px;height:14px;font-size:9px;border-radius:0">✓</span> Text</span><span class="sub">42</span></div>
+                        <div class="row between"><span>□ Tables</span><span class="sub">9</span></div>
+                        <div class="row between"><span>□ Images</span><span class="sub">3</span></div>
+                        <b style="margin-top:8px">Updated</b>
+                        <div class="row between"><span><span class="check" style="width:14px;height:14px;font-size:9px;border-radius:0">✓</span> Last 90 days</span><span class="sub">6</span></div>
+                        <div class="row between"><span>□ This year</span><span class="sub">17</span></div>
+                    </div>
+                    <div class="stack" style="gap:10px;">
+                        <div class="box sel"><div class="row between"><b>French legal contracts, redlined</b><span class="sub">2.1M rows · 3.2 GB</span></div><div class="row between" style="margin-top:10px;"><div class="row" style="gap:6px;"><span class="pill">Verified seller</span><span class="pill grey">Quality 94</span><span class="pill grey">Commercial</span></div><span class="sub"><b class="acc">Why it matched:</b> legal, French, has redlines</span></div><div class="meter" style="margin-top:12px;"><div class="meter-label"><span>Match</span><b>96%</b></div><div class="bar"><i style="width:96%"></i></div></div></div>
+                        <div class="box"><div class="row between"><b>EU commercial lease clauses</b><span class="sub">640k rows · 1.1 GB</span></div><div class="row between" style="margin-top:10px;"><div class="row" style="gap:6px;"><span class="pill">Verified seller</span><span class="pill grey">Quality 88</span><span class="pill grey">Commercial</span></div><span class="sub"><b class="acc">Why it matched:</b> legal, French · no redlines</span></div><div class="meter" style="margin-top:12px;"><div class="meter-label"><span>Match</span><b>81%</b></div><div class="bar"><i style="width:81%"></i></div></div></div>
+                        <div class="box"><div class="row between"><b>Notarial deeds (FR)</b><span class="sub">310k rows · 0.9 GB</span></div><div class="row between" style="margin-top:10px;"><div class="row" style="gap:6px;"><span class="pill review">New seller</span><span class="pill grey">Quality 81</span><span class="pill grey">Testing only</span></div><span class="sub"><b class="acc">Why it matched:</b> legal, French · license limited</span></div><div class="meter" style="margin-top:12px;"><div class="meter-label"><span>Match</span><b>64%</b></div><div class="bar"><i style="width:64%"></i></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div></div>
+    </div>
+</section>
+
+<!-- ============ 3. Dataset preview ============ -->
+<section class="board" id="dataset-preview">
+    <div class="board-label"><span class="tag">Must</span><b>3 · Dataset preview before buying</b> "The screens", after the buyer search (new)<a href="#dataset-preview">export ↗</a></div>
+    <div class="frame">
+        <div class="win"><nav class="rail" aria-hidden="true"><span class="rail-logo"></span><span class=""><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 14v5h16v-5"/></svg></span><span class=""><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span><span class="on"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg></span><span class=""><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM9 11h6M9 15h6"/></svg></span><span class=""><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></span><span class=""><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2M14 9l1.5 1.5"/></svg></span><span class="rail-fill"></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span></nav><div class="win-main">
+            <div class="win-bar"><i></i><i></i><i></i><span>Opendatabay / French legal contracts, redlined</span><span class="live" style="margin-left:auto">Seller online</span></div>
+            <div class="win-body" style="grid-template-columns: 1fr 300px;">
+                <div class="stack" style="gap:16px; min-width:0;">
+                    <div><div class="row" style="gap:8px;"><span class="pill">Verified seller</span><span class="pill grey">Version 3 · locked</span></div><div class="h" style="margin-top:8px; font-size:18px;">French legal contracts, redlined</div><div class="sub">2.1M rows · 6 columns · updated 12 days ago</div></div>
+                    <div><span class="label">Sample · cleaned before you see it</span>
+                        <table style="margin-top:8px;">
+                            <tr><th>clause_type</th><th>jurisdiction</th><th>customer_name</th><th>text</th></tr>
+                            <tr><td>Termination</td><td class="m">FR</td><td><span class="redact">Jean Martin</span></td><td class="m">Le présent contrat peut être résilié…</td></tr>
+                            <tr><td>Liability</td><td class="m">FR</td><td><span class="redact">Claire Dubo</span></td><td class="m">La responsabilité du prestataire…</td></tr>
+                            <tr><td>Payment</td><td class="m">BE</td><td><span class="redact">Luc Petit</span></td><td class="m">Les factures sont payables à…</td></tr>
+                            <tr><td>Confidentiality</td><td class="m">FR</td><td><span class="redact">Anne Roux</span></td><td class="m">Chaque partie s'engage à…</td></tr>
+                        </table>
+                    </div>
+                    <div class="box soft"><span class="label">Personal data check</span><div class="meter" style="margin:10px 0 4px;"><div class="meter-label"><span>Rows scanned</span><b>2.1M / 2.1M</b></div><div class="bar ok"><i style="width:100%"></i></div></div><div class="row" style="gap:24px; margin-top:8px;"><span><b>2</b> columns hidden</span><span><b>1</b> column cleaned</span><span><b>0</b> problems left</span></div></div>
+                </div>
+                <div class="stack" style="gap:12px;">
+                    <div class="box stack"><span class="label">License</span><b>Commercial training</b><p class="sub" style="color:var(--ink-2)">Train and sell models. You own the model. No sharing the raw data.</p></div>
+                    <div class="box stack"><span class="label">Will this cover me?</span><div class="input" style="height:32px; font-size:12px;">Fine-tune a contract-review model</div><div class="row" style="gap:8px;"><span class="check">✓</span><span>Yes, this license covers it</span></div></div>
+                    <span class="hover-demo" style="display:grid; margin-top:40px;"><span class="btn acc" style="height:40px;">Get access</span><span class="tip">Checks the license covers you first</span><svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></span>
+                    <span class="sub" style="text-align:center;">Priced by the rows you use</span>
+                </div>
+            </div>
+        </div></div>
+    </div>
+</section>
+
+<!-- ============ 4. License chooser ============ -->
+<section class="board" id="license-choice">
+    <div class="board-label"><span class="tag">Must</span><b>4 · Choosing a license</b> "Pricing", next to the three-ways-to-license diagram (new)<a href="#license-choice">export ↗</a></div>
+    <div class="frame">
+        <div class="win"><nav class="rail" aria-hidden="true"><span class="rail-logo"></span><span class=""><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 14v5h16v-5"/></svg></span><span class=""><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span><span class=""><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg></span><span class="on"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM9 11h6M9 15h6"/></svg></span><span class=""><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></span><span class=""><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2M14 9l1.5 1.5"/></svg></span><span class="rail-fill"></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span></nav><div class="win-main">
+            <div class="win-bar"><i></i><i></i><i></i><span>Opendatabay / Get access · French legal contracts, redlined</span><span class="live" style="margin-left:auto">Step 1 of 2</span></div>
+            <div class="win-body" style="grid-template-rows: auto 1fr auto;">
+                <div><div class="h">What will you use it for?</div><div class="sub">This sets your price and your rights. Doing more later means a new agreement.</div></div>
+                <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px;">
+                    <div class="box stack"><span class="label">Level 1</span><b>Testing only</b><p class="sub" style="color:var(--ink-2)">Check a model in-house. No training, no sharing.</p><span class="sub" style="margin-top:auto">Billed per row used, per run</span></div>
+                    <div class="box sel stack" style="background:var(--accent-soft)"><div class="row between"><span class="label acc">Level 2</span><span class="check">✓</span></div><b>Commercial training</b><p class="sub" style="color:var(--ink-2)">Train a model you'll use or sell. You own the model.</p><span class="sub" style="margin-top:auto">Billed per row + a rights fee</span></div>
+                    <div class="box stack"><span class="label" style="color:var(--warn)">Level 3</span><b>Public release</b><p class="sub" style="color:var(--ink-2)">Release the model or data publicly. Needs the seller's sign-off.</p><span class="sub" style="margin-top:auto">Flat fee + revenue share</span></div>
+                </div>
+                <div class="row between box soft">
+                    <div class="row" style="gap:12px; flex:1;"><span class="label">Check</span><div class="input" style="flex:1; max-width:420px; background:#fff;">Fine-tune a contract-review model for clients</div><span class="row" style="gap:8px;"><span class="check">✓</span>Covered by Commercial training</span></div>
+                    <span class="btn acc">Continue</span>
+                </div>
+            </div>
+        </div></div>
+    </div>
+</section>
+
+<!-- ============ 5. See it as a buyer ============ -->
+<section class="board" id="seller-as-buyer">
+    <div class="board-label"><span class="tag opt">Optional</span><b>5 · "See it as a buyer"</b> "The screens", after the seller screen (new)<a href="#seller-as-buyer">export ↗</a></div>
+    <div class="frame">
+        <div class="win"><nav class="rail" aria-hidden="true"><span class="rail-logo"></span><span class=""><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 14v5h16v-5"/></svg></span><span class=""><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span><span class=""><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg></span><span class=""><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM9 11h6M9 15h6"/></svg></span><span class="on"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></span><span class=""><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2M14 9l1.5 1.5"/></svg></span><span class="rail-fill"></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span></nav><div class="win-main">
+            <div class="win-bar" style="background:var(--accent); color:#fff;"><span style="margin:0">You're seeing your listing the way buyers will</span><div class="right"><span class="toggle on" style="color:#fff"><i style="background:#fff"></i>See it as a buyer</span></div></div>
+            <div class="win-body" style="grid-template-columns: 1fr 300px;">
+                <div class="stack" style="gap:16px;">
+                    <div><div class="row" style="gap:8px;"><span class="pill">Verified seller</span><span class="pill grey">Commercial training</span></div><div class="h" style="margin-top:8px; font-size:18px;">French legal contracts, redlined</div><p style="color:var(--ink-2); max-width:60ch; margin-top:6px;">Commercial contract clauses with tracked changes, labelled by clause type and country.</p></div>
+                    <table>
+                        <tr><th>Column</th><th>What buyers see</th></tr>
+                        <tr><td>clause_type</td><td class="m">visible</td></tr>
+                        <tr><td>jurisdiction</td><td class="m">visible</td></tr>
+                        <tr><td>text</td><td class="m">visible, names removed</td></tr>
+                        <tr><td style="color:var(--muted)">customer_name</td><td><span class="pill grey">left out of listing</span></td></tr>
+                        <tr><td style="color:var(--muted)">customer_email</td><td><span class="pill grey">left out of listing</span></td></tr>
+                    </table>
+                </div>
+                <div class="box soft stack"><span class="label">Nothing deleted</span><p style="color:var(--ink-2)">Columns you leave out stay in your file. Buyers just never see them.</p><span class="btn ghost" style="margin-top:8px;">Back to editing</span></div>
+            </div>
+        </div></div>
+    </div>
+</section>
+
+<!-- ============ 6. Storage setup ============ -->
+<section class="board" id="storage-setup">
+    <div class="board-label"><span class="tag opt">Optional</span><b>6 · Seller's own storage</b> "Private data" (new)<a href="#storage-setup">export ↗</a></div>
+    <div class="frame">
+        <div class="win"><nav class="rail" aria-hidden="true"><span class="rail-logo"></span><span class=""><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 14v5h16v-5"/></svg></span><span class=""><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span><span class=""><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg></span><span class=""><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM9 11h6M9 15h6"/></svg></span><span class=""><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></span><span class="on"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2M14 9l1.5 1.5"/></svg></span><span class="rail-fill"></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span></nav><div class="win-main">
+            <div class="win-bar"><i></i><i></i><i></i><span>Opendatabay / Connect your storage</span><span class="live" style="margin-left:auto">Connected</span></div>
+            <div class="win-body" style="grid-template-columns: 1fr 1fr; gap: 28px;">
+                <div class="stack" style="gap:16px;">
+                    <div><div class="h">Keep the data where it is</div><div class="sub">We never copy your raw files. Our checker runs on your side.</div></div>
+                    <div class="field"><span class="label">Where it lives</span><div class="row" style="gap:8px;"><span class="box sel" style="padding:10px 14px;">Amazon S3</span><span class="box" style="padding:10px 14px;">Google Cloud</span><span class="box" style="padding:10px 14px;">Azure</span></div></div>
+                    <div class="field"><span class="label">Folder</span><div class="input">s3://northgate-health/records/2025/</div></div>
+                    <div class="field"><span class="label">Region</span><div class="input">eu-west-2 (London)</div></div>
+                    <div class="row" style="gap:8px;"><span class="check">✓</span>Connected · checker running in your account</div>
+                    <div class="stack" style="gap:6px;"><span class="label">Activity</span><div class="log"><div><time>14:02</time><span>Temporary key issued, expires 15:02</span></div><div><time>14:02</time><span>Checker started in eu-west-2</span></div><div><time>14:03</time><span>Read 500-row sample from records/2025/</span></div><div><time>14:04</time><span>Sent back column descriptions</span></div></div></div>
+                </div>
+                <div class="box stack" style="gap:12px; align-self:start;">
+                    <div class="row between"><span class="label">Temporary key for Opendatabay</span><span class="pill">active</span></div>
+                    <div class="row between"><span>Expires</span><b>in 59 min</b></div>
+                    <div style="border-top:1px solid var(--line); padding-top:12px;" class="stack">
+                        <span class="sub">This key can</span>
+                        <span>✓ Read small samples</span>
+                        <span>✓ Send back descriptions and stats</span>
+                        <span class="sub" style="margin-top:6px;">This key can't</span>
+                        <span style="color:var(--bad)">✕ Copy or download raw rows</span>
+                        <span style="color:var(--bad)">✕ Change or delete your files</span>
+                    </div>
+                    <span class="btn ghost">Revoke key</span>
+                </div>
+            </div>
+        </div></div>
+    </div>
+</section>
+
+</body>
+</html>
