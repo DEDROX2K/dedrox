@@ -136,7 +136,7 @@
             thumb.style.transform = "translateX(" + btn.offsetLeft + "px)";
         };
 
-        var apply = function (btn, animate) {
+        var apply = function (btn, animate, auto) {
             var value = btn.getAttribute("data-value");
             buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
             moveThumb(btn);
@@ -155,27 +155,86 @@
                 }
             });
             if (count) count.textContent = shown + (shown === 1 ? " project" : " projects");
-            try { sessionStorage.setItem("workFilter", value); } catch (e) { }
-            if (animate) {
+            if (animate && !auto) {
+                try { sessionStorage.setItem("workFilter", value); } catch (e) { }
                 track("Work filter", { filter: value });
                 // ?filter=case / ?filter=built, so a filtered view can be linked
                 try { history.replaceState(null, "", location.pathname + (value === "all" ? "" : "?filter=" + value) + location.hash); } catch (e) { }
             }
         };
 
-        buttons.forEach(function (b) { b.addEventListener("click", function () { apply(b, true); }); });
+        /* Every 10 s the grid swaps between Live apps and UX case studies: the cards
+           fade out, swap, and the grid eases to its new height as they fade back in.
+           It waits while the grid is off screen, the pointer or focus is on it, or the
+           tab is hidden, and stops for good once someone picks a filter themselves. */
+        var grid = document.querySelector("#work .project-grid");
+        var swapping = false;
+        var swapTo = function (btn, auto) {
+            if (swapping) return;
+            var reduce = document.documentElement.dataset.motion === "reduce" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (!grid || reduce) { apply(btn, true, auto); return; }
+            swapping = true;
+            buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+            moveThumb(btn);
+            var h0 = grid.offsetHeight;
+            grid.classList.add("is-swapping");
+            setTimeout(function () {
+                apply(btn, true, auto);
+                grid.classList.remove("is-swapping");
+                var h1 = grid.offsetHeight;
+                if (grid.animate && Math.abs(h1 - h0) > 2) {
+                    grid.style.overflow = "clip";
+                    var a = grid.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 480, easing: "cubic-bezier(.2, .7, .2, 1)" });
+                    a.onfinish = a.oncancel = function () { grid.style.overflow = ""; swapping = false; };
+                } else swapping = false;
+            }, 220);
+        };
+
+        var stopped = false, paused = false, inView = false, rotTimer = 0;
+        var rotate = function () {
+            clearTimeout(rotTimer);
+            if (stopped) return;
+            rotTimer = setTimeout(function () {
+                if (!paused && inView && !document.hidden) {
+                    var cur = filter.querySelector('[aria-pressed="true"]');
+                    swapTo(buttons[(buttons.indexOf(cur) + 1) % buttons.length], true);
+                }
+                rotate();
+            }, 10000);
+        };
+
+        buttons.forEach(function (b) {
+            b.addEventListener("click", function () {
+                stopped = true;
+                clearTimeout(rotTimer);
+                swapTo(b, false);
+            });
+        });
+        [filter, grid].forEach(function (el) {
+            if (!el) return;
+            el.addEventListener("pointerenter", function () { paused = true; });
+            el.addEventListener("pointerleave", function () { paused = false; });
+            el.addEventListener("focusin", function () { paused = true; });
+            el.addEventListener("focusout", function () { paused = false; });
+        });
+        if (grid && "IntersectionObserver" in window) {
+            new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }, { threshold: .3 }).observe(grid);
+        }
 
         var initial = buttons[0];
         try {
             var fromUrl = (location.search.match(/[?&]filter=([a-z]+)/) || [])[1];
             var saved = fromUrl || sessionStorage.getItem("workFilter");
             buttons.forEach(function (b) { if (b.getAttribute("data-value") === saved) initial = b; });
+            // someone already chose a filter (this visit, or in a shared link): leave it alone
+            if (saved) stopped = true;
         } catch (e) { }
 
         // Position the thumb without animating on first paint.
         if (thumb) thumb.style.transition = "none";
         apply(initial, false);
         requestAnimationFrame(function () { if (thumb) thumb.style.transition = ""; });
+        rotate();
         window.addEventListener("resize", function () {
             moveThumb(filter.querySelector('[aria-pressed="true"]'));
         });
@@ -2605,13 +2664,26 @@
         if (!homeIntro) return;
         if ("scrollRestoration" in history) history.scrollRestoration = "manual";
         if (!location.hash) window.scrollTo(0, 0);
-        var busy = false, restTimer = 0;
+        var busy = false, restTimer = 0, doneTimer = 0, target = 0;
+        // a trackpad flick keeps sending wheel events for a second or more after the
+        // fingers lift; after a snap they're swallowed until the gesture goes quiet
+        var swallow = false, lastWheel = 0, snapAt = 0;
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function done() { clearTimeout(doneTimer); if (!busy) return; busy = false; settle(); }
         function go(y) {
-            busy = true;
-            clearTimeout(restTimer);
+            busy = true; swallow = true; target = y; snapAt = Date.now();
+            clearTimeout(restTimer); clearTimeout(doneTimer);
             window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
-            setTimeout(function () { busy = false; settle(); }, reduce ? 60 : 850);
+            doneTimer = setTimeout(done, reduce ? 60 : 1200);
+        }
+        // Play and About ease into place when a scroll comes to rest near their top
+        var sections = Array.prototype.slice.call(document.querySelectorAll(".home-section"));
+        function sectionSnap() {
+            var y = window.scrollY, near = window.innerHeight * .18;
+            for (var i = 0; i < sections.length; i++) {
+                var t = sections[i].getBoundingClientRect().top + y;
+                if (Math.abs(t - y) > 2 && Math.abs(t - y) < near) { go(t); return; }
+            }
         }
         function inBand(y) { return y > 1 && y < projectsTop() - 1; }
         // returns true if it handled the gesture
@@ -2625,15 +2697,22 @@
             if (busy) return;
             var y = window.scrollY, top = projectsTop();
             if (inBand(y)) go(y < top / 2 ? 0 : top);
+            else if (y > top + 1 && !(swallow && Date.now() - lastWheel < 140)) sectionSnap();
         }
         window.addEventListener("scroll", function () {
+            // the glide has arrived: release now instead of waiting out the timer
+            if (busy && Math.abs(window.scrollY - target) < 1) { done(); return; }
+            if (busy) return;
             clearTimeout(restTimer);
             restTimer = setTimeout(settle, 160);
         }, { passive: true });
         window.addEventListener("wheel", function (e) {
             if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+            var now = Date.now(), gap = now - lastWheel;
+            lastWheel = now;
+            if (swallow && !busy && (gap > 140 || now - snapAt > 2200)) swallow = false; // a fresh gesture
+            if (busy || swallow) { e.preventDefault(); return; }
             var y = window.scrollY, top = projectsTop();
-            if (busy) { if (y < top + 1) e.preventDefault(); return; }
             if (Math.abs(e.deltaY) < 2) { if (y < top - 1) e.preventDefault(); return; }
             if (step(e.deltaY > 0 ? 1 : -1)) e.preventDefault();
         }, { passive: false });

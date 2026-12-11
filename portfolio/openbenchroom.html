@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Benchroom — Raghav Prasanna</title>
+    <meta name="description" content="Open Benchroom: a room of AI voices that runs entirely on my own PC. How a local model, a zero-dependency Node server and plain files fit together.">
+
+    <meta property="og:title" content="Open Benchroom — A room of AI voices on my own PC">
+    <meta property="og:description" content="The technical side, made simple: a local model, a 12-step pipeline, a request queue, streaming, and files you can open.">
+    <meta property="og:image" content="https://dedrox2k.github.io/dedrox/portfolio/images/og-card.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Raghav Prasanna's ID card: product designer based in London">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://dedrox2k.github.io/dedrox/portfolio/images/og-card.jpg">
+
+    <link rel="icon" href="logo.png" type="image/png">
+    <meta name="theme-color" content="#dcf0f1">
+    <link rel="preload" href="Fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf" as="font" type="font/ttf" crossorigin>
+    <script>try{var d=document.documentElement,s=localStorage;["font","size","motion","side","read"].forEach(function(k){var v=s.getItem(k);if(v&&v!=="light"&&v!=="default")d.dataset[k]=v});var q=location.search;if(/[?&]tldr(=|&|$)/.test(q))d.dataset.read="tldr";else if(/[?&]full(=|&|$)/.test(q))delete d.dataset.read}catch(e){}</script>
+    <link rel="canonical" href="https://dedrox2k.github.io/dedrox/portfolio/openbenchroom.html">
+    <meta property="og:url" content="https://dedrox2k.github.io/dedrox/portfolio/openbenchroom.html">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "CreativeWork", "@id": "https://dedrox2k.github.io/dedrox/portfolio/openbenchroom.html#work", "url": "https://dedrox2k.github.io/dedrox/portfolio/openbenchroom.html", "name": "Open Benchroom: a room of AI voices on my own PC", "headline": "Open Benchroom: a room of AI voices on my own PC", "description": "A local-only thinking tool: a language model on my own PC, a zero-dependency Node server, a 12-step request pipeline and plain files.", "image": "https://dedrox2k.github.io/dedrox/portfolio/images/Thee%20cover.png", "keywords": "Local LLM, LM Studio, Streaming, Node.js, Open source, Prototype", "inLanguage": "en-GB", "author": {"@type": "Person", "@id": "https://dedrox2k.github.io/dedrox/portfolio/#person", "name": "Raghav Prasanna", "url": "https://dedrox2k.github.io/dedrox/portfolio/"}, "isPartOf": {"@id": "https://dedrox2k.github.io/dedrox/portfolio/#website"}, "dateCreated": "2026"}
+    </script>
+    <script defer data-domain="raghavprasanna.co.uk" src="https://plausible.io/js/script.outbound-links.file-downloads.tagged-events.js"></script>
+    <script>window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}</script>
+    <link rel="stylesheet" href="site.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="site-id">
+            <button class="avatar-ring" type="button" data-stories aria-label="View Raghav's stories"><img src="images/bwme.png" alt="" width="44" height="44" decoding="async"></button>
+            <div class="site-id-text">
+                <a class="site-name" href="./">Raghav Prasanna<span class="verified" role="img" aria-label="Verified"></span></a>
+                <span class="site-loc"><time data-clock>--:--</time> in London<span class="site-activity" data-activity></span></span>
+            </div>
+        </div>
+        <nav class="site-nav" aria-label="Main">
+            <a class="nav-tab" href="./#work" data-nav="cases">Projects<kbd aria-hidden="true">1</kbd></a>
+            <a class="nav-tab" href="./#play" data-nav="play">Play<kbd aria-hidden="true">2</kbd></a>
+            <a class="nav-tab" href="./#about" data-nav="about">About<kbd aria-hidden="true">3</kbd></a>
+        </nav>
+        <span class="nav-title" aria-hidden="true"></span>
+        <div class="site-actions">
+            <a class="nav-resume" href="threeD/CV_RESUME-RAGHAV.pdf" target="_blank" rel="noopener"><span class="arrow-out">Résumé</span></a>
+            <a class="nav-cta" href="mailto:raghavprasanna2000@gmail.com" title="Open to roles: email me"><i aria-hidden="true"></i>Hire me</a>
+        </div>
+        <span class="nav-progress" aria-hidden="true"></span>
+    </header>
+
+    <div class="shell">
+
+        <aside class="side case-side" aria-label="Case study navigation">
+            <div class="case-bar">
+                <nav class="crumbs" aria-label="Breadcrumb"><a href="./#work">Projects</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Open Benchroom</span></nav>
+            </div>
+            <div class="read-mode" role="group" aria-label="Reading length" data-read-toggle>
+                <button type="button" data-read-btn="full" aria-pressed="true">Full</button>
+                <button type="button" data-read-btn="tldr" aria-pressed="false">TL;DR</button>
+            </div>
+            <p class="read-mode-note" data-read-time></p>
+            <nav aria-label="On this page">
+                <ul class="toc">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#rules">The rules</a></li>
+                    <li><a href="#map">The whole system</a></li>
+                    <li><a href="#words">Words, explained</a></li>
+                    <li><a href="#enter">Pressing Enter</a></li>
+                    <li><a href="#queue">The queue</a></li>
+                    <li><a href="#stream">Streaming</a></li>
+                    <li><a href="#memory">Fitting the memory</a></li>
+                    <li><a href="#files">Files, not a database</a></li>
+                    <li><a href="#modules">Modules</a></li>
+                    <li><a href="#inspector">Seeing inside</a></li>
+                    <li><a href="#sound">Hearing the machine</a></li>
+                    <li><a href="#prototype">The prototype</a></li>
+                    <li><a href="#next">Build order</a></li>
+                    <li><a href="#differently">What I'd do differently</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="case-body has-tldr tech">
+
+            <section class="case-section case-intro" id="overview" data-tldr>
+                <h1 class="case-title">Open Benchroom</h1>
+                <p class="case-sub">A room of AI voices that runs entirely on my own PC</p>
+                <p>You bring one thought to the bench. A sceptic, a dreamer, a builder and a friend each answer it in their own voice, and the replies branch out across a canvas you can keep growing. All of them come from one language model running on my laptop. Nothing goes to the cloud.</p>
+                <p>This page is about how it works underneath, with the technical words explained as they come up. It started as a prototype called Thee, which proved the idea. Open Benchroom is the rebuild.</p>
+
+                <dl class="case-meta is-3">
+                    <div><dt>Role</dt><dd>Solo: design, spec and build</dd></div>
+                    <div><dt>Year</dt><dd>2026 · Rebuilding from a spec</dd></div>
+                    <div><dt>Stack</dt><dd>Node.js, plain JavaScript, LM Studio</dd></div>
+                </dl>
+            </section>
+
+            <figure class="case-hero is-43">
+                <img src="images/Thee%20cover.png" width="1600" height="1200" alt="The app on a dotted canvas: “Thinking locally…” above a prompt box with topic chips and a Qwen 9B model switch" loading="eager" fetchpriority="high" decoding="async">
+            </figure>
+
+            <section class="case-section case-row" id="numbers" data-tldr>
+                <h3>In numbers</h3>
+                <div class="case-stats is-2">
+                    <div><b>0</b><span>npm packages, and no build step</span></div>
+                    <div><b>12</b><span>steps between pressing Enter and a saved reply</span></div>
+                    <div><b>4</b><span>replies the model can write at the same time</span></div>
+                    <div><b>17</b><span>built-in voices, each with its own font and colour</span></div>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="rules" data-tldr>
+                <h3>The rules</h3>
+                <div>
+                    <p>I set five rules before writing any code. Most of the design below follows from them.</p>
+                    <dl class="cs-defs">
+                        <div><dt>Local only</dt><dd>The only network call goes to the model on the same machine. No accounts, no analytics, no update checks.</dd></div>
+                        <div><dt>No packages</dt><dd>Only what ships with Node. Nothing to install, nothing to go out of date, nothing I didn't write or can't read.</dd></div>
+                        <div><dt>Your files</dt><dd>Everything you make is a plain file in one folder you choose. You can open it without the app.</dd></div>
+                        <div><dt>Never half-saved</dt><dd>Every save either fully happens or doesn't happen at all.</dd></div>
+                        <div><dt>Modular</dt><dd>Every feature can be switched off, and the core still works without it.</dd></div>
+                    </dl>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="map" data-tldr>
+                <h3>The whole system</h3>
+                <div>
+                    <p>There are four parts, and they all run on one laptop. The window you type in talks to a small server I wrote. That server talks to LM Studio, a free app that loads the model and answers requests the same way OpenAI's API does.</p>
+                    <figure class="tech-fig">
+                        <div class="tech-map" role="img" aria-label="Diagram: the app window talks to the Node server over HTTP and live events. The server talks to LM Studio through an OpenAI-style API. LM Studio runs the model on the GPU and CPU. The server also reads and writes the vault folder. Everything sits inside one box labelled This PC.">
+                            <span class="tech-map-pc">This PC · nothing crosses this line</span>
+                            <div class="tech-node"><b>App window</b><span>Edge in app mode. The canvas, the inspector, the sound.</span></div>
+                            <div class="tech-link"><small>HTTP + live events</small></div>
+                            <div class="tech-node is-key"><b>Node server</b><span>Builds prompts, queues requests, saves files.</span><code>127.0.0.1:4317</code></div>
+                            <div class="tech-link"><small>OpenAI-style API</small></div>
+                            <div class="tech-node"><b>LM Studio</b><span>Loads the model and serves it.</span><code>127.0.0.1:1234</code></div>
+                            <div class="tech-link"><small>runs</small></div>
+                            <div class="tech-node"><b>Qwen 3.5 9B</b><span>6.5 GB. Split between a 4 GB GPU and the CPU.</span></div>
+                            <div class="tech-vault"><b>Vault folder</b><span>Canvases, journal, voices, logs, backups</span></div>
+                        </div>
+                        <figcaption>Every address starts with 127.0.0.1, which means “this computer”.</figcaption>
+                    </figure>
+                    <p>The window is Microsoft Edge started with <code>--app</code>, which hides the tabs and address bar so it looks like a normal desktop app. I chose that over Electron because Edge is already on every Windows PC, and bundling a second browser would break the no-packages rule.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="words">
+                <h3>Words, explained</h3>
+                <div>
+                    <p>The terms used on the rest of this page, one line each.</p>
+                    <div class="cs-gloss">
+                        <details><summary>Local model<small>the brain</small></summary><div><p>A language model that runs on your own computer instead of on a company's servers. Slower, but private and free to run.</p></div></details>
+                        <details><summary>Token<small>the unit</small></summary><div><p>Models read and write in small pieces of words called tokens. Roughly four characters of English each.</p></div></details>
+                        <details><summary>Context window<small>the memory</small></summary><div><p>How many tokens the model can look at in one go: your question, the conversation before it, and room for the reply.</p></div></details>
+                        <details><summary>Quantised<small>the squeeze</small></summary><div><p>The model's numbers stored with less precision so it fits in less memory. Q4_K_M is a common setting that keeps most of the quality.</p></div></details>
+                        <details><summary>System prompt<small>the brief</small></summary><div><p>Hidden instructions sent before your message. It's how one model becomes a Sceptic or a Friend.</p></div></details>
+                        <details><summary>Streaming<small>the typing effect</small></summary><div><p>The reply arrives a few tokens at a time while the model writes it, instead of all at once at the end.</p></div></details>
+                        <details><summary>Thinking<small>the scratchpad</small></summary><div><p>Some models reason privately before they answer. Better answers, much slower on a laptop, so it's off unless you ask for it.</p></div></details>
+                        <details><summary>Atomic write<small>the safe save</small></summary><div><p>Write the new file under a temporary name, then swap it in with one rename. A crash can't leave a half-written file.</p></div></details>
+                    </div>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="enter" data-tldr>
+                <h3>What happens when you press Enter</h3>
+                <div>
+                    <p>Every message goes through the same 12 steps, in order. Each step records what went in, what came out, how long it took and any warnings. That record is what the Inspector shows, so when an answer is odd I can see exactly which step made it odd.</p>
+                    <figure class="tech-fig">
+                        <div class="tech-stages">
+                            <div>
+                                <h4>Prepare<small>no model involved</small></h4>
+                                <ol>
+                                    <li><b>Input</b>Tidy the text, read @voices and /commands</li>
+                                    <li><b>Resolve</b>Which card, voice, lens and mode</li>
+                                    <li><b>Scope</b>Pick what the model is allowed to see</li>
+                                    <li><b>Compact</b>Summarise old parts if it's too long</li>
+                                    <li><b>Build prompt</b>Voice, mode rules and tone into one brief</li>
+                                    <li><b>Budget</b>Count tokens. Warn at 85%, stop at 100%</li>
+                                </ol>
+                                <p class="tech-stop">Dry run and Step mode stop here</p>
+                            </div>
+                            <div>
+                                <h4>Talk to the model<small>the slow part</small></h4>
+                                <ol start="7">
+                                    <li><b>Queue</b>Wait for one of the four slots</li>
+                                    <li><b>Send</b>Post the request to LM Studio</li>
+                                    <li><b>Receive</b>Read the stream as it's written</li>
+                                </ol>
+                            </div>
+                            <div>
+                                <h4>Keep it<small>after the reply</small></h4>
+                                <ol start="10">
+                                    <li><b>Clean up</b>Strip hidden thinking, check the format</li>
+                                    <li><b>Write</b>New card, links, safe save, logs</li>
+                                    <li><b>Hooks</b>Let modules react to the new card</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </figure>
+                    <p>Each step is just a function that takes the request and hands it on. That makes three debugging tools almost free. <strong>Dry run</strong> runs steps 1 to 6 and never calls the model. <strong>Step mode</strong> pauses after step 6 and shows the exact request, which I can edit before sending. <strong>Replay</strong> resends an old request unchanged, or with one setting changed, to compare the two replies.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="queue">
+                <h3>The queue</h3>
+                <div>
+                    <p>LM Studio can write four replies at once. A debate or a council can ask for more than that, so extra requests wait in line, first in, first out.</p>
+                    <p>A local model also fails in ways a cloud service doesn't. Each failure gets its own rule:</p>
+                    <dl class="cs-defs">
+                        <div><dt>Still loading</dt><dd>LM Studio unloads the model when it's idle, and answers with an error while it loads again. So the server waits and tries again, doubling the wait each time.</dd></div>
+                        <div><dt>Not running</dt><dd>No point retrying. The footer turns to “offline” and tells you how to start LM Studio.</dd></div>
+                        <div><dt>Too quiet</dt><dd>Two minutes without a first word, or five minutes in total, and it stops with an error you can retry.</dd></div>
+                        <div><dt>Cancelled</dt><dd>You can stop any reply. What was written so far stays on the card, marked as partial.</dd></div>
+                    </dl>
+                    <figure class="tech-fig">
+                        <div class="tech-backoff" role="img" aria-label="Retry waits: 1, 2, 4, 8 and 16 seconds, five tries in total.">
+                            <span style="--w:1"><b>1s</b></span>
+                            <span style="--w:2"><b>2s</b></span>
+                            <span style="--w:4"><b>4s</b></span>
+                            <span style="--w:8"><b>8s</b></span>
+                            <span style="--w:16"><b>16s</b></span>
+                        </div>
+                        <figcaption>The wait before each retry doubles, so a model that's slow to load gets time without the app hammering it.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="stream">
+                <h3>Streaming</h3>
+                <div>
+                    <p>The reply comes back as a stream of short lines. Each one carries the next few characters, and the last line says it's done:</p>
+<pre class="tech-code" aria-label="Example stream"><span class="c">// what LM Studio sends, one line at a time</span>
+data: {"choices":[{"delta":{"content":"Hel"}}]}
+data: {"choices":[{"delta":{"content":"lo"}}]}
+data: {"choices":[{"delta":{},"finish_reason":"stop"}]}
+data: [DONE]</pre>
+                    <p>The catch is that the network doesn't respect line breaks. One chunk can end halfway through a line. So the parser keeps whatever comes after the last line break and puts it in front of the next chunk before reading anything. There's a test for exactly that case.</p>
+                    <p>The server passes each piece on to the window as it arrives, along with tokens per second, so the card fills in as the model writes and the Inspector's speed graph moves with it.</p>
+                    <p>One thing I found the hard way: this model has four common ways to switch off thinking, and only one of them works in this setup. Every request now sends <code>reasoning_effort: "none"</code> unless you turn thinking on.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="memory">
+                <h3>Fitting the memory</h3>
+                <div>
+                    <p>The model can only look at so many tokens at once. The app doesn't guess that limit. It reads it from LM Studio, or you set it in Settings to match how the model was loaded.</p>
+                    <p>Before sending, the app estimates the size at four characters per token and shows it with a “~”. After the reply, LM Studio reports the real count, which replaces the estimate. The difference is logged so the estimate can be tuned.</p>
+                    <figure class="tech-fig">
+                        <div class="tech-budget" role="img" aria-label="Context budget bar: voice brief, the cards that led here, a summary of older cards, then room for the reply. A warning mark at 85 percent and a hard stop at 100 percent.">
+                            <div class="tech-budget-bar">
+                                <span class="is-a" style="--w:12">Voice brief</span>
+                                <span class="is-b" style="--w:38">Cards that led here</span>
+                                <span class="is-c" style="--w:14">Summary</span>
+                                <span class="is-d" style="--w:21">Room to reply</span>
+                                <i class="tech-mark" style="--at:85"><small>85% · warn</small></i>
+                                <i class="tech-mark is-stop" style="--at:100"><small>100% · stop</small></i>
+                            </div>
+                        </div>
+                        <figcaption>An illustration of what fills the context, not a real measurement.</figcaption>
+                    </figure>
+                    <p>When a thread gets too long, older cards are <strong>compacted</strong>: the model writes a summary, the summary becomes its own card linked to the cards it covers, and the originals stay exactly as they were. If the summary fails, nothing is sent. Half a context would give a confident answer to a question you didn't ask.</p>
+                    <p>Private cards are left out unless you pick them, and the Inspector lists every card that was left out and why.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="files">
+                <h3>Files, not a database</h3>
+                <div>
+                    <p>Everything lives in one folder called the vault. Canvases are JSON, the journal is Markdown, and every request has its own log. If the app disappeared tomorrow, all of it would still open in a text editor.</p>
+<pre class="tech-code" aria-label="Vault folder layout">Benchroom/
+  canvas/      <span class="c">one .canvas file per canvas</span>
+  daily/       <span class="c">journal, one Markdown file per day</span>
+  quick/       <span class="c">quick chat logs</span>
+  voices/      <span class="c">your editable copies of each voice</span>
+  logs/        <span class="c">every request and reply, by day</span>
+  private/     <span class="c">private journal, canvases and logs</span>
+  backups/     <span class="c">a zip per day, last 14 kept</span>
+  settings.json</pre>
+                    <p>Each save writes <code>file.tmp</code> first, then renames it over the real file. Renaming is a single step for the operating system, so if the app crashes mid-save the old file is still whole. One test kills the process between those two steps and checks exactly that.</p>
+                    <p>Two smaller rules keep files safe over time. Fields the app doesn't recognise are kept when it saves, so an older version won't wipe what a newer one added. And a canvas from a newer version opens read-only instead of being guessed at.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="modules">
+                <h3>Everything is a module</h3>
+                <div>
+                    <p>Debate, journal, sound, search: each one is a folder with a small manifest that says what it needs, what it adds and what it listens for.</p>
+<pre class="tech-code" aria-label="Example module manifest">{
+  "id": "modes-debate",
+  "requires": ["voices", "lenses", "canvas"],
+  "nodeTypes": ["argument", "rebuttal", "judgeSummary"],
+  "hooks": { "afterResponse": "afterResponse" },
+  "events": { "listens": ["node.created"] }
+}</pre>
+                    <p>Modules never reach into each other's code. They talk through events, like “a card was created” or “a request finished”. If one module's manifest is broken, it's skipped with an error in Settings and the app still starts. If a module is switched off, anything that needs it switches off too, with the reason shown.</p>
+                    <p>Only five parts are core: the canvas, storage, the model connection, the pipeline and the hardware readings. Everything else can be removed.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="inspector" data-tldr>
+                <h3>Seeing inside</h3>
+                <div>
+                    <p>Most AI apps hide the request. This one shows it. The Inspector is a side panel with four tabs:</p>
+                    <dl class="cs-defs">
+                        <div><dt>Pipeline</dt><dd>The 12 steps for any reply, with timings, inputs and outputs.</dd></div>
+                        <div><dt>API</dt><dd>The exact request and reply, each message labelled with where it came from. Copy it as a curl command and run it yourself.</dd></div>
+                        <div><dt>Context</dt><dd>What the model saw, what was summarised, and what was left out and why.</dd></div>
+                        <div><dt>Model</dt><dd>Live speed, time to first word, how full the memory is, the queue, and GPU and CPU graphs.</dd></div>
+                    </dl>
+                    <p>Tone, length and format controls work the same way. Each one adds a plain sentence to the brief, like “Keep it under 120 words.”, always in the same order, and the Inspector lists every sentence next to the control that added it.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="sound">
+                <h3>Hearing the machine</h3>
+                <div>
+                    <p>A model on a laptop is slow, and silence makes slow feel broken. So there's an optional sound layer, off by default, that lets you hear the computer working. The server reads the hardware four times a second and the window turns the readings into sound with the Web Audio API.</p>
+                    <dl class="cs-defs">
+                        <div><dt>CPU</dt><dd>A soft tick. The busier the processor, the faster it ticks: about once a second when idle, eleven times a second at full load.</dd></div>
+                        <div><dt>GPU</dt><dd>A low hum that rises in pitch as the graphics card works harder.</dd></div>
+                        <div><dt>Waiting</dt><dd>A steady tone from sending until the first word arrives.</dd></div>
+                        <div><dt>Writing</dt><dd>One click per token, rising slightly as the reply gets longer.</dd></div>
+                        <div><dt>Voices</dt><dd>Each voice has its own three-note motif when it starts to answer.</dd></div>
+                    </dl>
+<pre class="tech-code" aria-label="Sound formulas"><span class="c">// time between CPU ticks</span>
+interval = 1000 ms / (1 + cpu% / 10)
+
+<span class="c">// GPU hum</span>
+pitch  = 60 Hz + gpu% × 1.5 Hz
+volume = 0.02 + gpu% × 0.0005</pre>
+                    <p>Private conversations only get the generic sounds: no voice motifs, and no token clicks unless you turn them back on.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="voices">
+                <h3>Voices, lenses, modes</h3>
+                <div>
+                    <p>A <strong>voice</strong> is a character: a name, a font, a colour and a short brief. The Sceptic presses the weakest assumption. The Questioner only ever asks questions. Future You speaks from five years on. Voices are plain files you can edit, and the originals are kept so you can always go back.</p>
+                    <p>A <strong>lens</strong> is a one-click way to look at a card: against, beyond, ethical, business, soul, or the dark side, which looks at who could be harmed and which laws apply but never gives instructions.</p>
+                    <p>A <strong>mode</strong> sets the rules for a whole canvas. Debate runs set rounds and ends with a neutral Judge. Decision Matrix has the model score each option, but the weighted totals are worked out in code, because maths is the one thing you shouldn't ask a language model to do.</p>
+                </div>
+            </section>
+
+            <section class="case-section case-row" id="prototype">
+                <h3>The prototype</h3>
+                <div>
+                    <p>Before writing the spec I built Thee, a smaller version, to find out what would break.</p>
+                    <dl class="cs-defs">
+                        <div><dt>v0.1</dt><dd>Two voices: one thought, Against on the left and Beyond on the right.</dd></div>
+                        <div><dt>v0.1.1</dt><dd>A UX pass with 16 fixes: undo, stop and retry on each card, collapsing long replies, editing thoughts, and friendlier errors.</dd></div>
+                        <div><dt>v0.2</dt><dd>Six lenses plus your own, free-form growth with a small physics layout, a graph view, and replying to selected text.</dd></div>
+                    </dl>
+                    <p style="margin-top:24px">It worked end to end against the real model, and it taught me most of the rules above. A model reloading in the background once broke five of six lenses at once, which is where the retry rules came from. Thinking that wouldn't switch off is where the single <code>reasoning_effort</code> setting came from. And having no tests is why every step of the rebuild now has to pass them first.</p>
+                </div>
+            </section>
+
+            <!-- DRAFT: check this matches where the build actually is today. -->
+            <section class="case-section case-row" id="next" data-tldr>
+                <h3>Build order</h3>
+                <div>
+                    <p>The rebuild goes in six steps. Each one has a checklist of tests, and the next step doesn't start until every box is ticked.</p>
+                    <ol class="tech-steps">
+                        <li><b>Core</b>Vault, safe saves, backups, the pipeline with dry run, modules, home and journal</li>
+                        <li><b>Voices</b>Streaming, cancel, ask any voice, the API tab, live speed</li>
+                        <li><b>Tuning</b>Tone and length controls, step mode, context scope, summaries, sound</li>
+                        <li><b>Modes A</b>Debate, Socratic, Council, Scene, Private journal</li>
+                        <li><b>Modes B</b>Decision matrix, Scenario tree, Evidence, Side-by-side bench</li>
+                        <li><b>Search</b>Search, backlinks, Markdown and Obsidian export</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- DRAFT written by Claude from what this page already says. Rewrite it in your own words before publishing. -->
+            <section class="case-section" id="differently" data-tldr>
+                <h2>What I'd do differently</h2>
+                <ul class="cs-learn">
+                    <li><b>Pick the model for the hardware first</b>I built the prototype around a 9B model that doesn't fit my 4 GB graphics card, and speed became the biggest limit. I'd start with a model that fits in video memory and move up once the canvas felt right.</li>
+                    <li><b>Write the spec before the second version</b>The prototype grew one fix at a time. Writing the rules down first made the rebuild smaller, and made it clear what “done” means for each step.</li>
+                </ul>
+            </section>
+
+            <figure class="tech-logo" data-tldr>
+                <img src="images/Open%20Benchroom%20cover.png" width="1600" height="1200" alt="Open Benchroom logo: five figures talking around a long bench, on blue. Open source, forever." loading="lazy" decoding="async">
+            </figure>
+
+            <nav class="case-pager" aria-label="More case studies">
+                <a class="prev-case" href="./#work" rel="prev"><small>Back to</small><span>All projects</span></a>
+                <a class="next-case" href="waave.html" rel="next"><small>Next case study</small><span>Waave</span></a>
+            </nav>
+
+        </main>
+    </div>
+
+    <script src="site.js" defer></script>
+</body>
+
+</html>

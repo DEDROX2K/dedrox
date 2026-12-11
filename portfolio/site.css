@@ -4232,8 +4232,7 @@ html.js .intro:not(.is-words) :is(.intro-title, .intro-lede, .intro-now) {
     .project-grid.is-3col { grid-template-columns: minmax(0, 1fr); }
 }
 .about-in-home .about-profile { margin-bottom: clamp(64px, 7vw, 104px); }
-html:has(.home-section) { scroll-snap-type: y proximity; scroll-padding-top: 0; }
-.home-section { scroll-snap-align: start; }
+/* sections snap in site.js (CSS snapping fought the intro's scripted glide) */
 
 
 /* ==========================================================================
@@ -4281,7 +4280,7 @@ html:has(.home-section) { scroll-snap-type: y proximity; scroll-padding-top: 0; 
 .case-body .case-stats b { font-size: clamp(36px, 3.4vw, 48px); }
 .case-body .case-section { padding-bottom: 80px; margin-bottom: 80px; }
 
-/* Topic rows: grey heading on the left, text on the right (see thee.html) */
+/* Topic rows: grey heading on the left, text on the right (see openbenchroom.html) */
 .case-body .case-section.case-row { padding: 40px 0; margin: 0; border-bottom: 0; border-top: 1px solid var(--line); }
 .case-body .case-section.case-row + .case-pager { margin-top: 40px; }
 .case-body .case-row code { font-family: inherit; font-size: inherit; }
@@ -4595,6 +4594,7 @@ input[type="button"], input[type="submit"] {
     box-shadow: 0 0 0 1px transparent;
     transition:
         height var(--slow) var(--ease),
+        margin-bottom var(--slow) var(--ease),
         background-color var(--slow) var(--ease),
         box-shadow var(--slow) var(--ease),
         -webkit-backdrop-filter var(--slow) var(--ease),
@@ -4602,10 +4602,11 @@ input[type="button"], input[type="submit"] {
 }
 .site-header.is-compact {
     height: 52px;
+    margin-bottom: 8px; /* gives back the height it loses, so nothing below it moves */
     background: var(--header-bg);
     -webkit-backdrop-filter: blur(16px) saturate(1.5);
     backdrop-filter: blur(16px) saturate(1.5);
-    box-shadow: 0 0 0 1px var(--line), 0 8px 28px rgba(0, 0, 0, .08), 0 1px 3px rgba(0, 0, 0, .04);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .07), 0 1px 3px rgba(0, 0, 0, .04); /* no outline: depth only, like the dock */
 }
 /* line the bar up with the 75% column (home, Play, About) ... */
 body:has(> .shell.is-solo, > main.play, > main.about) > .site-header { --bar-x: calc(12.5% - var(--bar-pad)); }
@@ -4666,7 +4667,7 @@ body[data-pullcord] > .site-header { margin-right: max(var(--bar-x), 64px); }
 .nav-tab[aria-current="page"] {
     color: var(--ink);
     background: var(--card);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 0 0 1px var(--line);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
 }
 /* keyboard hints: hovering the tabs slides the 1 2 3 key caps out */
 .nav-tab kbd {
@@ -4795,7 +4796,7 @@ body[data-pullcord] > .site-header { margin-right: max(var(--bar-x), 64px); }
 }
 @media (max-width: 760px) {
     .site-header { gap: 8px; height: 56px; }
-    .site-header.is-compact { height: 52px; }
+    .site-header.is-compact { height: 52px; margin-bottom: 4px; }
     /* pages with the bottom dock leave the tabs to it */
     body.has-dock .site-header .site-nav { display: none; }
     body.has-dock .site-header { grid-template-columns: minmax(0, 1fr) auto; }
@@ -4821,3 +4822,299 @@ body[data-pullcord] > .site-header { margin-right: max(var(--bar-x), 64px); }
 
 /* the little status dots are circles, not squircles */
 .nav-cta i, .live-dot i, .live-dot i::after, .card-building i { corner-shape: round; }
+
+/* ==========================================================================
+   Technical case study pieces (openbenchroom.html)
+   Plain diagrams built from boxes and lines: a system map, the 12 steps,
+   the retry waits, a context budget bar, code blocks and a build list.
+   One accent, the logo blue. No gradients, no heavy shadows.
+   ========================================================================== */
+.tech { --bench: #000dc0; --bench-soft: rgba(0, 13, 192, .08); }
+.case-body .tech-logo { margin: 0 0 80px; }
+.tech-logo img { display: block; width: 100%; height: auto; border-radius: var(--r-card); corner-shape: squircle; background: #000dc0; }
+.case-body .tech-fig { margin: 28px 0; container-type: inline-size; }
+.case-body .tech-fig figcaption { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.case-body.tech .case-row code {
+    font-family: var(--code);
+    font-size: .86em;
+    padding: .1em .4em;
+    border-radius: 6px;
+    background: var(--surface);
+    white-space: nowrap;
+}
+
+/* code blocks */
+.case-body .tech-code {
+    margin: 20px 0;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    corner-shape: squircle;
+    background: var(--surface);
+    font-family: var(--code);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink);
+    overflow-x: auto;
+    tab-size: 2;
+}
+.case-body .tech-code .c { color: var(--muted); }
+
+/* system map: four boxes joined by labelled arrows, the vault under the server */
+.tech-map {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr) 56px minmax(0, 1fr) 40px minmax(0, 1fr);
+    grid-template-rows: auto 40px auto;
+    align-items: stretch;
+    padding: 40px 18px 18px;
+    border-radius: calc(var(--radius) + 6px);
+    corner-shape: squircle;
+    background: var(--surface);
+}
+.tech-map-pc {
+    position: absolute;
+    top: 14px;
+    left: 18px;
+    font-family: var(--code);
+    font-size: 11.5px;
+    color: var(--muted);
+}
+.tech-node,
+.tech-vault {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 14px;
+    border-radius: var(--radius);
+    corner-shape: squircle;
+    background: var(--card);
+}
+.tech-node b,
+.tech-vault b { font-size: 15px; font-weight: 500; color: var(--ink); }
+.tech-node span,
+.tech-vault span { font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.case-body.tech .tech-node code { justify-self: start; margin-top: 4px; font-size: 11.5px; background: var(--surface); }
+.tech-node.is-key { background: var(--bench); }
+.tech-node.is-key b,
+.tech-node.is-key span { color: #fff; }
+.case-body.tech .tech-node.is-key code { background: rgba(255, 255, 255, .16); color: #fff; }
+.tech-link { position: relative; display: grid; place-items: center; }
+.tech-link::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 6px;
+    top: 50%;
+    height: 1.5px;
+    background: var(--ink-2);
+}
+.tech-link::after {
+    content: "";
+    position: absolute;
+    right: 4px;
+    top: calc(50% - 4px);
+    border: 4.5px solid transparent;
+    border-left: 6px solid var(--ink-2);
+    border-right: 0;
+}
+.tech-link small {
+    position: relative;
+    top: -16px;
+    font-size: 10.5px;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--muted);
+}
+.tech-vault { grid-column: 3; grid-row: 3; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--bench); }
+.tech-vault::before {
+    content: "files";
+    position: absolute;
+    margin-top: -40px;
+    margin-left: calc(50% - 14px);
+    padding-left: 10px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    border-left: 1.5px solid var(--ink-2);
+    font-size: 10.5px;
+    color: var(--muted);
+}
+.tech-vault { position: relative; }
+
+/* the 12 steps, in three groups */
+.tech-stages { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 12px; }
+.tech-stages > div {
+    padding: 18px;
+    border-radius: var(--radius);
+    corner-shape: squircle;
+    background: var(--surface);
+}
+.tech-stages > div:nth-child(2) { background: var(--bench-soft); }
+.case-body .tech-stages h4 { margin: 0 0 14px; font-size: 15px; font-weight: 500; color: var(--ink); }
+.tech-stages h4 small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.tech-stages ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: stg; }
+.tech-stages ol[start="7"] { counter-reset: stg 6; }
+.tech-stages ol[start="10"] { counter-reset: stg 9; }
+.tech-stages li {
+    counter-increment: stg;
+    position: relative;
+    padding-left: 34px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-2);
+}
+.tech-stages li::before {
+    content: counter(stg);
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    corner-shape: round;
+    background: var(--card);
+    font-family: var(--code);
+    font-size: 11px;
+    color: var(--ink);
+}
+.tech-stages > div:nth-child(2) li::before { background: var(--bench); color: #fff; }
+.tech-stages li b { display: block; font-size: 14px; font-weight: 500; color: var(--ink); }
+.case-body .tech-stop {
+    margin: 16px 0 0;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-strong, var(--line));
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+/* retry waits drawn to scale */
+.tech-backoff { display: flex; gap: 4px; align-items: stretch; }
+.tech-backoff span {
+    flex: var(--w) 1 0;
+    min-width: 30px;
+    display: flex;
+    align-items: flex-end;
+    height: 56px;
+    padding: 8px;
+    border-radius: 8px;
+    corner-shape: squircle;
+    background: var(--bench-soft);
+}
+.tech-backoff span:last-child { background: var(--bench); }
+.tech-backoff b { font-family: var(--code); font-size: 12px; font-weight: 400; color: var(--ink); }
+.tech-backoff span:last-child b { color: #fff; }
+
+/* context budget bar */
+.tech-budget { padding: 48px 0 8px; }
+.tech-budget-bar { position: relative; display: flex; gap: 3px; height: 44px; }
+.tech-budget-bar span {
+    flex: var(--w) 1 0;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 0 10px;
+    border-radius: 8px;
+    corner-shape: squircle;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.tech-budget-bar .is-a { background: var(--bench); color: #fff; }
+.tech-budget-bar .is-b { background: rgba(0, 13, 192, .22); color: var(--ink); }
+.tech-budget-bar .is-c { background: rgba(0, 13, 192, .12); color: var(--ink); }
+.tech-budget-bar .is-d { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--muted); }
+.tech-budget-bar::after { content: ""; flex: 15 1 0; } /* the unused 15% */
+.tech-mark {
+    position: absolute;
+    top: -42px;
+    bottom: -6px;
+    left: calc(var(--at) * 1%);
+    width: 0;
+    border-left: 1.5px dashed var(--ink-2);
+}
+.tech-mark.is-stop { border-left-style: solid; border-left-color: var(--ink); }
+.tech-mark.is-stop small { top: 18px; }
+.tech-mark small {
+    position: absolute;
+    top: 0;
+    right: 6px;
+    font-family: var(--code);
+    font-size: 11px;
+    font-style: normal;
+    white-space: nowrap;
+    color: var(--muted);
+}
+.tech-mark:not(.is-stop) small { right: auto; left: -6px; transform: translateX(-100%); }
+
+/* build order */
+.tech-steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 2px; counter-reset: bs; }
+.tech-steps li {
+    counter-increment: bs;
+    position: relative;
+    padding-left: 40px !important;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-2);
+}
+.tech-steps li::before { position: absolute; left: 0; top: 17px; content: "0" counter(bs); font-family: var(--code); font-size: 12px; color: var(--muted); }
+.tech-steps b { display: inline-block; min-width: 110px; font-weight: 500; color: var(--ink); }
+
+@container (max-width: 560px) {
+    .tech-stages { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 860px) {
+    .tech-map { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding-top: 44px; }
+    .tech-link { height: 40px; }
+    .tech-link::before { left: 50%; right: auto; top: 4px; bottom: 6px; width: 1.5px; height: auto; }
+    .tech-link::after { left: calc(50% - 3.75px); right: auto; top: auto; bottom: 4px; border: 4.5px solid transparent; border-top: 6px solid var(--ink-2); border-bottom: 0; }
+    .tech-link small { top: 0; left: 18px; text-align: left; justify-self: start; margin-left: 50%; }
+    .tech-vault { grid-column: auto; grid-row: auto; margin-top: 12px; }
+    .tech-vault::before { display: none; }
+    .tech-vault b::after { content: " · read and written by the server"; font-weight: 400; color: var(--muted); font-size: 13px; }
+}
+@media (max-width: 600px) {
+    .tech-steps b { display: block; }
+    .tech-budget-bar span { font-size: 0; padding: 0; }
+}
+
+
+/* ---------- Dec 11 tweaks ---------- */
+/* "Currently building": an amber status dot beside the card name, same as the Live dot */
+.live-dot.is-building { color: #b45309; }
+.live-dot.is-building i,
+.live-dot.is-building i::after { background: #f59e0b; }
+
+/* the reading-progress hairline on the top bar is gone (a line under a floating bar) */
+.site-header .nav-progress { display: none; }
+
+/* Full / TL;DR uses the same segmented control as the Projects filter:
+   grey track, white selected segment, no outline */
+.read-mode {
+    gap: 0;
+    padding: 4px;
+    border-radius: var(--radius);
+    corner-shape: squircle;
+    background: var(--surface);
+}
+.read-mode button {
+    height: 30px;
+    padding: 0 14px;
+    border-radius: var(--radius-ctl);
+    corner-shape: squircle;
+    transition: background-color var(--slow) var(--ease), color var(--fast) var(--ease), box-shadow var(--slow) var(--ease);
+}
+.read-mode button:hover { color: var(--ink-2); }
+.read-mode button[aria-pressed="true"] {
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+}
+
+/* the Projects grid while it swaps between Live apps and UX case studies */
+#work .project-grid.is-swapping { opacity: 0; transition: opacity .22s var(--ease); }
+#work .project-grid { transition: opacity .32s var(--ease); }
