@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quach</title>
-  <meta name="description" content="A pixel study tracker with a pomodoro timer. Focus, fill your bottle, water your trees.">
+  <meta name="description" content="A pixel study tracker with a pomodoro timer. Focus, and your forest grows.">
   <meta name="color-scheme" content="light">
   <link rel="stylesheet" href="css/style.css">
   <script src="assets/pixel-icons/pixel-icon.js"></script>
@@ -18,8 +18,7 @@
     <span class="meters">
       <span class="chip" id="goal"><span class="hearts" id="hearts" role="img"></span><b id="today">0/100</b><span class="word">min today</span></span>
       <span class="chip"><px-icon name="fire" size="14"></px-icon><b id="streak">0</b><span class="word">day streak</span></span>
-      <span class="chip coin"><px-icon name="coins" size="14"></px-icon><b id="coins">0</b><span class="word">coins</span></span>
-      <span class="chip drop"><px-icon name="drop" size="14"></px-icon><b id="water">0</b><span class="word">water</span></span>
+      <span class="chip drop"><px-icon name="tree" size="14"></px-icon><b id="trees">0</b><span class="word">trees</span></span>
       <button class="icon-btn" id="soundBtn" aria-label="Sound"><px-icon name="volume" size="14"></px-icon></button>
       <button class="icon-btn" id="settingsBtn" aria-label="Settings"><px-icon name="settings-gear" size="14"></px-icon></button>
     </span>
@@ -34,7 +33,6 @@
       </div>
       <div class="timer" id="clock" role="timer">25:00</div>
       <div class="squares" id="squares" aria-hidden="true"></div>
-      <div class="bottle-wrap"><canvas id="bottle" aria-label="A bottle that fills with water as you focus, with Mochi floating inside"></canvas><div id="pals"></div></div>
       <div class="now"><p class="say" id="say"></p><small class="on-task" id="onTask"></small></div>
       <div class="controls">
         <button class="btn ghost" id="resetBtn" aria-label="Reset timer"><px-icon name="restore" size="21"></px-icon></button>
@@ -47,19 +45,21 @@
       </div>
     </section>
 
-    <section class="panel garden-panel" aria-label="Your garden">
+    <section class="panel forest-panel" aria-label="Your forest">
       <div class="panel-head">
-        <h2><px-icon name="tree" size="21"></px-icon> My garden</h2>
-        <div class="level"><b id="levelName">Lv 1</b><span class="bar"><i id="levelBar"></i></span></div>
+        <h2><px-icon name="pine" size="21"></px-icon> <span id="depthName">The edge</span></h2>
+        <span class="cond" id="cond">Healthy</span>
+        <button class="btn small ghost" id="homeBtn"><px-icon name="target" size="14"></px-icon> Find me</button>
       </div>
-      <div class="garden-slot">
-        <div class="garden" id="garden">
-          <canvas id="scene" aria-hidden="true"></canvas>
-          <div id="plots"></div>
-          <canvas id="can" class="can" aria-hidden="true" hidden></canvas>
-        </div>
+      <div class="hud" id="goalDots" role="img"></div>
+      <div class="forest-window">
+        <canvas id="forest" tabindex="0" aria-label="Your forest. Drag to look around, click to walk, or use the arrow keys."></canvas>
       </div>
-      <div class="inspector" id="inspector" aria-live="polite"></div>
+      <div class="hud foot">
+        <span class="ticks" id="ticks" role="img"></span>
+        <span class="pets" id="petRow" role="img"></span>
+      </div>
+      <p class="message" id="message" aria-live="polite">Drag to look around. Click or use the arrow keys to walk.</p>
     </section>
 
     <section class="panel book" aria-label="Study book">
@@ -67,7 +67,7 @@
         <button data-tab="tasks"><px-icon name="checklist" size="21"></px-icon>Tasks</button>
         <button data-tab="journal"><px-icon name="bar-chart" size="21"></px-icon>Journal</button>
         <button data-tab="quests"><px-icon name="trophy" size="21"></px-icon>Quests</button>
-        <button data-tab="shop"><px-icon name="bag" size="21"></px-icon>Shop</button>
+        <button data-tab="pets"><px-icon name="paw" size="21"></px-icon>Pets</button>
       </nav>
       <div class="tab-body" id="tabBody"></div>
     </section>

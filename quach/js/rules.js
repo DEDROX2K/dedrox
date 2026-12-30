@@ -1,41 +1,43 @@
 // Game rules. Pure functions over a plain state object, so they can be tested in Node.
 
-export const SPECIES = {
-  sakura:   { name: 'Sakura',      price: 0,   fruit: 'petals',     pay: 12, need: [0, 10, 35, 75, 130] },
-  peach:    { name: 'Peach',       price: 40,  fruit: 'peaches',    pay: 16, need: [0, 15, 45, 95, 160] },
-  lemon:    { name: 'Lemon drop',  price: 60,  fruit: 'lemons',     pay: 20, need: [0, 20, 55, 110, 190] },
-  pine:     { name: 'Frost pine',  price: 90,  fruit: 'snow bells', pay: 26, need: [0, 25, 70, 140, 240] },
-  wisteria: { name: 'Wisteria',    price: 140, fruit: 'blooms',     pay: 36, need: [0, 30, 90, 180, 300] },
-  moon:     { name: 'Moon tree',   price: 260, fruit: 'stars',      pay: 60, need: [0, 45, 130, 260, 420] },
+export const DEPTHS = [
+  { name: 'The edge', need: 0, trees: 800, most: 1300 },
+  { name: 'The deep wood', need: 120, trees: 1100, most: 1550 },
+  { name: 'The heartwood', need: 600, trees: 1350, most: 1700 },
+];
+export const CONDITIONS = {
+  thriving: 'Thriving',
+  healthy: 'Healthy',
+  thirsty: 'Thirsty',
+  dry: 'Dry',
 };
-export const STAGES = ['Seed', 'Sprout', 'Sapling', 'Young tree', 'Full bloom'];
-export const FRUIT_EVERY = 30; // water a grown tree needs for each harvest
-
-export const DECOR = {
-  flowers:  { name: 'Flower beds',  price: 30 },
-  lantern:  { name: 'Glow lantern', price: 55 },
-  pond:     { name: 'Lily pond',    price: 90 },
-  bunny:    { name: 'Bunny friend', price: 120 },
-  rainbow:  { name: 'Rainbow',      price: 200 },
+// depth: the shallowest layer where this one shows up
+export const PETS = {
+  rabbit:    { name: 'Rabbit',    depth: 0, how: 'Lives here already',        test: () => true },
+  butterfly: { name: 'Butterfly', depth: 0, how: 'Finish 1 session',          test: s => s.sessions.length >= 1 },
+  duck:      { name: 'Duck',      depth: 0, how: 'Focus for 1 hour',          test: s => s.totalMinutes >= 60 },
+  fish:      { name: 'Fish',      depth: 0, how: 'Study 3 days in a row',     test: s => longestStreak(s) >= 3 },
+  bug:       { name: 'Beetle',    depth: 0, how: 'Finish 10 sessions',        test: s => s.sessions.length >= 10 },
+  ghost:     { name: 'Ghost',     depth: 0, how: 'Study after 10 at night',   test: s => s.sessions.some(x => { const h = new Date(x.at).getHours(); return h >= 22 || h < 5; }) },
+  octopus:   { name: 'Octopus',   depth: 1, how: 'Meet in the deep wood',     test: s => s.totalMinutes >= 120 },
+  invader:   { name: 'Visitor',   depth: 2, how: 'Meet in the heartwood',     test: s => s.totalMinutes >= 600 },
 };
-
-export const PLOT_PRICES = [0, 0, 0, 50, 100, 180];
 
 export const BADGES = [
-  { id: 'first',    name: 'First drop',     hint: 'Finish 1 focus session', test: s => s.sessions.length >= 1 },
-  { id: 'ten',      name: 'Steady hands',   hint: 'Finish 10 sessions',     test: s => s.sessions.length >= 10 },
-  { id: 'hour5',    name: 'Deep roots',     hint: 'Focus for 5 hours',      test: s => s.totalMinutes >= 300 },
-  { id: 'hour25',   name: 'Old growth',     hint: 'Focus for 25 hours',     test: s => s.totalMinutes >= 1500 },
-  { id: 'bloom',    name: 'First bloom',    hint: 'Grow a tree fully',      test: s => s.plots.some(p => p.tree && stageOf(p.tree) === 4) },
-  { id: 'grove',    name: 'Little grove',   hint: 'Plant 3 kinds of tree',  test: s => new Set(s.plots.filter(p => p.tree).map(p => p.tree.species)).size >= 3 },
-  { id: 'streak3',  name: 'Warm streak',    hint: 'Study 3 days in a row',  test: s => streak(s, s.lastDay) >= 3 },
-  { id: 'streak7',  name: 'Week of glow',   hint: 'Study 7 days in a row',  test: s => streak(s, s.lastDay) >= 7 },
+  { id: 'first',   name: 'First trees',     hint: 'Finish 1 focus session',  test: s => s.sessions.length >= 1 },
+  { id: 'ten',     name: 'Steady hands',    hint: 'Finish 10 sessions',      test: s => s.sessions.length >= 10 },
+  { id: 'hour5',   name: 'Deep roots',      hint: 'Focus for 5 hours',       test: s => s.totalMinutes >= 300 },
+  { id: 'hour25',  name: 'Old growth',      hint: 'Focus for 25 hours',      test: s => s.totalMinutes >= 1500 },
+  { id: 'deep',    name: 'Into the deep',   hint: 'Open the deep wood',      test: s => s.totalMinutes >= DEPTHS[1].need },
+  { id: 'friends', name: 'Five friends',    hint: 'Meet 5 kinds of pet',     test: s => Object.keys(s.met).length >= 5 },
+  { id: 'streak3', name: 'Warm streak',     hint: 'Study 3 days in a row',   test: s => longestStreak(s) >= 3 },
+  { id: 'streak7', name: 'Week of glow',    hint: 'Study 7 days in a row',   test: s => longestStreak(s) >= 7 },
 ];
 
 export const QUESTS = [
-  { id: 'two',    name: 'Finish 2 focus sessions', goal: 2,  pay: 15, got: (s, d) => sessionsOn(s, d).length },
-  { id: 'fifty',  name: 'Focus for 50 minutes',    goal: 50, pay: 20, got: (s, d) => minutesOn(s, d) },
-  { id: 'task',   name: 'Tick off a task',         goal: 1,  pay: 10, got: (s, d) => s.tasks.filter(t => t.doneDay === d).length },
+  { id: 'two',   name: 'Finish 2 focus sessions', goal: 2,  got: (s, d) => sessionsOn(s, d).length },
+  { id: 'fifty', name: 'Focus for 50 minutes',    goal: 50, got: (s, d) => minutesOn(s, d) },
+  { id: 'task',  name: 'Tick off a task',         goal: 1,  got: (s, d) => s.tasks.filter(t => t.doneDay === d).length },
 ];
 
 export function dayKey(t = Date.now()) {
@@ -50,15 +52,10 @@ export function addDays(key, n) {
 export function newState() {
   return {
     v: 1,
-    coins: 30,
-    water: 0,
     totalMinutes: 0,
-    plots: PLOT_PRICES.map((price, i) => ({ open: price === 0, tree: i === 1 ? { species: 'sakura', water: 0, harvested: 0 } : null })),
-    seeds: { sakura: 2 },
-    decor: {},
+    met: {},               // {pet: times greeted}
     sessions: [],          // {at, day, minutes, subject}
     tasks: [],             // {id, text, done, doneDay, pomos}
-    claimed: {},           // {day: [questId]}
     badges: [],
     lastDay: null,
     round: 0,              // focus sessions since the last long break
@@ -77,41 +74,7 @@ export function restore(raw) {
   for (const k of Object.keys(s)) if (raw[k] !== undefined) s[k] = raw[k];
   s.settings = { ...newState().settings, ...raw.settings };
   s.timer = { ...newState().timer, ...raw.timer };
-  s.plots = newState().plots.map((p, i) => {
-    const q = raw.plots?.[i];
-    if (!q) return p;
-    const tree = q.tree && SPECIES[q.tree.species] ? q.tree : null;
-    return { open: !!q.open, tree };
-  });
   return s;
-}
-
-export const stageOf = tree => {
-  const need = SPECIES[tree.species].need;
-  let i = 0;
-  while (i < 4 && tree.water >= need[i + 1]) i++;
-  return i;
-};
-
-export function fruitReady(tree) {
-  const full = SPECIES[tree.species].need[4];
-  if (tree.water < full) return 0;
-  return Math.floor((tree.water - full) / FRUIT_EVERY) + 1 - tree.harvested;
-}
-
-// Water needed before the next thing happens (a new stage, or the next fruit).
-export function toNext(tree) {
-  const need = SPECIES[tree.species].need;
-  const stage = stageOf(tree);
-  if (stage < 4) return need[stage + 1] - tree.water;
-  return FRUIT_EVERY - ((tree.water - need[4]) % FRUIT_EVERY);
-}
-
-export function progress(tree) {
-  const need = SPECIES[tree.species].need;
-  const stage = stageOf(tree);
-  if (stage < 4) return (tree.water - need[stage]) / (need[stage + 1] - need[stage]);
-  return ((tree.water - need[4]) % FRUIT_EVERY) / FRUIT_EVERY;
 }
 
 export const sessionsOn = (s, day) => s.sessions.filter(x => x.day === day);
@@ -144,70 +107,35 @@ export function completeFocus(s, minutes, at = Date.now()) {
   const day = dayKey(at);
   s.sessions.push({ at, day, minutes, subject: s.subject });
   s.totalMinutes += minutes;
-  s.water += minutes;
-  const coins = Math.max(1, Math.round(minutes / 5));
-  s.coins += coins;
   s.lastDay = day;
   s.round += 1;
   const task = s.tasks.find(t => t.id === s.activeTask && !t.done);
   if (task) task.pomos = (task.pomos || 0) + 1;
-  return { water: minutes, coins };
+  return { trees: treeCount(s.totalMinutes, 0) - treeCount(s.totalMinutes - minutes, 0) };
 }
 
-export function waterTree(s, i) {
-  const tree = s.plots[i]?.tree;
-  if (!tree || s.water <= 0) return null;
-  const before = stageOf(tree);
-  const used = Math.min(s.water, toNext(tree));
-  tree.water += used;
-  s.water -= used;
-  return { used, grew: stageOf(tree) > before, stage: stageOf(tree) };
+export function longestStreak(s) {
+  let best = 0, n = 0, last = null;
+  for (const d of [...new Set(s.sessions.map(x => x.day))].sort()) {
+    n = last && addDays(last, 1) === d ? n + 1 : 1;
+    best = Math.max(best, n);
+    last = d;
+  }
+  return best;
 }
 
-export function harvest(s, i) {
-  const tree = s.plots[i]?.tree;
-  if (!tree) return 0;
-  const n = fruitReady(tree);
-  if (n <= 0) return 0;
-  tree.harvested += n;
-  const coins = n * SPECIES[tree.species].pay;
-  s.coins += coins;
-  return coins;
+// How the whole forest is doing, from how lately and how much you have studied.
+export function condition(s, today) {
+  if (!s.sessions.length) return 'healthy';
+  const last = s.sessions.reduce((d, x) => x.day > d ? x.day : d, '');
+  if (last >= addDays(today, -1)) return streak(s, today) >= 3 || minutesOn(s, today) >= s.settings.goal ? 'thriving' : 'healthy';
+  return last >= addDays(today, -3) ? 'thirsty' : 'dry';
 }
 
-function spend(s, price) {
-  if (s.coins < price) return false;
-  s.coins -= price;
-  return true;
-}
-export function buySeed(s, id) {
-  if (!SPECIES[id] || !spend(s, SPECIES[id].price || 15)) return false;
-  s.seeds[id] = (s.seeds[id] || 0) + 1;
-  return true;
-}
-export function plant(s, i, id) {
-  const p = s.plots[i];
-  if (!p?.open || p.tree || !(s.seeds[id] > 0)) return false;
-  s.seeds[id] -= 1;
-  p.tree = { species: id, water: 0, harvested: 0 };
-  return true;
-}
-export function unlockPlot(s, i) {
-  const p = s.plots[i];
-  if (!p || p.open || !spend(s, PLOT_PRICES[i])) return false;
-  p.open = true;
-  return true;
-}
-export function buyDecor(s, id) {
-  if (!DECOR[id] || s.decor[id] || !spend(s, DECOR[id].price)) return false;
-  s.decor[id] = true;
-  return true;
-}
-export function claimQuest(s, id, day) {
-  const q = QUESTS.find(x => x.id === id);
-  const done = (s.claimed[day] ||= []);
-  if (!q || done.includes(id) || q.got(s, day) < q.goal) return 0;
-  done.push(id);
-  s.coins += q.pay;
-  return q.pay;
+export const treeCount = (minutes, depth) => Math.min(DEPTHS[depth].most, DEPTHS[depth].trees + Math.floor(minutes / 3));
+export const unlockedPets = s => Object.keys(PETS).filter(k => PETS[k].test(s));
+export function meet(s, kind) {
+  if (!PETS[kind]) return false;
+  s.met[kind] = (s.met[kind] || 0) + 1;
+  return s.met[kind] === 1;
 }

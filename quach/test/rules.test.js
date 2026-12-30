@@ -1,54 +1,77 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as R from '../js/rules.js';
+import { generate, path, walkable, W, H } from '../js/forest.js';
 
-test('a finished session gives water and coins', () => {
+const on = (s, day, minutes = 25, hour = 10) => R.completeFocus(s, minutes, new Date(2026, 0, day, hour).getTime());
+const count = (map, kind) => map.flat().filter(k => k === kind).length;
+
+test('a finished session is recorded and adds trees', () => {
   const s = R.newState();
-  R.completeFocus(s, 25, new Date(2026, 0, 2, 10).getTime());
-  assert.equal(s.water, 25);
-  assert.equal(s.coins, 35);
+  assert.ok(on(s, 2).trees > 0);
   assert.equal(R.minutesOn(s, '2026-01-02'), 25);
 });
 
-test('watering grows a tree one step at a time and never overspends', () => {
+test('the forest grows with study and is the same each time', () => {
   const s = R.newState();
-  s.water = 25;
-  assert.deepEqual(R.waterTree(s, 1), { used: 10, grew: true, stage: 1 });
-  assert.equal(s.water, 15);
-  R.waterTree(s, 1);
-  assert.equal(s.water, 0);
-  assert.equal(R.waterTree(s, 1), null);
+  const before = generate(s, 0, '2026-01-02');
+  on(s, 2, 90);
+  const after = generate(s, 0, '2026-01-02');
+  assert.equal(count(after, 'tree') + count(after, 'pine'), R.treeCount(90, 0));
+  assert.ok(count(after, 'tree') > count(before, 'tree'));
+  assert.deepEqual(after, generate(s, 0, '2026-01-02'));
 });
 
-test('a grown tree pays once per fruit', () => {
+test('open tasks leave rocks and finished ones leave flowers', () => {
   const s = R.newState();
-  s.plots[1].tree.water = 130;
-  assert.equal(R.harvest(s, 1), 12);
-  assert.equal(R.harvest(s, 1), 0);
-  s.plots[1].tree.water += R.FRUIT_EVERY;
-  assert.equal(R.fruitReady(s.plots[1].tree), 1);
+  const rocks = count(generate(s, 0, '2026-01-02'), 'rock');
+  s.tasks = [{ id: 'a', done: false }, { id: 'b', done: true }];
+  const map = generate(s, 0, '2026-01-02');
+  assert.equal(count(map, 'rock'), rocks + 1);
+  assert.equal(count(map, 'flower'), 2);
 });
 
-test('shop refuses what you cannot pay for', () => {
+test('condition dries out when you stay away', () => {
   const s = R.newState();
-  assert.equal(R.buySeed(s, 'moon'), false);
-  assert.equal(R.unlockPlot(s, 3), false);
-  assert.equal(s.coins, 30);
-  assert.equal(R.plant(s, 0, 'sakura'), true);
-  assert.equal(s.seeds.sakura, 1);
+  assert.equal(R.condition(s, '2026-01-10'), 'healthy');
+  for (const d of [1, 2, 3]) on(s, d);
+  assert.equal(R.condition(s, '2026-01-03'), 'thriving');
+  assert.equal(R.condition(s, '2026-01-06'), 'thirsty');
+  assert.equal(R.condition(s, '2026-01-09'), 'dry');
+});
+
+test('pets unlock from history and are counted when met', () => {
+  const s = R.newState();
+  assert.deepEqual(R.unlockedPets(s), ['rabbit']);
+  for (const d of [1, 2, 3]) on(s, d, 25, 23);
+  assert.ok(['butterfly', 'duck', 'fish', 'ghost'].every(k => R.unlockedPets(s).includes(k)));
+  assert.equal(R.longestStreak(s), 3);
+  assert.equal(R.meet(s, 'rabbit'), true);
+  assert.equal(R.meet(s, 'rabbit'), false);
+  assert.equal(R.meet(s, 'dragon'), false);
+});
+
+test('walking goes round rocks and water', () => {
+  const map = generate(R.newState(), 0, '2026-01-02');
+  const from = { x: W >> 1, y: H >> 1 };
+  const way = path(map, from, { x: from.x + 2, y: from.y });
+  assert.ok(way.length >= 2);
+  assert.ok(way.every(c => walkable(map, c.x, c.y)));
+  assert.deepEqual(path(map, from, { x: -1, y: 0 }), []);
 });
 
 test('streak counts back over month ends and survives a quiet today', () => {
   const s = R.newState();
-  for (const d of [30, 31, 32]) R.completeFocus(s, 25, new Date(2026, 0, d, 9).getTime());
+  for (const d of [30, 31, 32]) on(s, d);
   assert.equal(R.streak(s, '2026-02-01'), 3);
   assert.equal(R.streak(s, '2026-02-02'), 3);
   assert.equal(R.streak(s, '2026-02-03'), 0);
 });
 
-test('levels and broken saves', () => {
-  assert.equal(R.level(0).n, 1);
+test('levels, and old saves from the garden still load', () => {
   assert.equal(R.level(50).n, 2);
-  assert.equal(R.restore({ v: 1, plots: [{ open: true, tree: { species: 'nope' } }] }).plots[0].tree, null);
-  assert.equal(R.restore('junk').coins, 30);
+  const s = R.restore({ v: 1, coins: 90, plots: [], totalMinutes: 40 });
+  assert.equal(s.totalMinutes, 40);
+  assert.equal(s.coins, undefined);
+  assert.equal(R.restore('junk').totalMinutes, 0);
 });

@@ -1,5 +1,6 @@
 import * as R from './rules.js';
 import * as A from './art.js';
+import { mount } from './forest.js';
 import { play, arrive, soundOn, setSound } from './sound.js';
 import { build, say } from './motion.js';
 
@@ -14,17 +15,14 @@ function load() {
   try { return R.restore(JSON.parse(localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY))); } catch { return R.newState(); }
 }
 let S = load();
-let selected = 1;
 let tab = 'tasks';
 let frame = 0;
-let happyUntil = 0;
-let pouring = null;
 
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast('Could not save in this browser'); }
 }
-// Another tab changed the garden: take its copy.
-addEventListener('storage', e => { if (e.key === KEY) { S = load(); renderAll(); } });
+// Another tab changed the forest: take its copy.
+addEventListener('storage', e => { if (e.key === KEY) { S = load(); renderAll(); forest.refresh(); } });
 
 /* ── feedback ── */
 function toast(text, ico = 'sparkles') {
@@ -69,7 +67,7 @@ const running = () => !!S.timer.endAt;
 
 function setMode(mode) {
   S.timer = { mode, endAt: null, left: null, minutes: null };
-  save(); renderTimer(); renderInspector();
+  save(); renderTimer();
 }
 // Leaving a focus session loses it, so ask first.
 let after = null;
@@ -86,7 +84,7 @@ function startPause() {
     S.timer.endAt = Date.now() + left(); S.timer.left = null; play('accept');
     if (self.Notification?.permission === 'default') Notification.requestPermission();
   }
-  save(); renderTimer(); renderInspector();
+  save(); renderTimer();
 }
 function finish() {
   const { mode, endAt } = S.timer;
@@ -97,10 +95,10 @@ function finish() {
     const next = S.round % 4 === 0 ? 'long' : 'short';
     S.timer = { mode: next, endAt: null, left: null, minutes: null };
     if (S.settings.autoBreak) { S.timer.minutes = S.settings[next]; S.timer.endAt = Date.now() + S.settings[next] * 60000; }
-    happyUntil = Date.now() + 12000;
     play('complete'); burst();
     celebrate(minutes, got);
-    notify('Focus done', `+${got.water} water for your trees`);
+    notify('Focus done', `+${got.trees} trees in your forest`);
+    forest.refresh();
   } else {
     S.timer = { mode: 'focus', endAt: null, left: null, minutes: null };
     play('notify'); toast('Break is over, ready when you are', 'timer'); notify('Break over', 'Time to focus');
@@ -130,39 +128,24 @@ function renderTimer() {
   if ($('onTask').textContent !== onTask) $('onTask').textContent = onTask;
   const line = S.timer.mode !== 'focus'
     ? (running() ? 'Stretch, sip some water, look away' : 'A short break is ready')
-    : running() ? 'Mochi is studying with you'
+    : running() ? 'Your forest is waiting for this one'
     : started ? 'Paused, your page is kept'
-    : `Finish it to earn ${S.settings.focus} water`;
+    : 'Finish it to grow your forest';
   say($('say'), line);
   drawSquares();
-  drawBottle();
-}
-
-function drawBottle() {
-  const done = 1 - left() / total();
-  const onBreak = S.timer.mode !== 'focus';
-  // Focus fills the bottle, a break drinks it back down.
-  const lvl = 0.14 + 0.86 * (onBreak ? 1 - done : done);
-  const mood = Date.now() < happyUntil ? 'happy' : running() ? 'calm' : 'awake';
-  A.bottle(Math.min(1, Math.max(0, lvl)), calm.matches ? 0 : frame, mood, onBreak).paint($('bottle'));
 }
 
 // Benchroom's squares: they fill as the time goes, and now and then one blinks.
 function drawSquares() {
   const box = $('squares');
-  if (!box.children.length) box.innerHTML = '<i></i>'.repeat(20);
-  const on = Math.floor((1 - left() / total()) * 20);
+  if (!box.children.length) box.innerHTML = '<i></i>'.repeat(60);
+  const on = Math.floor((1 - left() / total()) * 60);
   [...box.children].forEach((sq, i) => {
     sq.className = i < on ? 'on' : i === on && running() && frame % 8 < 4 ? 'next' : '';
   });
   if (running() && frame % 5 === 0) box.children[Math.floor(Math.random() * on)]?.classList.add('blink');
 }
 
-function renderPals() {
-  const lv = R.level(S.totalMinutes).n;
-  $('pals').innerHTML = A.PALS.map(p => `<figure class="pal ${p.id} ${lv < p.level ? 'locked' : ''}"><canvas data-pal="${p.id}"></canvas><figcaption>${lv < p.level ? 'Lv ' + p.level : p.name}</figcaption></figure>`).join('');
-  $('pals').querySelectorAll('canvas').forEach(c => A.pal(c.dataset.pal, c.closest('.locked')).paint(c));
-}
 function drawSky() {
   A.sky($('sky'), Math.ceil(innerWidth / 6), Math.ceil(innerHeight / 6), calm.matches ? 0 : Math.floor(frame / 3));
 }
@@ -174,78 +157,34 @@ function renderChoices() {
     + '<button data-subject-add>+ Add</button>';
 }
 
-/* ── garden ── */
-const gardenUi = {
-  stage: R.stageOf,
-  fruit: R.fruitReady,
-};
-function drawGarden() {
-  A.garden(S, calm.matches ? 0 : frame, selected, gardenUi).paint($('scene'));
-  if (pouring) {
-    A.wateringCan(frame).paint($('can'));
-    if (--pouring.ticks <= 0) { pouring = null; $('can').hidden = true; }
-  }
+/* ── forest ── */
+const forest = mount($('forest'), {
+  getState: () => S,
+  onSay: text => say($('message'), text),
+  onMeet: kind => {
+    if (R.meet(S, kind)) toast(`New friend: ${R.PETS[kind].name}`, 'paw');
+    badges(); save(); renderForest();
+    if (tab === 'pets') renderBook();
+  },
+  onDepth: depth => { $('depthName').textContent = R.DEPTHS[depth].name; },
+  sound: play,
+});
+
+// The rows around the forest: today's goal above, sessions and friends below.
+function renderForest() {
+  const today = R.dayKey(), mins = R.minutesOn(S, today), cond = R.condition(S, today);
+  const dots = Math.min(16, Math.floor(mins / S.settings.goal * 16));
+  $('goalDots').innerHTML = Array.from({ length: 16 }, (_, i) => `<i class="${i < dots ? 'on' : ''}"></i>`).join('');
+  $('goalDots').setAttribute('aria-label', `Daily goal: ${mins} of ${S.settings.goal} minutes`);
+  $('cond').textContent = R.CONDITIONS[cond];
+  $('cond').dataset.cond = cond;
+  const sessions = R.sessionsOn(S, today).length;
+  $('ticks').innerHTML = Array.from({ length: Math.min(12, sessions) }, () => '<i></i>').join('') || '<small>No sessions yet today</small>';
+  $('ticks').setAttribute('aria-label', `${sessions} sessions today`);
+  $('petRow').innerHTML = Object.keys(R.PETS).map(k => `<span class="${S.met[k] ? 'met' : ''}">${icon(k, 14)}</span>`).join('');
+  $('petRow').setAttribute('aria-label', `${Object.keys(S.met).length} of ${Object.keys(R.PETS).length} pets met`);
 }
 
-function renderPlots() {
-  $('plots').innerHTML = S.plots.map((p, i) => {
-    const [x, y] = A.PLOTS[i];
-    const label = !p.open ? `Locked plot, ${R.PLOT_PRICES[i]} coins` : !p.tree ? 'Empty plot' : `${R.SPECIES[p.tree.species].name}, ${R.STAGES[R.stageOf(p.tree)]}`;
-    const style = `left:${(x - 24) / A.GARDEN_W * 100}%;top:${(y - 52) / A.GARDEN_H * 100}%;width:${48 / A.GARDEN_W * 100}%;height:${54 / A.GARDEN_H * 100}%`;
-    return `<button data-plot="${i}" style="${style}" aria-label="Plot ${i + 1}: ${label}" aria-pressed="${i === selected}"></button>`;
-  }).join('');
-}
-
-function renderInspector() {
-  const i = selected, p = S.plots[i];
-  let html;
-  if (!p.open) {
-    const price = R.PLOT_PRICES[i];
-    html = `<div class="who"><h3>Locked meadow</h3><small>Clear this patch to plant one more tree.</small></div>
-      <button class="btn yellow" data-act="unlock" ${S.coins < price ? 'disabled' : ''}>${icon('coins')} Unlock · ${price}</button>`;
-  } else if (!p.tree) {
-    const have = Object.keys(R.SPECIES).filter(id => S.seeds[id] > 0);
-    html = `<div class="who"><h3>Empty soil</h3><small>${have.length ? 'Pick a seed to plant.' : 'No seeds left. Get some in the shop.'}</small></div>`
-      + have.map(id => `<button class="seed" data-plant="${id}"><canvas data-tree="${id}" data-stage="4"></canvas>${R.SPECIES[id].name} ×${S.seeds[id]}</button>`).join('')
-      + (have.length ? '' : '<button class="btn blue" data-tab-go="shop">Open shop</button>');
-  } else {
-    const t = p.tree, sp = R.SPECIES[t.species], stage = R.stageOf(t), ready = R.fruitReady(t);
-    const hint = stage < 4 ? `${R.toNext(t)} water until ${R.STAGES[stage + 1].toLowerCase()}` : ready > 0 ? `Your ${sp.fruit} are ready!` : `${R.toNext(t)} water until new ${sp.fruit}`;
-    html = `<div class="who"><h3>${sp.name} · ${R.STAGES[stage]}</h3><small>${hint}</small><span class="bar"><i style="width:${Math.round((ready > 0 ? 1 : R.progress(t)) * 100)}%"></i></span></div>`
-      + (ready > 0 ? `<button class="btn yellow" data-act="harvest">${icon('gift', 21)} Harvest · ${ready * sp.pay}</button>` : '')
-      + (S.water > 0 ? `<button class="btn blue" data-act="water">${icon('drop', 21)} Water · ${Math.min(S.water, R.toNext(t))}</button>`
-        : running() ? '' : `<button class="btn blue" data-go-focus>${icon('play', 21)} ${S.timer.left != null ? 'Resume' : 'Start'} to earn water</button>`);
-  }
-  $('inspector').innerHTML = html;
-  paintSprites($('inspector'));
-}
-
-function paintSprites(root) {
-  root.querySelectorAll('canvas[data-tree]').forEach(c => A.tree(c.dataset.tree, +c.dataset.stage).paint(c));
-  root.querySelectorAll('canvas[data-mochi]').forEach(c => A.mochi(c.dataset.mochi).paint(c));
-}
-
-function act(name) {
-  const i = selected;
-  if (name === 'water') {
-    const out = R.waterTree(S, i);
-    if (!out) return;
-    const [x, y] = A.PLOTS[i];
-    $('can').style.left = `${Math.min(x + 4, A.GARDEN_W - 28) / A.GARDEN_W * 100}%`;
-    $('can').style.top = `${Math.max(0, y - 58) / A.GARDEN_H * 100}%`;
-    $('can').hidden = false;
-    pouring = { ticks: 14 };
-    play('drop');
-    if (out.grew) { toast(`It grew into a ${R.STAGES[out.stage].toLowerCase()}`, 'sprout'); burstAt($('can'), 50); setTimeout(() => play('achievement'), 500); }
-    badges();
-  } else if (name === 'harvest') {
-    const coins = R.harvest(S, i);
-    if (coins) { play('success'); toast(`Harvested +${coins} coins`, 'coins'); burstAt($('inspector'), 45); }
-  } else if (name === 'unlock') {
-    if (R.unlockPlot(S, i)) { play('unlock'); toast('New patch of meadow', 'unlock'); }
-  }
-  save(); renderAll();
-}
 function burstAt(el, n) {
   const r = el.getBoundingClientRect();
   burst(r.x + r.width / 2, r.y + r.height / 2, n);
@@ -260,13 +199,9 @@ function renderStatus() {
   $('hearts').setAttribute('aria-label', `Daily goal: ${mins} of ${S.settings.goal} minutes`);
   $('today').textContent = `${mins}/${S.settings.goal}`;
   $('streak').textContent = R.streak(S, today);
-  $('coins').textContent = S.coins;
-  $('water').textContent = S.water;
+  $('trees').textContent = R.treeCount(S.totalMinutes, 0);
   $('soundBtn').innerHTML = icon(soundOn() ? 'volume' : 'volume-mute');
   $('soundBtn').setAttribute('aria-pressed', soundOn());
-  const lv = R.level(S.totalMinutes);
-  $('levelName').textContent = `Lv ${lv.n}`;
-  $('levelBar').style.width = `${Math.round(lv.into / lv.size * 100)}%`;
 }
 function renderClock() {
   const d = new Date(), pad = n => String(n).padStart(2, '0');
@@ -287,7 +222,7 @@ const views = {
             ${t.pomos ? `<span class="chip" title="Sessions spent">${icon('timer')}${t.pomos}</span>` : ''}
             <button class="quiet" data-del="${t.id}" aria-label="Delete task">${icon('trash')}</button></li>`).join('')}</ul>
            <small class="note">Tap a task to count sessions on it</small>`
-        : `<div class="empty"><canvas data-mochi="calm"></canvas>No tasks yet<br>Write one small thing to start</div>`);
+        : `<div class="empty"><px-icon name="sprout" size="42"></px-icon>No tasks yet<br>Write one small thing to start</div>`);
   },
   journal() {
     const today = R.dayKey();
@@ -315,21 +250,17 @@ const views = {
       ${S.sessions.length ? `<h3>Recent</h3><ul class="list">${S.sessions.slice(-6).reverse().map(x => `<li>${icon('drop')}<span class="grow">${esc(x.subject)} · ${x.minutes} min</span><small>${new Date(x.at).toLocaleString('en', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</small></li>`).join('')}</ul>` : ''}`;
   },
   quests() {
-    const day = R.dayKey(), claimed = S.claimed[day] || [];
+    const day = R.dayKey();
     return `<h3>Today's quests</h3><ul class="list">${R.QUESTS.map(q => {
-      const got = Math.min(q.goal, q.got(S, day)), taken = claimed.includes(q.id);
-      return `<li class="${taken ? 'done' : ''}">${icon(taken ? 'success-badge' : 'star')}<span class="grow">${q.name}<br><small>${got} / ${q.goal}</small></span>
-        <button class="btn yellow small" data-claim="${q.id}" ${taken || got < q.goal ? 'disabled' : ''}>${taken ? 'Done' : `+${q.pay}`}</button></li>`;
+      const got = Math.min(q.goal, q.got(S, day)), done = got >= q.goal;
+      return `<li class="${done ? 'done' : ''}">${icon(done ? 'success-badge' : 'star')}<span class="grow">${q.name}<small>${got} / ${q.goal}</small></span></li>`;
     }).join('')}</ul>
-    <h3>Badges ${S.badges.length}/${R.BADGES.length}</h3>
+    <h3>Badges ${S.badges.filter(id => R.BADGES.some(b => b.id === id)).length}/${R.BADGES.length}</h3>
     <div class="badges">${R.BADGES.map(b => `<div class="badge ${S.badges.includes(b.id) ? 'on' : ''}">${icon(S.badges.includes(b.id) ? 'medal' : 'lock', 28)}<b>${b.name}</b><small>${b.hint}</small></div>`).join('')}</div>`;
   },
-  shop() {
-    return `<h3>Seeds</h3>${Object.entries(R.SPECIES).map(([id, s]) => `<div class="item"><canvas data-tree="${id}" data-stage="4"></canvas>
-        <span class="grow"><b>${s.name}</b><small>${s.need[4]} water, pays ${s.pay}</small><small>Owned ${S.seeds[id] || 0}</small></span>
-        <button class="btn yellow small" data-seed="${id}" ${S.coins < (s.price || 15) ? 'disabled' : ''}>${icon('coins')} ${s.price || 15}</button></div>`).join('')}
-      <h3>Decorations</h3>${Object.entries(R.DECOR).map(([id, d]) => `<div class="item"><span class="grow"><b>${d.name}</b></span>
-        <button class="btn ${S.decor[id] ? 'green' : 'yellow'} small" data-decor="${id}" ${S.decor[id] || S.coins < d.price ? 'disabled' : ''}>${S.decor[id] ? `${icon('check')} Placed` : `${icon('coins')} ${d.price}`}</button></div>`).join('')}`;
+  pets() {
+    const open = R.unlockedPets(S);
+    return `<h3>Field guide</h3><ul class="list">${Object.entries(R.PETS).map(([id, p]) => `<li>${icon(open.includes(id) ? id : 'lock', 21)}<span class="grow">${open.includes(id) ? p.name : 'Not seen yet'}<small>${S.met[id] ? (S.met[id] === 1 ? 'Greeted once' : `Greeted ${S.met[id]} times`) : open.includes(id) ? (p.depth ? p.how : 'Find one and click it') : p.how}</small></span></li>`).join('')}</ul>`;
   },
 };
 
@@ -340,7 +271,6 @@ function renderBook() {
   const input = $('tabBody').querySelector('input[name=text]');
   const draft = input?.value, typing = input && document.activeElement === input;
   $('tabBody').innerHTML = views[tab]();
-  paintSprites($('tabBody'));
   if (shown !== tab) { shown = tab; build($('tabBody').children); }
   const again = $('tabBody').querySelector('input[name=text]');
   if (again && draft) again.value = draft;
@@ -351,7 +281,6 @@ function renderBook() {
 function openSheet(html) {
   $('sheet').innerHTML = html;
   $('modal').hidden = false;
-  paintSprites($('sheet'));
   build([$('sheet')]);
   build($('sheet').querySelectorAll('.row > *'), 240);
   $('sheet').querySelector('button, input')?.focus();
@@ -360,11 +289,10 @@ const closeSheet = () => { $('modal').hidden = true; };
 
 function celebrate(minutes, got) {
   openSheet(`<h2 style="justify-content:center">Session done</h2>
-    <canvas data-mochi="happy"></canvas>
     <div><px-hand state="done" size="48"></px-hand></div>
     <div>${minutes} minutes of focus</div>
-    <div class="row"><span class="chip drop">${icon('drop')}+${got.water} water</span><span class="chip coin">${icon('coins')}+${got.coins} coins</span></div>
-    <div class="row"><button class="btn blue" data-go-water>${icon('drop', 21)} Water my trees</button><button class="btn ghost" data-close>Later</button></div>`);
+    <div class="row"><span class="chip drop">${icon('tree')}+${got.trees} trees</span></div>
+    <div class="row"><button class="btn blue" data-go-forest>${icon('pine', 21)} See my forest</button><button class="btn ghost" data-close>Later</button></div>`);
 }
 
 function settings(message = '') {
@@ -375,7 +303,7 @@ function settings(message = '') {
       <div class="field">Start breaks by itself<button type="button" class="switch" role="switch" aria-label="Start breaks by itself" aria-checked="${S.settings.autoBreak}">${icon(S.settings.autoBreak ? 'toggle-on' : 'toggle-off', 35)}</button></div>
       <div class="row"><button class="btn green">Save</button><button type="button" class="btn ghost" data-close>Cancel</button></div>
     </form>
-    <small>Your garden is saved only in this browser. Keep a backup if you care about it.</small>
+    <small>Your forest is saved only in this browser. Keep a backup if you care about it.</small>
     <div class="row">
       <button class="btn ghost small" data-export>${icon('download')} Back up</button>
       <button class="btn ghost small" data-import>${icon('upload')} Restore</button>
@@ -386,7 +314,7 @@ function settings(message = '') {
 }
 
 function renderAll() {
-  renderStatus(); renderTimer(); renderChoices(); renderPals(); renderPlots(); renderInspector(); renderBook(); drawGarden();
+  renderStatus(); renderTimer(); renderChoices(); renderForest(); renderBook();
 }
 
 /* ── events ── */
@@ -398,7 +326,7 @@ document.addEventListener('click', e => {
   else if (b.id === 'resetBtn') leave(() => setMode(S.timer.mode));
   else if (b.id === 'skipBtn') leave(() => setMode(S.timer.mode === 'focus' ? 'short' : 'focus'));
   else if (d.leave !== undefined) { closeSheet(); after?.(); }
-  else if (d.goFocus !== undefined) { if (S.timer.mode !== 'focus') setMode('focus'); startPause(); }
+  else if (b.id === 'homeBtn') forest.home();
   else if (b.id === 'soundBtn') { setSound(!soundOn()); renderStatus(); }
   else if (b.classList.contains('switch')) { const v = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', v); b.innerHTML = icon(v ? 'toggle-on' : 'toggle-off', 35); play('toggle'); }
   else if (b.id === 'settingsBtn') settings();
@@ -409,23 +337,16 @@ document.addEventListener('click', e => {
   }
   else if (d.subject) { S.subject = d.subject; save(); renderChoices(); }
   else if (d.subjectAdd !== undefined) openSheet(`<h2 style="justify-content:center">New subject</h2><form id="subjectForm" style="display:contents"><label class="field"><input type="text" name="name" maxlength="20" required aria-label="Subject name"></label><div class="row"><button class="btn green">Add</button><button type="button" class="btn ghost" data-close>Cancel</button></div></form>`);
-  else if (d.plot !== undefined) { selected = +d.plot; play('select'); renderPlots(); renderInspector(); drawGarden(); }
-  else if (d.act) act(d.act);
-  else if (d.plant) { if (R.plant(S, selected, d.plant)) { play('drop'); toast(`${R.SPECIES[d.plant].name} planted`, 'sprout'); badges(); save(); renderAll(); } }
   else if (d.tab) { tab = d.tab; renderBook(); }
-  else if (d.tabGo) { tab = d.tabGo; renderBook(); $('tabs').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
   else if (d.tick) {
     const t = S.tasks.find(x => x.id === d.tick);
     t.done = !t.done; t.doneDay = t.done ? R.dayKey() : null;
-    play(t.done ? 'complete' : 'undo'); save(); renderAll();
+    play(t.done ? 'complete' : 'undo'); badges(); save(); renderAll(); forest.refresh();
   }
   else if (d.focusTask) { S.activeTask = S.activeTask === d.focusTask ? null : d.focusTask; save(); renderBook(); }
-  else if (d.del) { S.tasks = S.tasks.filter(x => x.id !== d.del); play('delete'); save(); renderBook(); }
-  else if (d.claim) { const c = R.claimQuest(S, d.claim, R.dayKey()); if (c) { play('success'); toast(`Quest done +${c} coins`, 'coins'); burstAt(b, 30); save(); renderAll(); } }
-  else if (d.seed) { if (R.buySeed(S, d.seed)) { play('add'); toast(`${R.SPECIES[d.seed].name} seed is yours`, 'bag'); save(); renderAll(); } }
-  else if (d.decor) { if (R.buyDecor(S, d.decor)) { play('add'); toast(`${R.DECOR[d.decor].name} added to your garden`, 'sparkles'); save(); renderAll(); } }
+  else if (d.del) { S.tasks = S.tasks.filter(x => x.id !== d.del); play('delete'); save(); renderBook(); forest.refresh(); }
   else if (d.close !== undefined) closeSheet();
-  else if (d.goWater !== undefined) { closeSheet(); if (!S.plots[selected].tree) selected = Math.max(0, S.plots.findIndex(p => p.tree)); renderPlots(); renderInspector(); $('garden').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  else if (d.goForest !== undefined) { closeSheet(); forest.home(); $('forest').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('forest').focus({ preventScroll: true }); }
   else if (d.export !== undefined) {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' }));
@@ -433,8 +354,8 @@ document.addEventListener('click', e => {
     a.click(); URL.revokeObjectURL(a.href);
   }
   else if (d.import !== undefined) $('file').click();
-  else if (d.wipe !== undefined) openSheet(`<h2 style="justify-content:center">Start over?</h2><div>This removes your trees, coins and study history from this browser. It cannot be undone.</div><div class="row"><button class="btn" data-wipe-yes>Erase everything</button><button class="btn ghost" data-close>Keep my garden</button></div>`);
-  else if (d.wipeYes !== undefined) { S = R.newState(); selected = 1; save(); closeSheet(); renderAll(); }
+  else if (d.wipe !== undefined) openSheet(`<h2 style="justify-content:center">Start over?</h2><div>This removes your forest, tasks and study history from this browser. It cannot be undone.</div><div class="row"><button class="btn" data-wipe-yes>Erase everything</button><button class="btn ghost" data-close>Keep my forest</button></div>`);
+  else if (d.wipeYes !== undefined) { S = R.newState(); save(); closeSheet(); renderAll(); forest.refresh(); }
 });
 
 document.addEventListener('change', async e => {
@@ -442,7 +363,7 @@ document.addEventListener('change', async e => {
   try {
     const raw = JSON.parse(await e.target.files[0].text());
     if (raw?.v !== 1) throw new Error('not a backup');
-    S = R.restore(raw); save(); renderAll(); settings('Backup restored.');
+    S = R.restore(raw); save(); renderAll(); forest.refresh(); settings('Backup restored.');
   } catch { settings('That file is not a Quach backup.'); }
 });
 
@@ -454,11 +375,11 @@ document.addEventListener('submit', e => {
     if (!text) return;
     const t = { id: Date.now().toString(36), text, done: false, doneDay: null, pomos: 0 };
     S.tasks.push(t); S.activeTask ||= t.id;
-    e.target.reset(); save(); renderBook(); $('tabBody').querySelector('input[name=text]').focus(); play('add');
+    e.target.reset(); save(); renderBook(); forest.refresh(); $('tabBody').querySelector('input[name=text]').focus(); play('add');
   } else if (e.target.id === 'settingsForm') {
     for (const k of ['focus', 'short', 'long', 'goal']) S.settings[k] = Math.round(+data.get(k));
     S.settings.autoBreak = e.target.querySelector('.switch').getAttribute('aria-checked') === 'true';
-    save(); closeSheet(); renderAll(); toast('Saved', 'check'); play('success');
+    save(); closeSheet(); renderAll(); forest.refresh(); toast('Saved', 'check'); play('success');
   } else if (e.target.id === 'subjectForm') {
     const name = String(data.get('name')).trim();
     if (name && !S.subjects.includes(name)) S.subjects.push(name);
@@ -469,7 +390,7 @@ document.addEventListener('submit', e => {
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeSheet();
-  if (e.code === 'Space' && $('modal').hidden && !e.target.closest('button, input, textarea, select')) { e.preventDefault(); startPause(); }
+  if (e.code === 'Space' && $('modal').hidden && !e.target.closest('button, input, textarea, select, canvas')) { e.preventDefault(); startPause(); }
 });
 
 // The first press is the first time the browser lets us be heard.
@@ -487,12 +408,14 @@ drawSky();
 build(document.querySelectorAll('.status, .panel'));
 if (running() && left() <= 0) finish();
 
+let day = R.dayKey();
 // One slow heartbeat drives the timer and all the pixel animation.
 setInterval(() => {
   frame++;
   if (running() && left() <= 0) finish();
   renderTimer();
-  drawGarden();
+  forest.beat();
   if (frame % 8 === 0) { renderClock(); drawSky(); }
-  if (frame % 240 === 0) { renderStatus(); renderBook(); }
+  if (frame % 240 === 0) { renderStatus(); renderForest(); renderBook(); }
+  if (R.dayKey() !== day) { day = R.dayKey(); renderAll(); forest.refresh(); }
 }, 140);
