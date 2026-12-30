@@ -1,6 +1,6 @@
 // All the pixel art, drawn in code on tiny canvases that CSS scales up without smoothing.
 
-export const INK = '#6f66c9';
+export const INK = '#3f2d8f';
 
 const rgb = {};
 const toRgb = hex => rgb[hex] ||= [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
@@ -54,7 +54,7 @@ function sparkle(g, x, y, col, big) {
 
 /* ───────── Mochi, the sprout-headed study buddy ───────── */
 
-const MOCHI = { o: '#8d7fd6', w: '#fffaf5', s: '#e9defa', p: '#ffb3cf', k: '#5b50a8', g: '#a8e6a1', d: '#5fbf8f', y: '#ffe59a' };
+const MOCHI = { o: '#5a47b0', w: '#fffaf5', s: '#e9defa', p: '#ffb3cf', k: '#5b50a8', g: '#a8e6a1', d: '#5fbf8f', y: '#ffe59a' };
 
 export function mochi(mood = 'calm', frame = 0) {
   const g = new Grid(34, 36);
@@ -66,7 +66,6 @@ export function mochi(mood = 'calm', frame = 0) {
   body.outline(MOCHI.o);
   g.stamp(body, 0, 0);
   g.rect(9, 10, 1, 4, MOCHI.p); g.rect(24, 10, 1, 4, MOCHI.p); // inner ears
-  g.oval(16.5, 33, 5, 1, MOCHI.s);
   // sprout
   const sway = frame % 8 < 4 ? 0 : 1;
   g.line(16, 10, 16, 6, MOCHI.d);
@@ -115,7 +114,7 @@ const DIGITS = {
   ':': ['..', '##', '##', '..', '##', '##', '..'],
 };
 
-// Every font pixel is 2x2, so the outline and drop shadow stay thinner than the strokes.
+// Every font pixel is 2x2, so the outline stays thinner than the strokes.
 export function digits(text) {
   const chars = [...text];
   const width = chars.reduce((n, c) => n + DIGITS[c][0].length * 2 + 3, 3);
@@ -128,10 +127,7 @@ export function digits(text) {
     x += DIGITS[c][0].length * 2 + 3;
   }
   face.outline(INK);
-  const g = new Grid(width, 19);
-  face.c.forEach((col, i) => { if (col) g.set(i % width + 1, Math.floor(i / width) + 1, '#ffaed0'); });
-  g.stamp(face, 0, 0);
-  return g;
+  return face;
 }
 
 /* ───────── The bottle that fills while you focus ───────── */
@@ -336,29 +332,68 @@ export const GARDEN_W = 208, GARDEN_H = 168;
 // Ground point (bottom centre) of each plot.
 export const PLOTS = [[36, 97], [104, 91], [172, 97], [42, 147], [106, 153], [168, 145]];
 
-function cloud(g, x, y, s) {
-  const c = new Grid(40, 18);
-  c.oval(12, 11, 9 * s, 5 * s, '#ffffff'); c.oval(20, 8, 9 * s, 7 * s, '#ffffff'); c.oval(29, 11, 8 * s, 5 * s, '#ffffff');
-  c.outline('#f1dcf7');
-  g.stamp(c, x, y);
+// Flat-bottomed clouds built from blocks, with a darker step inside.
+function cloud(g, x, y, s = 1) {
+  const block = (bx, by, w, h, col) => g.rect(x + Math.round(bx * s), y + Math.round(by * s), Math.round(w * s), Math.round(h * s), col);
+  block(0, 10, 40, 4, '#ffdbe4'); block(4, 7, 30, 3, '#ffdbe4'); block(9, 4, 18, 3, '#ffdbe4'); block(13, 1, 9, 3, '#ffdbe4');
+  block(6, 12, 26, 2, '#f9c3da'); block(22, 8, 8, 3, '#f9c3da');
+}
+const plus = (g, x, y, col, big) => { g.rect(x - (big ? 3 : 1), y, big ? 7 : 3, 1, col); g.rect(x, y - (big ? 3 : 1), 1, big ? 7 : 3, col); };
+
+const SUNSET = ['#ad9bff', '#bd9bff', '#d29afd', '#ee98ee', '#ff98da', '#ff9abb', '#ff9a9c', '#fd9a7e', '#fc9660', '#fb9140', '#fa8c2c'];
+
+export function sky(canvas, w, h, frame) {
+  const g = new Grid(w, h);
+  SUNSET.forEach((col, i) => g.rect(0, Math.floor(i * h / SUNSET.length), w, Math.ceil(h / SUNSET.length) + 1, col));
+  const r = rng(23);
+  for (let i = 0; i < w * h / 260; i++) {
+    const x = Math.floor(r() * w), y = Math.floor(r() * h * 0.62);
+    if ((frame + i * 7) % 23 < 4) continue;
+    if (i % 9 === 0) plus(g, x, y, '#ffdbe4', i % 18 === 0); else g.set(x, y, i % 3 ? '#ffdbe4' : '#ffffff');
+  }
+  const span = w + 90;
+  [[0.05, 0.34, 1.4], [0.42, 0.22, 1], [0.78, 0.4, 1.9], [0.3, 0.72, 1.2], [0.64, 0.84, 0.8], [0.9, 0.12, 0.7]]
+    .forEach(([x, y, s], i) => cloud(g, Math.floor((x * span + frame * (i % 2 ? 0.5 : 0.3)) % span) - 60, Math.floor(y * h), s));
+  g.paint(canvas);
+}
+
+/* ───────── Pals that join you as you level up ───────── */
+
+export const PALS = [
+  { id: 'berry', name: 'Berry', level: 1, rows: [
+    '......gg........', '....ggooogg.....', '...oopppppoo....', '..opppppppppo...', '.opwppppppwppo..', '.oppkppppkpppo..', '.opPpppppppPpo..', '.opppkkkkppppo..', '..oppppppppppo..', '...oppppppppo...', '....oppppppo....', '.....oo..oo.....'] },
+  { id: 'puff', name: 'Puff', level: 2, rows: [
+    '......ooo.......', '...ooowwwooo....', '..owwwwwwwwwo...', '.owwwwwwwwwwwo..', 'owwwkwwwwwkwwwo.', 'owwPwwwkwwwPwwo.', 'owwwwwwwwwwwwwo.', '.owwwwwwwwwwwo..', '..ooowwwwwooo...', '.....ooooo......'] },
+  { id: 'flit', name: 'Flit', level: 4, rows: [
+    '....o.....o.....', '...oyo...oyo....', 'oo.oyyoooyyo.oo.', 'oboyyyyyyyyyobo.', 'obbyykyyykyybbo.', 'obbyPyykyyPybbo.', 'ob.oyyyyyyyo.bo.', 'o...oyyyyyo...o.', '.....oo.oo......'] },
+  { id: 'nib', name: 'Nib', level: 6, rows: [
+    '.......s........', '......sss.......', '....oosssoo.....', '...ollllllllo...', '..olllllllllllo.', '..ollkllllklllo.', '..olPllkklllPlo.', '...ollllllllllo.', '....oolllllloo..', '......oo..oo....'] },
+];
+const PAL_INK = { o: '#3f2d8f', p: '#ff7fb0', P: '#ffaecd', g: '#7fd8a0', w: '#ffffff', k: '#2c1c6e', y: '#ffe27a', b: '#8d6cf0', l: '#c9b2ff', s: '#ffe27a' };
+
+export function pal(id, locked) {
+  const g = new Grid(16, 14);
+  const p = PALS.find(x => x.id === id);
+  g.art(0, 1, p.rows, locked ? Object.fromEntries(Object.keys(PAL_INK).map(k => [k, k === 'o' || k === 'k' ? '#a99ad8' : '#d8cdf5'])) : PAL_INK);
+  return g;
 }
 
 export function garden(state, frame, selected, ui) {
   const g = new Grid(GARDEN_W, GARDEN_H);
-  const bands = ['#cfe3ff', '#dbe4ff', '#e8e2ff', '#f4e0fb', '#fde3f1', '#fff0ee'];
+  const bands = ['#b09bff', '#cb9afd', '#ee98ee', '#ff99c9', '#ff9a9c', '#fc9660'];
   for (let y = 0; y < 62; y++) for (let x = 0; x < GARDEN_W; x++) {
     const f = y / 11, i = Math.min(5, Math.floor(f));
     const dither = f - i > 0.6 && (x + y) % 2 === 0;
     g.set(x, y, bands[Math.min(5, i + (dither ? 1 : 0))]);
   }
   const r = rng(5);
-  for (let i = 0; i < 18; i++) { const x = Math.floor(r() * GARDEN_W), y = Math.floor(r() * 34); if ((frame + i * 5) % 20 < 12) sparkle(g, x, y, '#fff6c2', (frame + i * 5) % 20 < 3); }
+  for (let i = 0; i < 18; i++) { const x = Math.floor(r() * GARDEN_W), y = Math.floor(r() * 34); if ((frame + i * 5) % 20 < 14) plus(g, x, y, '#ffdbe4', i % 6 === 0); }
   if (state.decor.rainbow) ['#ffc4d8', '#ffdcb8', '#fff3b0', '#c8f3c0', '#bfe6ff', '#dccbff'].forEach((col, i) => {
     for (let a = 0; a <= 180; a++) { const t = a * Math.PI / 180; g.rect(Math.round(104 - Math.cos(t) * (86 - i * 2)), Math.round(66 - Math.sin(t) * (60 - i * 2)), 1, 2, col); }
   });
   const drift = frame / 6;
-  cloud(g, Math.floor((drift + 10) % 250) - 40, 6, 1);
-  cloud(g, Math.floor((drift * 0.7 + 150) % 250) - 40, 18, 0.7);
+  cloud(g, Math.floor((drift + 10) % 250) - 40, 8, 1);
+  cloud(g, Math.floor((drift * 0.7 + 150) % 250) - 40, 26, 0.8);
 
   // far hills
   for (let x = 0; x < GARDEN_W; x++) {
@@ -398,7 +433,7 @@ export function garden(state, frame, selected, ui) {
   g.rect(0, 66, GARDEN_W, 2, '#f1e8ff'); g.rect(0, 73, GARDEN_W, 1, '#98d6a0');
 
   // stepping stones up to the cottage, mushrooms and a little sign
-  [[99, 76], [94, 83], [73, 98], [70, 108], [130, 122], [138, 134]].forEach(([x, y]) => { g.oval(x, y + 1, 5, 2, '#9fd59f'); g.oval(x, y, 5, 2, '#f4ecdf'); });
+  [[99, 76], [94, 83], [73, 98], [70, 108], [130, 122], [138, 134]].forEach(([x, y]) => { g.oval(x, y, 5, 2, '#f4ecdf'); });
   [[13, 84], [198, 92], [202, 100]].forEach(([x, y]) => g.art(x, y, ['..ooo..', '.opwpo.', 'opppwpo', 'ooooooo', '..occo.', '..ooo..'], { o: '#a86a9a', p: '#ff9fc6', w: '#ffffff', c: '#fff6ee' }));
   g.art(4, 126, ['ooooooooooooo', 'obbbbbbbbbbbo', 'obbhbbbbbhbbo', 'obhhhbbbhhhbo', 'obbhbbbbbhbbo', 'obbbbbbbbbbbo', 'ooooooooooooo', '.....obo.....', '.....obo.....', '.....obo.....'], { o: '#8f6a86', b: '#e8c3a8', h: '#ff8fbf' });
 
@@ -414,7 +449,6 @@ export function garden(state, frame, selected, ui) {
       g.oval(x, y - 3, 21, 8, frame % 8 < 4 ? '#fff6b8' : '#ffffff'); g.oval(x, y - 3, 18, 6, '#d6f7c8');
     }
     if (!plot.open) {
-      g.oval(x, y - 4, 13, 4, '#aedfa8');
       g.art(x - 6, y - 19, ['...oooooo...', '..o......o..', '..o......o..', '.oooooooooo.', '.oyyyyyyyyo.', '.oyyyooyyyo.', '.oyyyooyyyo.', '.oyyyyoyyyo.', '.oyyyyyyyyo.', '.oooooooooo.'], { o: '#a58bd6', y: '#ffe9a8' });
       return;
     }
@@ -423,7 +457,6 @@ export function garden(state, frame, selected, ui) {
       g.rect(x - 1, y - 9, 3, 7, '#fffaf5'); g.rect(x - 3, y - 7, 7, 3, '#fffaf5');
       return;
     }
-    g.oval(x, y - 3, 15, 4, '#a6dca2');
     g.stamp(tree(plot.tree.species, ui.stage(plot.tree), ui.fruit(plot.tree) > 0, frame + i * 3), x - 24, y - 55);
     if (ui.fruit(plot.tree) > 0) {
       const by = y - 60 + (frame % 6 < 3 ? 0 : 1);

@@ -1,14 +1,17 @@
 import * as R from './rules.js';
 import * as A from './art.js';
+import { play, arrive, soundOn, setSound } from './sound.js';
+import { build, say } from './motion.js';
 
-const KEY = 'sip-and-sprout';
+const KEY = 'quach';
+const OLD_KEY = 'sip-and-sprout';
 const $ = id => document.getElementById(id);
 const icon = (name, size = 14) => `<px-icon name="${name}" size="${size}"></px-icon>`;
 const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 function load() {
-  try { return R.restore(JSON.parse(localStorage.getItem(KEY))); } catch { return R.newState(); }
+  try { return R.restore(JSON.parse(localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY))); } catch { return R.newState(); }
 }
 let S = load();
 let selected = 1;
@@ -23,27 +26,13 @@ function save() {
 // Another tab changed the garden: take its copy.
 addEventListener('storage', e => { if (e.key === KEY) { S = load(); renderAll(); } });
 
-/* ── sound ── */
-let audio;
-function chirp(notes, gap = 0.09) {
-  if (!S.settings.sound) return;
-  audio ||= new (window.AudioContext || window.webkitAudioContext)();
-  audio.resume();
-  notes.forEach((hz, i) => {
-    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * gap;
-    o.type = 'triangle'; o.frequency.value = hz;
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.25);
-  });
-}
-const SOUND = { tap: [660], start: [523, 659, 784], done: [523, 659, 784, 1047, 784, 1047], water: [880, 740, 988, 830, 1175], coin: [988, 1319], no: [220, 196] };
-
 /* ── feedback ── */
 function toast(text, ico = 'sparkles') {
   const el = document.createElement('div');
   el.className = 'toast';
   el.innerHTML = `${icon(ico)}<span>${esc(text)}</span>`;
   $('toasts').append(el);
+  build([el]);
   setTimeout(() => el.remove(), 3600);
 }
 
@@ -68,7 +57,9 @@ function fall() {
 }
 
 function badges() {
-  R.checkBadges(S).forEach(b => toast(`Badge: ${b.name}`, 'medal'));
+  const fresh = R.checkBadges(S);
+  fresh.forEach(b => toast(`Badge: ${b.name}`, 'medal'));
+  if (fresh.length) setTimeout(() => play('achievement'), 700);
 }
 
 /* ── timer ── */
@@ -82,10 +73,10 @@ function setMode(mode) {
 }
 function startPause() {
   if (running()) {
-    S.timer.left = left(); S.timer.endAt = null; chirp(SOUND.tap);
+    S.timer.left = left(); S.timer.endAt = null; play('toggle');
   } else {
     S.timer.minutes ||= S.settings[S.timer.mode];
-    S.timer.endAt = Date.now() + left(); S.timer.left = null; chirp(SOUND.start);
+    S.timer.endAt = Date.now() + left(); S.timer.left = null; play('accept');
     if (self.Notification?.permission === 'default') Notification.requestPermission();
   }
   save(); renderTimer();
@@ -100,12 +91,12 @@ function finish() {
     S.timer = { mode: next, endAt: null, left: null, minutes: null };
     if (S.settings.autoBreak) { S.timer.minutes = S.settings[next]; S.timer.endAt = Date.now() + S.settings[next] * 60000; }
     happyUntil = Date.now() + 12000;
-    chirp(SOUND.done); burst();
+    play('complete'); burst();
     celebrate(minutes, got);
     notify('Focus done', `+${got.water} water for your trees`);
   } else {
     S.timer = { mode: 'focus', endAt: null, left: null, minutes: null };
-    chirp(SOUND.start); toast('Break is over. Ready when you are', 'timer'); notify('Break over', 'Time to focus');
+    play('notify'); toast('Break is over. Ready when you are', 'timer'); notify('Break over', 'Time to focus');
   }
   save(); renderAll();
 }
@@ -117,7 +108,7 @@ function renderTimer() {
   const ms = left(), secs = Math.ceil(ms / 1000);
   const text = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
   if ($('clockText').textContent !== text || !$('digits').dataset.done) { A.digits(text).paint($('digits')); $('digits').dataset.done = 1; $('clockText').textContent = text; }
-  document.title = running() ? `${text} · ${S.timer.mode === 'focus' ? 'Focus' : 'Break'}` : 'Sip & Sprout — study garden';
+  document.title = running() ? `${text} · ${S.timer.mode === 'focus' ? 'Focus' : 'Break'}` : 'Quach';
   const started = running() || S.timer.left != null;
   const state = running() ? 'pause' : started ? 'resume' : 'start';
   if ($('startBtn').dataset.state !== state) {
@@ -127,12 +118,13 @@ function renderTimer() {
   document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-selected', b.dataset.mode === S.timer.mode));
   const done = S.round % 4 || (S.timer.mode === 'long' ? 4 : 0);
   $('rounds').innerHTML = [0, 1, 2, 3].map(i => icon(i < done ? 'heart-filled' : 'heart')).join('');
-  const say = S.timer.mode !== 'focus'
+  const line = S.timer.mode !== 'focus'
     ? (running() ? 'Stretch, sip some water, look far away ♡' : 'A little break is waiting')
     : running() ? 'Mochi is studying with you… the bottle is filling!'
     : started ? 'Paused. Mochi is keeping your page.'
     : `Finish it to earn ${S.settings.focus} water`;
-  if ($('say').textContent !== say) $('say').textContent = say;
+  say($('say'), line);
+  drawSquares();
   drawBottle();
 }
 
@@ -144,6 +136,27 @@ function drawBottle() {
   const mood = Date.now() < happyUntil ? 'happy' : running() ? 'calm' : 'awake';
   A.bottle(Math.min(1, Math.max(0, lvl)), calm.matches ? 0 : frame, mood, onBreak).paint($('bottle'));
 }
+
+// Benchroom's squares: they fill as the time goes, and now and then one blinks.
+function drawSquares() {
+  const box = $('squares');
+  if (!box.children.length) box.innerHTML = '<i></i>'.repeat(40);
+  const on = Math.floor((1 - left() / total()) * 40);
+  [...box.children].forEach((sq, i) => {
+    sq.className = i < on ? 'on' : i === on && running() && frame % 8 < 4 ? 'next' : '';
+  });
+  if (running() && frame % 5 === 0) box.children[Math.floor(Math.random() * on)]?.classList.add('blink');
+}
+
+function renderPals() {
+  const lv = R.level(S.totalMinutes).n;
+  $('pals').innerHTML = A.PALS.map(p => `<figure class="pal ${p.id} ${lv < p.level ? 'locked' : ''}"><canvas data-pal="${p.id}"></canvas><figcaption>${lv < p.level ? 'Lv ' + p.level : p.name}</figcaption></figure>`).join('');
+  $('pals').querySelectorAll('canvas').forEach(c => A.pal(c.dataset.pal, c.closest('.locked')).paint(c));
+}
+function drawSky() {
+  A.sky($('sky'), Math.ceil(innerWidth / 6), Math.ceil(innerHeight / 6), calm.matches ? 0 : Math.floor(frame / 3));
+}
+addEventListener('resize', drawSky);
 
 function renderChoices() {
   $('lengths').innerHTML = [15, 25, 45, 60].map(m => `<button data-len="${m}" aria-pressed="${S.settings.focus === m}">${m} min</button>`).join('');
@@ -211,14 +224,14 @@ function act(name) {
     $('can').style.top = `${Math.max(0, y - 58) / A.GARDEN_H * 100}%`;
     $('can').hidden = false;
     pouring = { ticks: 14 };
-    chirp(SOUND.water);
-    if (out.grew) { toast(`It grew into a ${R.STAGES[out.stage].toLowerCase()}!`, 'sprout'); burstAt($('can'), 50); setTimeout(() => chirp(SOUND.done), 500); }
+    play('drop');
+    if (out.grew) { toast(`It grew into a ${R.STAGES[out.stage].toLowerCase()}!`, 'sprout'); burstAt($('can'), 50); setTimeout(() => play('achievement'), 500); }
     badges();
   } else if (name === 'harvest') {
     const coins = R.harvest(S, i);
-    if (coins) { chirp(SOUND.coin); toast(`Harvested +${coins} coins`, 'coins'); burstAt($('inspector'), 45); }
+    if (coins) { play('success'); toast(`Harvested +${coins} coins`, 'coins'); burstAt($('inspector'), 45); }
   } else if (name === 'unlock') {
-    if (R.unlockPlot(S, i)) { chirp(SOUND.done); toast('New patch of meadow!', 'unlock'); }
+    if (R.unlockPlot(S, i)) { play('unlock'); toast('New patch of meadow!', 'unlock'); }
   }
   save(); renderAll();
 }
@@ -238,8 +251,8 @@ function renderStatus() {
   $('streak').textContent = R.streak(S, today);
   $('coins').textContent = S.coins;
   $('water').textContent = S.water;
-  $('soundBtn').innerHTML = icon(S.settings.sound ? 'volume' : 'volume-mute');
-  $('soundBtn').setAttribute('aria-pressed', S.settings.sound);
+  $('soundBtn').innerHTML = icon(soundOn() ? 'volume' : 'volume-mute');
+  $('soundBtn').setAttribute('aria-pressed', soundOn());
   const lv = R.level(S.totalMinutes);
   $('levelName').textContent = `Lv ${lv.n}`;
   $('levelBar').style.width = `${Math.round(lv.into / lv.size * 100)}%`;
@@ -309,6 +322,7 @@ const views = {
   },
 };
 
+let shown = '';
 function renderBook() {
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
   // Keep what is being typed when the page is redrawn.
@@ -316,6 +330,7 @@ function renderBook() {
   const draft = input?.value, typing = input && document.activeElement === input;
   $('tabBody').innerHTML = views[tab]();
   paintSprites($('tabBody'));
+  if (shown !== tab) { shown = tab; build($('tabBody').children); }
   const again = $('tabBody').querySelector('input[name=text]');
   if (again && draft) again.value = draft;
   if (again && typing) again.focus();
@@ -326,6 +341,8 @@ function openSheet(html) {
   $('sheet').innerHTML = html;
   $('modal').hidden = false;
   paintSprites($('sheet'));
+  build([$('sheet')]);
+  build($('sheet').querySelectorAll('.row > *'), 240);
   $('sheet').querySelector('button, input')?.focus();
 }
 const closeSheet = () => { $('modal').hidden = true; };
@@ -333,6 +350,7 @@ const closeSheet = () => { $('modal').hidden = true; };
 function celebrate(minutes, got) {
   openSheet(`<h2 style="justify-content:center">You did it!</h2>
     <canvas data-mochi="happy"></canvas>
+    <div><px-hand state="done" size="48"></px-hand></div>
     <div>${minutes} minutes of focus</div>
     <div class="row"><span class="chip drop">${icon('drop')}+${got.water} water</span><span class="chip coin">${icon('coins')}+${got.coins} coins</span></div>
     <div class="row"><button class="btn blue" data-go-water>${icon('drop', 21)} Water my trees</button><button class="btn ghost" data-close>Later</button></div>`);
@@ -343,7 +361,7 @@ function settings(message = '') {
   openSheet(`<h2 style="justify-content:center">${icon('settings-gear', 21)} Settings</h2>
     <form id="settingsForm" style="display:contents">
       ${f('focus', 'Focus minutes', 1, 180)}${f('short', 'Short break', 1, 60)}${f('long', 'Long break', 1, 90)}${f('goal', 'Daily goal (minutes)', 10, 900)}
-      <label class="field">Start breaks by itself<input type="checkbox" name="autoBreak" ${S.settings.autoBreak ? 'checked' : ''}></label>
+      <div class="field">Start breaks by itself<button type="button" class="switch" role="switch" aria-label="Start breaks by itself" aria-checked="${S.settings.autoBreak}">${icon(S.settings.autoBreak ? 'toggle-on' : 'toggle-off', 35)}</button></div>
       <div class="row"><button class="btn green">Save</button><button type="button" class="btn ghost" data-close>Cancel</button></div>
     </form>
     <small>Your garden is saved only in this browser. Keep a backup if you care about it.</small>
@@ -357,7 +375,7 @@ function settings(message = '') {
 }
 
 function renderAll() {
-  renderStatus(); renderTimer(); renderChoices(); renderPlots(); renderInspector(); renderBook(); drawGarden();
+  renderStatus(); renderTimer(); renderChoices(); renderPals(); renderPlots(); renderInspector(); renderBook(); drawGarden();
 }
 
 /* ── events ── */
@@ -366,38 +384,39 @@ document.addEventListener('click', e => {
   if (!b) { if (e.target === $('modal')) closeSheet(); return; }
   const d = b.dataset;
   if (b.id === 'startBtn') startPause();
-  else if (b.id === 'resetBtn') { setMode(S.timer.mode); chirp(SOUND.tap); }
+  else if (b.id === 'resetBtn') { setMode(S.timer.mode); }
   else if (b.id === 'skipBtn') setMode(S.timer.mode === 'focus' ? 'short' : 'focus');
-  else if (b.id === 'soundBtn') { S.settings.sound = !S.settings.sound; save(); renderStatus(); chirp(SOUND.tap); }
+  else if (b.id === 'soundBtn') { setSound(!soundOn()); renderStatus(); }
+  else if (b.classList.contains('switch')) { const v = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', v); b.innerHTML = icon(v ? 'toggle-on' : 'toggle-off', 35); play('toggle'); }
   else if (b.id === 'settingsBtn') settings();
   else if (d.mode) setMode(d.mode);
   else if (d.len) {
-    if ((running() || S.timer.left != null) && S.timer.mode === 'focus') { toast('Reset the timer to change its length', 'timer'); return; }
+    if ((running() || S.timer.left != null) && S.timer.mode === 'focus') { toast('Reset the timer to change its length', 'timer'); play('warning'); return; }
     S.settings.focus = +d.len; setMode('focus'); renderChoices();
   }
   else if (d.subject) { S.subject = d.subject; save(); renderChoices(); }
   else if (d.subjectAdd !== undefined) openSheet(`<h2 style="justify-content:center">New subject</h2><form id="subjectForm" style="display:contents"><label class="field"><input type="text" name="name" maxlength="20" required aria-label="Subject name"></label><div class="row"><button class="btn green">Add</button><button type="button" class="btn ghost" data-close>Cancel</button></div></form>`);
-  else if (d.plot !== undefined) { selected = +d.plot; chirp(SOUND.tap); renderPlots(); renderInspector(); drawGarden(); }
+  else if (d.plot !== undefined) { selected = +d.plot; play('select'); renderPlots(); renderInspector(); drawGarden(); }
   else if (d.act) act(d.act);
-  else if (d.plant) { if (R.plant(S, selected, d.plant)) { chirp(SOUND.water); toast(`${R.SPECIES[d.plant].name} planted`, 'sprout'); badges(); save(); renderAll(); } }
+  else if (d.plant) { if (R.plant(S, selected, d.plant)) { play('drop'); toast(`${R.SPECIES[d.plant].name} planted`, 'sprout'); badges(); save(); renderAll(); } }
   else if (d.tab) { tab = d.tab; renderBook(); }
   else if (d.tabGo) { tab = d.tabGo; renderBook(); $('tabs').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
   else if (d.tick) {
     const t = S.tasks.find(x => x.id === d.tick);
     t.done = !t.done; t.doneDay = t.done ? R.dayKey() : null;
-    chirp(t.done ? SOUND.coin : SOUND.tap); save(); renderAll();
+    play(t.done ? 'complete' : 'undo'); save(); renderAll();
   }
   else if (d.focusTask) { S.activeTask = S.activeTask === d.focusTask ? null : d.focusTask; save(); renderBook(); }
-  else if (d.del) { S.tasks = S.tasks.filter(x => x.id !== d.del); save(); renderBook(); }
-  else if (d.claim) { const c = R.claimQuest(S, d.claim, R.dayKey()); if (c) { chirp(SOUND.coin); toast(`Quest done +${c} coins`, 'coins'); burstAt(b, 30); save(); renderAll(); } }
-  else if (d.seed) { if (R.buySeed(S, d.seed)) { chirp(SOUND.coin); toast(`${R.SPECIES[d.seed].name} seed is yours`, 'bag'); save(); renderAll(); } }
-  else if (d.decor) { if (R.buyDecor(S, d.decor)) { chirp(SOUND.done); toast(`${R.DECOR[d.decor].name} added to your garden`, 'sparkles'); save(); renderAll(); } }
+  else if (d.del) { S.tasks = S.tasks.filter(x => x.id !== d.del); play('delete'); save(); renderBook(); }
+  else if (d.claim) { const c = R.claimQuest(S, d.claim, R.dayKey()); if (c) { play('success'); toast(`Quest done +${c} coins`, 'coins'); burstAt(b, 30); save(); renderAll(); } }
+  else if (d.seed) { if (R.buySeed(S, d.seed)) { play('add'); toast(`${R.SPECIES[d.seed].name} seed is yours`, 'bag'); save(); renderAll(); } }
+  else if (d.decor) { if (R.buyDecor(S, d.decor)) { play('add'); toast(`${R.DECOR[d.decor].name} added to your garden`, 'sparkles'); save(); renderAll(); } }
   else if (d.close !== undefined) closeSheet();
   else if (d.goWater !== undefined) { closeSheet(); $('garden').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   else if (d.export !== undefined) {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' }));
-    a.download = `sip-and-sprout-${R.dayKey()}.json`;
+    a.download = `quach-${R.dayKey()}.json`;
     a.click(); URL.revokeObjectURL(a.href);
   }
   else if (d.import !== undefined) $('file').click();
@@ -411,7 +430,7 @@ document.addEventListener('change', async e => {
     const raw = JSON.parse(await e.target.files[0].text());
     if (raw?.v !== 1) throw new Error('not a backup');
     S = R.restore(raw); save(); renderAll(); settings('Backup restored.');
-  } catch { settings('That file is not a Sip & Sprout backup.'); }
+  } catch { settings('That file is not a Quach backup.'); }
 });
 
 document.addEventListener('submit', e => {
@@ -422,11 +441,11 @@ document.addEventListener('submit', e => {
     if (!text) return;
     const t = { id: Date.now().toString(36), text, done: false, doneDay: null, pomos: 0 };
     S.tasks.push(t); S.activeTask ||= t.id;
-    e.target.reset(); save(); renderBook(); $('tabBody').querySelector('input[name=text]').focus(); chirp(SOUND.tap);
+    e.target.reset(); save(); renderBook(); $('tabBody').querySelector('input[name=text]').focus(); play('add');
   } else if (e.target.id === 'settingsForm') {
     for (const k of ['focus', 'short', 'long', 'goal']) S.settings[k] = Math.round(+data.get(k));
-    S.settings.autoBreak = data.has('autoBreak');
-    save(); closeSheet(); renderAll(); toast('Saved', 'check');
+    S.settings.autoBreak = e.target.querySelector('.switch').getAttribute('aria-checked') === 'true';
+    save(); closeSheet(); renderAll(); toast('Saved', 'check'); play('success');
   } else if (e.target.id === 'subjectForm') {
     const name = String(data.get('name')).trim();
     if (name && !S.subjects.includes(name)) S.subjects.push(name);
@@ -440,13 +459,8 @@ document.addEventListener('keydown', e => {
   if (e.code === 'Space' && $('modal').hidden && !e.target.closest('button, input, textarea, select')) { e.preventDefault(); startPause(); }
 });
 
-/* ── doodles on the paper ── */
-[
-  ['y = a(x − p)² + q', 1, 90], ['sin 60° = √3/2', 86, 12], ['E = mc²', 4, 74], ['∫ x dx = x²/2 + C', 76, 92], ['a² + b² = c²', 38, 95],
-  ['If + S + were', 88, 52], ['XX ──╳── XY', 3, 93], ['(1) (2) (3)', 92, 76], ['π ≈ 3.14159', 30, 8],
-].forEach(([t, x, y]) => $('paper').insertAdjacentHTML('beforeend', `<span style="left:${x}%;top:${y}%">${t}</span>`));
-[['1\nH', 95, 30, '#ffb7d5'], ['3\nLi', 1, 52, '#9ad9a5'], ['11\nNa', 95, 40, '#8cc8f5'], ['12\nMg', 1, 62, '#8cc8f5']]
-  .forEach(([t, x, y, c]) => $('paper').insertAdjacentHTML('beforeend', `<span class="tile" style="left:${x}%;top:${y}%;color:${c}">${t}</span>`));
+// The first press is the first time the browser lets us be heard.
+addEventListener('pointerdown', arrive, { once: true });
 
 /* ── start ── */
 const fav = document.createElement('link');
@@ -456,6 +470,8 @@ document.head.append(fav);
 badges();
 renderClock();
 renderAll();
+drawSky();
+build(document.querySelectorAll('.status, .panel'));
 if (running() && left() <= 0) finish();
 
 // One slow heartbeat drives the timer and all the pixel animation.
@@ -464,6 +480,6 @@ setInterval(() => {
   if (running() && left() <= 0) finish();
   renderTimer();
   drawGarden();
-  if (frame % 8 === 0) renderClock();
+  if (frame % 8 === 0) { renderClock(); drawSky(); }
   if (frame % 240 === 0) { renderStatus(); renderBook(); }
 }, 140);

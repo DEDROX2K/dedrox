@@ -1,4 +1,4 @@
-# Sip & Sprout
+# Quach
 
 A pixel study tracker with a pomodoro timer. Finish a focus session, get water, grow your trees.
 
@@ -11,6 +11,9 @@ A pixel study tracker with a pomodoro timer. Finish a focus session, get water, 
 | `js/rules.js` | economy, growth, streaks, quests, badges |
 | `js/art.js` | all the pixel art, drawn in code |
 | `js/app.js` | timer, screens, sounds |
-| `assets/` | Pixel Icons and fonts copied from Open-Benchroom |
+| `js/sound.js`, `js/motion.js` | sounds and stepped movement, following Open-Benchroom |
+| `assets/` | Pixel Icons, cursors, fonts and the tonette sound engine (MIT) from Open-Benchroom |
+
+No soft shadows and no offset shadows: edges are solid borders.
 
 One point of water is one focused minute. Only finished focus sessions give water.

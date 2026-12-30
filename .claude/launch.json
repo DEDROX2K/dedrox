@@ -14,12 +14,12 @@
       "port": 4173
     },
     {
-      "name": "study-garden",
+      "name": "quach",
       "runtimeExecutable": "npx",
       "runtimeArgs": [
         "--yes",
         "http-server",
-        "study-garden",
+        "quach",
         "-p",
         "4180",
         "-c-1"
