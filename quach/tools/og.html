@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- The picture shown when a Quach link is shared. Render it again with:
+     msedge --headless --hide-scrollbars --window-size=1200,630 --screenshot=<full path>\assets\og.png <full path>\tools\og.html -->
+<meta charset="utf-8">
+<script src="../assets/pixel-icons/pixel-icon.js"></script>
+<style>
+  @font-face { font-family: Chivo; src: url(../assets/fonts/Chivo-latin.woff2); font-weight: 100 900; }
+  @font-face { font-family: 'Chivo Mono'; src: url(../assets/fonts/ChivoMono-latin.woff2); font-weight: 100 900; }
+  body { margin: 0; width: 1200px; height: 630px; overflow: hidden; position: relative; color: #2f2173; font-family: Chivo;
+    background: linear-gradient(#ad9bff 0 60px, #bd9bff 60px 120px, #d29afd 120px 180px, #ee98ee 180px 240px, #ff98da 240px 300px, #ff9abb 300px 360px, #ff9a9c 360px 420px, #fd9a7e 420px 480px, #fc9660 480px 540px, #fb9140 540px); }
+  .star { position: absolute; background: #fff; }
+  .card { position: absolute; box-sizing: border-box; background: #fff8fb; border: 6px solid #2f2173; border-radius: 8px; }
+  .title { left: 48px; top: 48px; width: 536px; height: 534px; padding: 48px;
+    background: linear-gradient(#e4daff 4px, transparent 4px) 0 0 / 48px 48px, linear-gradient(90deg, #e4daff 4px, transparent 4px) 0 0 / 48px 48px, #fff8fb; }
+  .title img { width: 160px; height: 160px; image-rendering: pixelated; display: block; }
+  h1 { margin: 24px 0 8px; font-size: 128px; line-height: 1; font-weight: 800; }
+  p { margin: 0; font-size: 40px; line-height: 48px; font-weight: 700; }
+  small { display: block; margin-top: 24px; font: 500 22px 'Chivo Mono'; color: #5f4fa8; }
+  .forest { left: 616px; top: 48px; width: 536px; height: 534px; overflow: hidden; background: #fbfdff; }
+  .cell { position: absolute; width: 40px; height: 40px; display: grid; place-items: center; }
+  .dot { width: 6px; height: 6px; background: #d6d4e4; }
+  .reach { box-sizing: border-box; width: 36px; height: 36px; border: 3px solid #d9d5ea; }
+</style>
+<div class="card title">
+  <img src="../assets/favicon.svg" alt="">
+  <h1>Quach</h1>
+  <p>Focus, and your<br>forest grows</p>
+  <small>pomodoro study tracker</small>
+</div>
+<div class="card forest" id="forest"></div>
+<script>
+  for (const [x, y, s] of [[20, 20, 8], [596, 90, 10], [1170, 24, 8], [600, 330, 6], [1176, 470, 10], [300, 600, 6], [880, 14, 6]])
+    document.body.insertAdjacentHTML('afterbegin', `<i class="star" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px"></i>`);
+  // 13 x 13 cells, drawn by hand: T tree, P pine, r rock, w water, f flower, and the animals
+  const map = [
+    'TTTT..r..PPPP',
+    'TTTTT...PPPPP',
+    'TTT.b....PPPP',
+    'TT...w....PPr',
+    'r..w...===...',
+    '...d..==@==.R',
+    '.f.....===w..',
+    '....R...=....',
+    'PP..r....f.TT',
+    'PPP....b..TTT',
+    'PPPP.ww..TTTT',
+    'PPPPP...TTTTT',
+    'PPPPPr.TTTTTT',
+  ];
+  const icons = { T: ['tree', '#3c9655'], P: ['pine', '#2e7d5b'], w: ['waves', '#3f8fd8'], f: ['flower', '#e8649f'],
+    R: ['rabbit', '#d9702f'], b: ['butterfly', '#c04fc0'], d: ['duck', '#d79a12'], '@': ['paw', '#e0245e'] };
+  const forest = document.getElementById('forest');
+  map.forEach((row, y) => [...row].forEach((c, x) => {
+    const inner = c === 'r' ? '<svg width="32" height="24" viewBox="0 0 16 12" shape-rendering="crispEdges" fill="#343247"><path d="M4 0h8v4h2v4h2v4H0V8h2V4h2z"/></svg>' : icons[c] ? `<px-icon name="${icons[c][0]}" size="28" style="color:${icons[c][1]}"></px-icon>` : c === '=' ? '<i class="reach"></i>' : '<i class="dot"></i>';
+    forest.insertAdjacentHTML('beforeend', `<div class="cell" style="left:${x * 40 + 2}px;top:${y * 40 + 1}px">${inner}</div>`);
+  }));
+</script>
