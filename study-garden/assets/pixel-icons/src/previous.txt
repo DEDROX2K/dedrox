@@ -1,0 +1,407 @@
+// The 5x5 versions that were redrawn on a bigger grid. The preview shows them as "before".
+
+hand | hands | pan move grab
+#.#.#
+#.#.#
+#####
+.####
+.###.
+
+hand-raised | hands | stop wait palm
+..##.
+..###
+#.###
+#####
+.###.
+
+point-up | hands | finger index one
+.#...
+.#...
+.####
+#####
+.###.
+
+point-right | hands | finger index next
+.#...
+#####
+###..
+###..
+.##..
+
+peace | hands | victory two
+.#.#.
+.#.#.
+.###.
+####.
+.###.
+
+fingers-crossed | hands | luck hope
+.#.#.
+..#..
+.####
+#####
+.###.
+
+rock-on | hands | horns metal
+#...#
+#...#
+#####
+#####
+.###.
+
+ok-hand | hands | okay perfect
+..#.#
+..#.#
+#####
+#.##.
+###..
+
+fist | hands | power hold
+.####
+#####
+#####
+.###.
+.###.
+
+hand-grab | hands | drag grabbing closed
+.....
+#.#.#
+#####
+#####
+.###.
+
+pinch | hands | zoom small
+.###.
+##.#.
+##...
+##.#.
+.###.
+
+hand-receive | hands | give offer hold
+..#..
+.....
+....#
+#####
+###..
+
+pray | hands | thanks please folded
+.#.#.
+.#.#.
+##.##
+##.##
+#...#
+
+tap | hands | click touch press
+#.#.#
+..#..
+..##.
+.###.
+.##..
+
+thumbs-up | hands | like approve
+..#..
+..#..
+#.###
+#.###
+#.##.
+
+point-left | hands | finger index back
+...#.
+#####
+..###
+..###
+..##.
+
+point-down | hands | finger index below
+.####
+#####
+.#...
+.#...
+.#...
+
+point-up-left | hands | finger diagonal
+#....
+.#.#.
+..###
+.####
+..##.
+
+point-up-right | hands | finger diagonal
+....#
+.#.#.
+###..
+####.
+.##..
+
+point-down-left | hands | finger diagonal
+..##.
+.####
+..###
+.#.#.
+#....
+
+point-down-right | hands | finger diagonal
+.##..
+####.
+###..
+.#.#.
+....#
+
+thumbs-down | hands | dislike reject
+.##.#
+###.#
+###.#
+..#..
+..#..
+
+star | interface | favourite rating
+..#..
+#####
+.###.
+##.##
+#...#
+
+eye | interface | view show visible
+.....
+.###.
+#.#.#
+.###.
+.....
+
+clock | time-and-place | time history
+.###.
+#.#.#
+#.###
+#...#
+.###.
+
+at | documents | mention email
+.###.
+#.#.#
+#.###
+#....
+.###.
+
+refresh | ai | regenerate retry reload
+.##.#
+#..##
+#.###
+#....
+.###.
+
+bulb | devices | idea light
+.###.
+#####
+.###.
+.....
+.###.
+
+bot | development | robot assistant ai
+..#..
+#####
+#.#.#
+#####
+.#.#.
+
+truck | time-and-place | delivery shipping vehicle
+###..
+####.
+#####
+#####
+.#.#.
+
+car | time-and-place | drive vehicle
+.....
+.##..
+#####
+#####
+.#.#.
+
+rocket | time-and-place | launch startup
+..#..
+.###.
+.#.#.
+#####
+#.#.#
+
+trophy | objects | award win
+#####
+#.#.#
+.###.
+..#..
+.###.
+
+save | files | floppy disk
+##.#.
+##.##
+#####
+#...#
+#...#
+
+contrast | interface | theme dark light
+.###.
+###.#
+###.#
+###.#
+.###.
+
+gift | finance | present reward
+.#.#.
+#####
+#.#.#
+#.#.#
+#####
+
+mic | media | record voice
+..#..
+#.#.#
+#...#
+.###.
+..#..
+
+candle | objects | light fire
+..#..
+.....
+.###.
+.###.
+.###.
+
+apple | nature | fruit food
+..##.
+..#..
+##.##
+#####
+.###.
+
+cat | nature | pet animal
+#...#
+#####
+#.#.#
+#####
+.###.
+
+duck | nature | bird animal
+.##..
+##...
+.#..#
+.####
+.###.
+
+wallet | finance | money payment
+####.
+#....
+#####
+###.#
+#####
+
+card | finance | credit payment
+q###e
+.....
+#####
+##..#
+z###c
+
+camera | media | photo picture
+.....
+.###.
+#####
+##.##
+z###c
+
+skull | objects | danger death
+q###e
+#.#.#
+#####
+.###.
+.#.#.
+
+ghost | objects | spooky game
+.###.
+#.#.#
+#####
+#####
+#.#.#
+
+mushroom | nature | fungus forest
+q###e
+#####
+.....
+.###.
+.###.
+
+coffee | objects | cup drink break
+.#.#.
+.....
+#####
+###.#
+z###c
+
+battery | devices | charge energy
+.....
+####.
+#..##
+####.
+.....
+
+alarm | calendar | reminder clock
+#...#
+.###.
+#.#.#
+#..##
+.###.
+
+fire | nature | flame hot
+..#..
+.##.#
+#####
+##.##
+.###.
+
+lock | interface | secure private password
+.###.
+.#.#.
+#####
+##.##
+z###c
+
+unlock | interface | open access
+.###.
+.#...
+#####
+##.##
+z###c
+
+bus | time-and-place | transit vehicle
+#####
+#.#.#
+#####
+#####
+.#.#.
+
+mail | communication | email envelope
+#...#
+##.##
+#.#.#
+#...#
+#####
+
+trash | interface | delete bin remove
+..#..
+#####
+.#.#.
+.#.#.
+.###.
+
+bell | interface | notification alert
+..#..
+.###.
+.###.
+#####
+..#..
+
+fish | nature | sea animal
+.....
+.##.#
+#.###
+.##.#
+.....

@@ -1,0 +1,142 @@
+// The 20 icons from the reference artwork, read cell by cell. Do not edit: they define the style.
+// . empty   # square   q e z c = rounded top-left, top-right, bottom-left, bottom-right
+
+burst | originals | sun brightness flash
+#.#.#
+.###.
+#####
+.###.
+#.#.#
+
+menu | originals | hamburger list
+#####
+.....
+#####
+.....
+#####
+
+stop | originals | square media
+#####
+#####
+#####
+#####
+#####
+
+separator | originals | divider section break
+#####
+.....
+#.#.#
+.....
+#####
+
+circle | originals | ring radio
+.###.
+#...#
+#...#
+#...#
+.###.
+
+note | originals | comment sticky annotation
+#####
+#...#
+#...#
+#.###
+z#...
+
+target | originals | record radio button
+q###e
+#...#
+#.#.#
+#...#
+z###c
+
+connect | originals | link sparkle
+#..#.
+..###
+.#.#.
+###..
+.#..#
+
+sprout | originals | plant grow
+...#.
+.#.#.
+..#..
+..#..
+#####
+
+plus | originals | add new sparkle
+..#..
+..#..
+##.##
+..#..
+..#..
+
+grid | originals | apps dots
+#.#.#
+.....
+#.#.#
+.....
+#.#.#
+
+focus | originals | scan capture
+#...#
+.q#e.
+.#.#.
+.z#c.
+#...#
+
+eject | originals | upload
+..#..
+.#.#.
+#...#
+.....
+#####
+
+minus | originals | remove subtract
+.....
+.....
+#####
+.....
+.....
+
+columns | originals | carousel map
+e.#.q
+#.#.#
+#.#.#
+#.#.#
+c.#.z
+
+download | originals | save
+#...#
+.#.#.
+..#..
+.....
+#####
+
+drop | originals | water liquid
+..#..
+.#.#.
+#...#
+#...#
+.###.
+
+desktop | originals | monitor screen computer
+q###e
+#...#
+z###c
+..#..
+#####
+
+plug | originals | power electric
+.#.#.
+#####
+#...#
+z###c
+..#..
+
+plus-minus | originals | exposure tolerance
+..#..
+.###.
+..#..
+.....
+.###.

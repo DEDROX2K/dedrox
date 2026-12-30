@@ -1,0 +1,6251 @@
+// New icons in the style of originals.txt.
+// name | category | search words, then a 7x7 grid. Blank line between icons.
+// . empty   # square   q e z c = rounded top-left, top-right, bottom-left, bottom-right
+
+arrow-up | arrows | north
+...o...
+..o#o..
+.o.#.o.
+o..#..o
+...#...
+...#...
+...#...
+
+arrow-down | arrows | south
+...#...
+...#...
+...#...
+o..#..o
+.o.#.o.
+..o#o..
+...o...
+
+arrow-left | arrows | back west
+...o...
+..o....
+.o.....
+o######
+.o.....
+..o....
+...o...
+
+arrow-right | arrows | next forward east
+...o...
+....o..
+.....o.
+######o
+.....o.
+....o..
+...o...
+
+arrow-up-right | arrows | open northeast
+...####
+.....o#
+....o.#
+...o..#
+..o....
+.o.....
+o......
+
+arrow-down-right | arrows | southeast
+o......
+.o.....
+..o....
+...o..#
+....o.#
+.....o#
+...####
+
+arrow-up-left | arrows | northwest
+####...
+#o.....
+#.o....
+#..o...
+....o..
+.....o.
+......o
+
+arrow-down-left | arrows | southwest
+......o
+.....o.
+....o..
+#..o...
+#.o....
+#o.....
+####...
+
+chevron-up | arrows | collapse
+.......
+.......
+...o...
+..o.o..
+.o...o.
+o.....o
+.......
+
+chevron-down | arrows | expand dropdown
+.......
+o.....o
+.o...o.
+..o.o..
+...o...
+.......
+.......
+
+chevron-left | arrows | back previous
+.....o.
+....o..
+...o...
+..o....
+...o...
+....o..
+.....o.
+
+chevron-right | arrows | next
+.o.....
+..o....
+...o...
+....o..
+...o...
+..o....
+.o.....
+
+chevrons-up | arrows | top
+...o...
+..o.o..
+.o...o.
+.......
+...o...
+..o.o..
+.o...o.
+
+chevrons-down | arrows | bottom
+.o...o.
+..o.o..
+...o...
+.......
+.o...o.
+..o.o..
+...o...
+
+chevrons-left | arrows | first
+.......
+..o...o
+.o...o.
+o...o..
+.o...o.
+..o...o
+.......
+
+chevrons-right | arrows | last
+.......
+o...o..
+.o...o.
+..o...o
+.o...o.
+o...o..
+.......
+
+sort | arrows | order stepper
+.o...#.
+o#o..#.
+.#...#.
+.#...#.
+.#...#.
+.#..o#o
+.#...o.
+
+swap | arrows | exchange transfer
+.o.....
+o######
+.o.....
+.......
+.....o.
+######o
+.....o.
+
+undo | arrows | back revert
+..o....
+.o.....
+o#####e
+.o....#
+..o...#
+......#
+..####c
+
+redo | arrows | repeat forward
+....o..
+.....o.
+q#####o
+#....o.
+#...o..
+#......
+z####..
+
+enter | arrows | return submit
+......#
+..o...#
+.o....#
+o######
+.o.....
+..o....
+.......
+
+upload | arrows | share send
+...o...
+..o#o..
+.o.#.o.
+...#...
+...#...
+.......
+#######
+
+external-link | arrows | open new tab
+##.####
+#....o#
+#...o.#
+#..o...
+#.....#
+#.....#
+#######
+
+log-in | arrows | sign in enter
+....###
+..o...#
+...o..#
+####o.#
+...o..#
+..o...#
+....###
+
+log-out | arrows | sign out exit
+###....
+#...o..
+#....o.
+#.####o
+#....o.
+#...o..
+###....
+
+maximize | arrows | fullscreen expand
+###.###
+#.....#
+#.....#
+.......
+#.....#
+#.....#
+###.###
+
+minimize | arrows | shrink collapse
+..#.#..
+..#.#..
+###.###
+.......
+###.###
+..#.#..
+..#.#..
+
+close | interface | x cancel dismiss
+o.....o
+.o...o.
+..o.o..
+...o...
+..o.o..
+.o...o.
+o.....o
+
+check | interface | done tick success
+.......
+......o
+.....o.
+o...o..
+.o.o...
+..o....
+.......
+
+search | interface | find magnifier
+q###e..
+#...#..
+#...#..
+#...#..
+z####..
+.....o.
+......o
+
+home | interface | house start
+...o...
+..o.o..
+.o...o.
+#.....#
+#..#..#
+#..#..#
+#######
+
+sliders | interface | settings controls adjust
+...###.
+####.##
+...###.
+.......
+.###...
+##.####
+.###...
+
+filter | interface | refine
+#######
+.......
+.#####.
+.......
+..###..
+.......
+...#...
+
+funnel | interface | filter sales
+#######
+##...##
+.##.##.
+..#.#..
+..#.#..
+..#.#..
+..##...
+
+more-horizontal | interface | dots overflow
+.......
+.......
+.......
+#..#..#
+.......
+.......
+.......
+
+more-vertical | interface | dots kebab
+...#...
+.......
+.......
+...#...
+.......
+.......
+...#...
+
+list | interface | bullets items
+.......
+#.#####
+.......
+#.#####
+.......
+#.#####
+.......
+
+grid-2x2 | interface | tiles gallery layout-grid
+###.###
+#.#.#.#
+###.###
+.......
+###.###
+#.#.#.#
+###.###
+
+dashboard | interface | layout widgets
+###.###
+#.#.#.#
+#.#.###
+#.#....
+#.#.###
+#.#.#.#
+###.###
+
+sidebar | interface | panel layout
+q#####e
+#.#...#
+#.#...#
+#.#...#
+#.#...#
+#.#...#
+z#####c
+
+window | interface | browser app
+q#####e
+#.....#
+#######
+#.....#
+#.....#
+#.....#
+z#####c
+
+panel-bottom | interface | drawer layout
+q#####e
+#.....#
+#.....#
+#.....#
+#######
+#.....#
+z#####c
+
+eye | interface | view show visible
+.......
+..###..
+.o...o.
+#..#..#
+.o...o.
+..###..
+.......
+
+eye-closed | interface | hide hidden
+.......
+.......
+#.....#
+##...##
+.#####.
+.#.#.#.
+.......
+
+lock | interface | secure private password
+..###..
+.#...#.
+.#...#.
+#######
+#.....#
+#..#..#
+#######
+
+unlock | interface | open access
+..###..
+.#...#.
+.#.....
+#######
+#.....#
+#..#..#
+#######
+
+key | interface | password access
+.......
+q##e...
+#..####
+#..#.##
+z##c...
+.......
+.......
+
+bell | interface | notification alert
+...#...
+..###..
+.#...#.
+.#...#.
+.#...#.
+#######
+...#...
+
+bookmark | interface | save favourite
+.#####.
+.#...#.
+.#...#.
+.#...#.
+.#.o.#.
+.#o.o#.
+.#...#.
+
+heart | interface | like love
+.##.##.
+#..#..#
+#.....#
+#.....#
+.#...#.
+..#.#..
+...#...
+
+heart-filled | interface | like love
+.##.##.
+#######
+#######
+.#####.
+..###..
+...#...
+.......
+
+star | interface | favourite rating
+...#...
+..#.#..
+##...##
+#.....#
+.#...#.
+.#.#.#.
+.##.##.
+
+diamond | interface | shape keyframe
+...o...
+..o.o..
+.o...o.
+o.....o
+.o...o.
+..o.o..
+...o...
+
+flag | interface | report goal
+#######
+#.....#
+#.....#
+#######
+#......
+#......
+#......
+
+info | interface | about details
+...#...
+.......
+..##...
+...#...
+...#...
+...#...
+..###..
+
+alert | interface | warning important
+...#...
+...#...
+...#...
+...#...
+...#...
+.......
+...#...
+
+help | interface | question support
+.q###e.
+.#...#.
+.....#.
+...q#c.
+...#...
+.......
+...#...
+
+link | interface | url chain insert-link
+.......
+.......
+q##.##e
+#.###.#
+z##.##c
+.......
+.......
+
+trash | interface | delete bin remove
+..###..
+#######
+.#...#.
+.#.#.#.
+.#.#.#.
+.#...#.
+.#####.
+
+copy | files and storage | duplicate clone
+..#####
+..#...#
+#.#...#
+#.#...#
+#.#####
+#......
+#####..
+
+edit | files and storage | pencil write
+....##.
+...o..o
+..o..o.
+.o..o..
+#..o...
+#.o....
+##..###
+
+folder | files and storage | directory
+q##....
+#..###e
+#.....#
+#.....#
+#.....#
+#.....#
+z#####c
+
+file | files and storage | document page
+#####..
+#....o.
+#.....#
+#.....#
+#.....#
+#.....#
+#######
+
+archive | files and storage | box storage
+#######
+#.....#
+#######
+.#...#.
+.#.#.#.
+.#...#.
+.#####.
+
+save | files and storage | floppy disk
+######.
+#.#.###
+#.###.#
+#.....#
+#.###.#
+#.#.#.#
+#######
+
+bowl | objects | food cook kitchen
+..#.#..
+.......
+#######
+#.....#
+#.....#
+##...##
+.#####.
+
+server | files and storage | hosting rack
+q#####e
+#.#...#
+z#####c
+.......
+q#####e
+#.#...#
+z#####c
+
+text | text | type font
+#######
+#..#..#
+...#...
+...#...
+...#...
+...#...
+..###..
+
+bold | text | strong format
+#####e.
+##..##.
+##..##.
+#####..
+##..##.
+##..##.
+#####c.
+
+italic | text | emphasis format
+...####
+.....o.
+....o..
+...o...
+..o....
+.o.....
+####...
+
+underline | text | format
+.#...#.
+.#...#.
+.#...#.
+.#...#.
+.z###c.
+.......
+#######
+
+align-left | text | paragraph
+#######
+.......
+####...
+.......
+#######
+.......
+####...
+
+align-center | text | paragraph
+#######
+.......
+..###..
+.......
+#######
+.......
+..###..
+
+align-right | text | paragraph
+#######
+.......
+...####
+.......
+#######
+.......
+...####
+
+quote | text | citation
+.......
+###.###
+###.###
+###.###
+.#...#.
+.......
+.......
+
+hash | text | channel number
+..#.#..
+..#.#..
+#######
+..#.#..
+#######
+..#.#..
+..#.#..
+
+crop | text | trim image
+.#.....
+######.
+.#...#.
+.#...#.
+.#...#.
+.######
+.....#.
+
+mail | team and sharing | email envelope
+#######
+#o...o#
+#.o.o.#
+#..o..#
+#.....#
+#.....#
+#######
+
+message | team and sharing | chat comment
+q#####e
+#.....#
+#.....#
+#.....#
+z#####c
+.##....
+.#.....
+
+send | team and sharing | submit deliver
+##.....
+####...
+######.
+...####
+######.
+####...
+##.....
+
+phone | team and sharing | call telephone
+.##....
+###....
+##.....
+##.....
+###.##.
+.######
+..####.
+
+user | team and sharing | person account profile
+..q#e..
+..#.#..
+..z#c..
+.......
+q#####e
+#.....#
+#.....#
+
+smile | team and sharing | happy emoji
+.#...#.
+.#...#.
+.......
+.......
+#.....#
+##...##
+.#####.
+
+frown | team and sharing | sad emoji
+.#...#.
+.#...#.
+.......
+.......
+.#####.
+##...##
+#.....#
+
+rss | team and sharing | feed broadcast
+####...
+....o..
+.....o.
+###...#
+...o..#
+##..#.#
+##..#.#
+
+play | media and editing | start video
+.#.....
+.##....
+.###...
+.####..
+.###...
+.##....
+.#.....
+
+pause | media and editing | hold
+.##.##.
+.##.##.
+.##.##.
+.##.##.
+.##.##.
+.##.##.
+.##.##.
+
+skip-forward | media and editing | next track
+#.....#
+##....#
+###...#
+####..#
+###...#
+##....#
+#.....#
+
+skip-back | media and editing | previous track
+#.....#
+#....##
+#...###
+#..####
+#...###
+#....##
+#.....#
+
+fast-forward | media and editing | speed
+.......
+#...#..
+##..##.
+###.###
+##..##.
+#...#..
+.......
+
+rewind | media and editing | back
+.......
+..#...#
+.##..##
+###.###
+.##..##
+..#...#
+.......
+
+volume | media and editing | sound speaker
+..#....
+.##...#
+#.#.#.#
+#.#.#.#
+#.#.#.#
+.##...#
+..#....
+
+music | media and editing | note song
+..#####
+..#####
+..#...#
+..#...#
+..#...#
+###.###
+###.###
+
+mic | media and editing | record voice
+..q#e..
+..#.#..
+#.#.#.#
+#.z#c.#
+#.....#
+z#####c
+...#...
+
+headphones | media and editing | audio listen
+q#####e
+#.....#
+#.....#
+#.....#
+##...##
+##...##
+##...##
+
+camera | media and editing | photo picture
+..###..
+#######
+##...##
+##.#.##
+##...##
+#######
+.......
+
+video | media and editing | record movie
+.......
+####..#
+#..#.##
+#..####
+#..#.##
+####..#
+.......
+
+tv | media and editing | television screen
+.o...o.
+..o.o..
+#######
+#.....#
+#.....#
+#.....#
+#######
+
+mobile | devices | phone smartphone
+.q###e.
+.#...#.
+.#...#.
+.#...#.
+.#####.
+.##.##.
+.z###c.
+
+laptop | devices | computer
+.#####.
+.#...#.
+.#...#.
+.#...#.
+.#####.
+.......
+#######
+
+watch | devices | wearable time
+..###..
+.q###e.
+.#...#.
+.#.#.#.
+.#...#.
+.z###c.
+..###..
+
+battery | devices | charge energy
+.......
+######.
+###..#.
+###..##
+###..#.
+######.
+.......
+
+power | devices | on off shutdown
+...#...
+##.#.##
+#..#..#
+#..#..#
+#.....#
+##...##
+.#####.
+
+bolt | devices | lightning energy fast
+...##..
+..##...
+.##....
+.#####.
+...##..
+..##...
+..#....
+
+bluetooth | devices | wireless
+...#...
+.o.#o..
+..o#.o.
+...#o..
+..o#.o.
+.o.#o..
+...#...
+
+signal | devices | network strength
+......#
+......#
+....#.#
+....#.#
+..#.#.#
+..#.#.#
+#.#.#.#
+
+chip | devices | cpu processor
+.#.#.#.
+#######
+.#...#.
+##.#.##
+.#...#.
+#######
+.#.#.#.
+
+bulb | devices | idea light
+..###..
+.#...#.
+.#...#.
+..#.#..
+..###..
+.......
+..###..
+
+lamp | devices | light home
+..###..
+.#####.
+#######
+...#...
+...#...
+...#...
+.#####.
+
+code | development | brackets developer
+.......
+..o.o..
+.o...o.
+o.....o
+.o...o.
+..o.o..
+.......
+
+terminal | development | console prompt shell
+q#####e
+#.....#
+#..O..#
+#...O.#
+#..O..#
+#.....#
+z#####c
+
+sitemap | development | hierarchy tree network
+..###..
+..###..
+...#...
+.#####.
+.#...#.
+###.###
+###.###
+
+bot | development | robot assistant ai
+...#...
+q#####e
+#.....#
+#.#.#.#
+#.....#
+z#####c
+.#...#.
+
+qr-code | development | scan
+###.###
+#.#.#.#
+###.###
+.......
+###.#.#
+#.#..#.
+###.#.#
+
+dollar | finance | money price currency
+...#...
+q#####.
+#..#...
+z#####e
+...#..#
+.#####c
+...#...
+
+percent | finance | discount rate
+##....o
+##...o.
+....o..
+...o...
+..o....
+.o...##
+o....##
+
+card | finance | credit payment
+.......
+q#####e
+#######
+#.....#
+#.##..#
+#.....#
+z#####c
+
+wallet | finance | money payment
+######.
+#....#.
+#######
+#.....#
+#...###
+#.....#
+#######
+
+cart | finance | shopping buy
+##.....
+.######
+.#....#
+.#....#
+.######
+.......
+..#..#.
+
+gift | finance | present reward
+.##.##.
+#######
+#..#..#
+#######
+.#.#.#.
+.#.#.#.
+.#####.
+
+bank | finance | finance institution
+..###..
+#######
+.......
+.#.#.#.
+.#.#.#.
+.......
+#######
+
+chart-bar | finance | analytics stats
+#.....#
+#.....#
+#...#.#
+#.#.#.#
+#.#.#.#
+#......
+#######
+
+chart-line | finance | analytics growth
+#......
+#.....O
+#..O.O.
+#.O.O..
+#......
+#......
+#######
+
+chart-pie | finance | analytics share
+..#.#..
+.##.##.
+###.###
+###....
+#######
+.#####.
+..###..
+
+activity | finance | pulse health
+.......
+..o....
+.o.o...
+#...o.#
+.....o.
+.......
+.......
+
+calendar | calendar | date schedule event
+.#...#.
+#######
+#.....#
+#######
+#.....#
+#.....#
+#######
+
+clock | calendar | time history
+.#####.
+##...##
+#..#..#
+#..##.#
+#.....#
+##...##
+.#####.
+
+hourglass | calendar | wait loading
+#######
+.#...#.
+..#.#..
+...#...
+..###..
+.#####.
+#######
+
+map-pin | places and transport | location place
+.#####.
+#######
+###.###
+#######
+.#####.
+..###..
+...#...
+
+globe | places and transport | world web language
+.#####.
+##.#.##
+#######
+#..#..#
+#######
+##.#.##
+.#####.
+
+plane | places and transport | flight travel
+...#...
+...#...
+.#####.
+#######
+...#...
+..###..
+.......
+
+car | places and transport | drive vehicle
+.......
+..###..
+.#.#.#.
+#######
+#######
+.#...#.
+.......
+
+bus | places and transport | transit vehicle
+q#####e
+#..#..#
+#..#..#
+#######
+#.###.#
+#######
+.#...#.
+
+boat | places and transport | ship sail
+...#...
+...##..
+...###.
+...###.
+...#...
+#######
+.#####.
+
+rocket | places and transport | launch startup
+...#...
+..###..
+..#.#..
+..###..
+.#####.
+.##.##.
+...#...
+
+anchor | places and transport | port harbor
+..q#e..
+..#.#..
+.#####.
+...#...
+#..#..#
+##.#.##
+.#####.
+
+building | places and transport | office company
+.#####.
+.#.#.#.
+.#####.
+.#.#.#.
+.#####.
+.##.##.
+.##.##.
+
+castle | places and transport | fortress
+#.#.#.#
+#######
+#######
+###.###
+##...##
+##...##
+##...##
+
+bed | places and transport | sleep hotel
+.......
+#......
+#.#####
+#.#####
+#######
+#.....#
+#.....#
+
+chair | places and transport | seat furniture
+.#.....
+.#.....
+.#.....
+.#####.
+.#...#.
+.#...#.
+.#...#.
+
+moon | nature | night dark
+..###..
+.###...
+###....
+###....
+###....
+.###...
+..###..
+
+cloud | nature | weather sky
+.......
+..q#e..
+q#c.z#e
+#.....#
+#.....#
+z#####c
+.......
+
+rain | nature | weather shower
+..q#e..
+q#c.z#e
+#.....#
+z#####c
+.......
+..O..O.
+.O..O..
+
+umbrella | nature | weather protection
+..###..
+.#####.
+#######
+...#...
+...#...
+...#.#.
+...z#c.
+
+waves | nature | water sea
+.o...o.
+o.o.o.o
+...o...
+.......
+.o...o.
+o.o.o.o
+...o...
+
+fire | nature | flame hot
+..#....
+..##...
+..##.#.
+.#####.
+###.###
+##...##
+.##.##.
+
+leaf | nature | eco plant
+....###
+..#####
+.######
+.#####.
+.####..
+.##....
+#......
+
+tree | nature | nature park
+..###..
+.#####.
+#######
+.#####.
+...#...
+...#...
+..###..
+
+cactus | nature | desert plant
+...#...
+...#..#
+#..#..#
+#..####
+####...
+...#...
+...#...
+
+mushroom | nature | fungus forest
+.#####.
+#.###.#
+#######
+#######
+..#.#..
+..#.#..
+..###..
+
+apple | nature | fruit food
+....#..
+...#...
+.##.##.
+#######
+#######
+.#####.
+.##.##.
+
+paw | nature | pet animal
+..#.#..
+#.#.#.#
+#.....#
+..###..
+.#####.
+.#####.
+.##.##.
+
+fish | nature | sea animal
+.......
+..##..#
+.####.#
+#.#####
+.####.#
+..##..#
+.......
+
+cat | nature | pet animal
+#.....#
+##...##
+#######
+#.###.#
+#######
+###.###
+.#####.
+
+duck | nature | bird animal
+....#..
+...#.##
+...###.
+#..###.
+######.
+######.
+.####..
+
+butterfly | nature | insect animal
+##...##
+#.#.#.#
+#..#..#
+.#.#.#.
+#..#..#
+#.#.#.#
+##...##
+
+scissors | objects | cut trim cut
+o.....o
+.o...o.
+..o.o..
+...o...
+###.###
+#.#.#.#
+###.###
+
+book | objects | read open
+###.###
+#.###.#
+#..#..#
+#..#..#
+#..#..#
+###.###
+..###..
+
+shirt | objects | clothing
+###.###
+#.###.#
+##...##
+.#...#.
+.#...#.
+.#...#.
+.#####.
+
+shield | objects | security protect
+#######
+#.....#
+#.....#
+#.....#
+##...##
+.##.##.
+..###..
+
+sword | objects | attack game
+......o
+.....o.
+....o..
+.o.o...
+..o....
+.o.o...
+o......
+
+crown | objects | premium king
+#..#..#
+#..#..#
+##.#.##
+#######
+#######
+.......
+#######
+
+trophy | objects | award win
+.#####.
+#.###.#
+#.###.#
+.#####.
+...#...
+...#...
+.#####.
+
+ghost | objects | spooky game
+.#####.
+#######
+##.#.##
+##.#.##
+#######
+#######
+#.#.#.#
+
+skull | objects | danger death
+.#####.
+#######
+#..#..#
+#..#..#
+###.###
+.#####.
+.#.#.#.
+
+invader | objects | alien game
+.#...#.
+..###..
+.#####.
+##.#.##
+#######
+#.###.#
+..#.#..
+
+coffee | objects | cup drink break
+.#.#...
+.......
+#####..
+#...###
+#...#.#
+#...###
+z###c..
+
+wine | objects | glass drink
+.#...#.
+.#...#.
+.#####.
+..###..
+...#...
+...#...
+.#####.
+
+cocktail | objects | bar drink
+#######
+.o...o.
+..o.o..
+...o...
+...#...
+...#...
+.#####.
+
+utensils | objects | food restaurant
+#.#...#
+#.#..##
+###..##
+.#...##
+.#....#
+.#....#
+.#....#
+
+text-cursor | text | caret insert i-beam
+.##.##.
+...#...
+...#...
+...#...
+...#...
+...#...
+.##.##.
+
+mouse | devices | pointer scroll
+.q###e.
+.#.#.#.
+.#.#.#.
+.#...#.
+.#...#.
+.#...#.
+.z###c.
+
+thumbs-up | hands | like approve saved
+...#...
+..##...
+..##...
+#.#####
+#.####.
+#.#####
+#.####.
+
+thumbs-down | hands | dislike reject failed
+#.####.
+#.#####
+#.####.
+#.#####
+..##...
+..##...
+...#...
+
+equal | math | same
+.......
+.......
+#######
+.......
+#######
+.......
+.......
+
+divide | math | math
+.......
+...#...
+.......
+#######
+.......
+...#...
+.......
+
+contrast | interface | theme dark light
+.#####.
+##.####
+#..####
+#..####
+#..####
+##.####
+.#####.
+
+kanban | interface | board tasks columns
+###.###
+#.#.#.#
+#.#.#.#
+#.#.###
+#.#....
+#.#....
+###....
+
+tag | interface | label price
+####...
+#...o..
+#.#..o.
+#.....o
+.o...o.
+..o.o..
+...o...
+
+heading | text | title format
+##...##
+.#...#.
+.#...#.
+.#####.
+.#...#.
+.#...#.
+##...##
+
+table | text | rows cells data
+#######
+#..#..#
+#######
+#..#..#
+#######
+#..#..#
+#######
+
+cast | media and editing | stream screen
+#######
+#.....#
+......#
+##....#
+..o...#
+#..#..#
+#..#.##
+
+asterisk | math | wildcard required snowflake
+...#...
+.o.#.o.
+..o#o..
+#######
+..o#o..
+.o.#.o.
+...#...
+
+sigma | math | sum total
+#######
+.o.....
+..o....
+...o...
+..o....
+.o.....
+#######
+
+square-root | math | radical
+...####
+...#...
+...#...
+#..#...
+.o.#...
+..o#...
+...#...
+
+euro | finance | money currency
+..q####
+..#....
+#####..
+..#....
+#####..
+..#....
+..z####
+
+pound | finance | money currency sterling
+..q##e.
+..#..#.
+..#....
+#####..
+..#....
+..#....
+#######
+
+sunrise | nature | morning weather
+...#...
+.#...#.
+.......
+..###..
+#.###.#
+.......
+#######
+
+wind | nature | weather air
+...###e
+......#
+#####c.
+.......
+#####e.
+.....#.
+...##c.
+
+storm | nature | weather lightning thunder
+..q#e..
+q#c.z#e
+#.....#
+#...#.#
+..##...
+...##..
+..#....
+
+rabbit | nature | animal bunny
+.#...#.
+.#...#.
+.##.##.
+q#####e
+#.###.#
+#######
+z##.##c
+
+octopus | nature | animal sea
+..###..
+#######
+#.###.#
+#######
+.#####.
+#.#.#.#
+#.#.#.#
+
+bone | objects | dog pet
+.......
+.......
+##...##
+.#####.
+##...##
+.......
+.......
+
+tornado | nature | weather storm hurricane
+#######
+.......
+.#####.
+.......
+.###...
+.......
+..##...
+
+burger | objects | food
+q#####e
+#######
+.......
+#######
+.......
+#######
+z#####c
+
+candle | objects | light fire
+...#...
+..##...
+..###..
+...#...
+..###..
+..###..
+#######
+
+ladder | objects | climb
+.#...#.
+.#####.
+.#...#.
+.#####.
+.#...#.
+.#####.
+.#...#.
+
+wrench | objects | tool fix repair
+.#...#.
+.#...#.
+.##.##.
+..###..
+..###..
+..###..
+..###..
+
+tent | places and transport | camping
+.......
+..o.o..
+...o...
+..o.o..
+.o...o.
+#..#..#
+#######
+
+stairs | places and transport | steps floor
+....###
+....#..
+..###..
+..#....
+###....
+#......
+#......
+
+pine | nature | forest christmas evergreen
+...#...
+..###..
+.#####.
+..###..
+.#####.
+#######
+...#...
+
+cone | places and transport | traffic construction
+...#...
+..###..
+.......
+..###..
+.......
+.#####.
+#######
+
+truck | places and transport | delivery shipping vehicle
+.......
+#####..
+#...###
+#...#.#
+#######
+.#...#.
+.......
+
+pi | math | constant circle
+#######
+..#.#..
+..#.#..
+..#.#..
+..#.#..
+..#.#..
+.##.##.
+
+dumbbell | objects | fitness gym workout
+.......
+.#...#.
+##...##
+#######
+##...##
+.#...#.
+.......
+
+sparkles | ai | ai generate magic
+..#....
+..#....
+#####..
+..#....
+..#..#.
+....###
+.....#.
+
+magic-wand | ai | ai auto enhance generate
+.....#.
+....###
+.....#.
+...O...
+..O....
+.O.....
+O......
+
+bring-to-front | canvas | overlap order arrange
+#####..
+#...#..
+#......
+#..####
+##.####
+...####
+...####
+
+refresh | ai | regenerate retry reload
+..###.#
+.o...o#
+#...###
+#......
+#.....#
+.o...o.
+..###..
+
+marquee | canvas | select area lasso
+##.#.##
+#.....#
+.......
+#.....#
+.......
+#.....#
+##.#.##
+
+connector | canvas | flow nodes link diagram
+##.....
+##.....
+..o....
+...o...
+....o..
+.....##
+.....##
+
+share | canvas | branch nodes variations share-nodes
+.....##
+....o##
+##.o...
+###....
+##.o...
+....o##
+.....##
+
+minimap | canvas | overview navigator picture-in-picture
+#######
+#.....#
+#.....#
+#...###
+#...###
+#...###
+#######
+
+triangle | canvas | shape
+.......
+...o...
+..o.o..
+.o...o.
+#######
+.......
+.......
+
+square | canvas | shape rectangle frame
+#######
+#.....#
+#.....#
+#.....#
+#.....#
+#.....#
+#######
+
+line | canvas | shape draw stroke
+......o
+.....o.
+....o..
+...o...
+..o....
+.o.....
+o......
+
+paintbrush | canvas | draw paint style
+......o
+.....o.
+....o..
+.q#o...
+q###...
+###c...
+##c....
+
+palette | canvas | color theme
+q#####e
+#.....#
+#.#.#.#
+#.....#
+#.#.###
+#...#..
+z###c..
+
+pushpin | canvas | pin keep fix
+.#####.
+..#.#..
+..#.#..
+.#...#.
+#######
+...#...
+...#...
+
+calendar-event | calendar | date booking
+.#...#.
+#######
+#.....#
+#..##.#
+#..##.#
+#.....#
+#######
+
+month | calendar | calendar view
+.#...#.
+#######
+.......
+#.#.#.#
+.......
+#.#.#.#
+.......
+
+week | calendar | calendar view columns
+.#...#.
+#######
+.......
+#.#.#.#
+#.#.#.#
+#.#.#.#
+#.#.#.#
+
+day | calendar | calendar view
+.#...#.
+#######
+.......
+#######
+#.....#
+#.....#
+#######
+
+alarm | calendar | reminder clock
+#.....#
+.q###e.
+.#...#.
+.#.#.#.
+.#...#.
+.z###c.
+.......
+
+repeat | calendar | recurring loop
+....o..
+#####o.
+#...o..
+.......
+..o...#
+.o#####
+..o....
+
+users | calendar | people team attendees meeting
+q#e.q#e
+#.#.#.#
+z#c.z#c
+.......
+q#e.q#e
+#.#.#.#
+#.#.#.#
+
+timeline | calendar | gantt roadmap schedule
+.......
+####...
+.......
+..####.
+.......
+....###
+.......
+
+page-tree | documents | nested pages hierarchy outline
+###....
+###....
+.#.....
+.######
+.#.....
+.#.....
+.######
+
+compose | documents | edit write new page
+####..o
+#....o.
+#...o..
+#..o..#
+#.....#
+#.....#
+#######
+
+at | text | mention email
+q#####e
+#.....#
+#.###.#
+#.#.#.#
+#.#####
+#......
+z#####.
+
+notebook | documents | docs space wiki
+.######
+##....#
+.#....#
+##....#
+.#....#
+##....#
+.######
+
+paragraph | text | pilcrow text block
+q######
+#..#.#.
+#..#.#.
+z###.#.
+...#.#.
+...#.#.
+...#.#.
+
+point-up | hands | finger index one
+..#....
+..#....
+..#....
+..#.#.#
+#.#####
+#######
+.#####.
+
+point-right | hands | finger index next
+..#....
+.##....
+#######
+####...
+#####..
+####...
+.###...
+
+point-left | hands | finger index back
+....#..
+....##.
+#######
+...####
+..#####
+...####
+...###.
+
+point-down | hands | finger index below
+.#####.
+#######
+#.#####
+..#.#.#
+..#....
+..#....
+..#....
+
+ok-hand | hands | okay perfect
+..#.#.#
+..#.#.#
+..#.#.#
+.######
+#..###.
+#..###.
+.####..
+
+fist | hands | power raised
+.......
+#.#.#.#
+#.#.#.#
+#######
+###....
+######.
+.####..
+
+hand-raised | hands | stop wait palm
+..###..
+..####.
+..####.
+#.####.
+##.###.
+.#####.
+..###..
+
+checkbox | documents | task todo done
+####..o
+#....o.
+#.o.o..
+#..o..#
+#.....#
+#.....#
+#######
+
+pointer | hands | cursor link click
+..#....
+..#....
+..#.#..
+..####.
+#.####.
+.#####.
+..###..
+
+ai-chat | ai | conversation assistant message
+###..#.
+#...###
+#....#.
+#......
+#.....#
+#.#####
+##.....
+
+prompt | ai | input command ask
+o......
+.o.....
+..o....
+.o.....
+o......
+.......
+...####
+
+ask-ai | ai | question help
+###..#.
+..#.###
+..#..#.
+.##....
+.#.....
+.......
+.#.....
+
+ai-edit | ai | rewrite pencil
+.#.....
+###..Q#
+.#..Q##
+...Q##C
+..Q##C.
+..##C..
+..#C...
+
+ai-image | ai | generate picture
+###..#.
+#...###
+#....#.
+#......
+#..o..#
+#.o.o.#
+#######
+
+ai-video | ai | generate movie
+#....#.
+##..###
+###..#.
+####...
+###....
+##.....
+#......
+
+ai-voice | ai | speech audio
+.....#.
+..#.###
+..#..#.
+#.#....
+#.#.#.#
+#.#.#.#
+..#.#..
+
+ai-summary | ai | shorten text
+###..#.
+....###
+###..#.
+.......
+#######
+.......
+#####..
+
+ai-text | ai | write letters copy
+.....#.
+....###
+.##..#.
+#..#...
+####...
+#..#...
+#..#...
+
+ai-search | ai | find
+.....#.
+....###
+q##e.#.
+#..#...
+#..#...
+z###...
+....o..
+
+ai-agent | ai | cursor act autonomous
+#....#.
+##..###
+###..#.
+####...
+#####..
+#.##...
+...#...
+
+ai-memory | ai | remember store
+.##..#.
+##..###
+.#...#.
+##.....
+.#....#
+##....#
+.######
+
+brain | ai | model intelligence
+.##.##.
+##.#.##
+#..#..#
+##.#.##
+#..#..#
+##.#.##
+.##.##.
+
+regenerate-variant | ai | variations another options
+###..#.
+#.#.###
+###..#.
+.......
+.#..###
+###.#.#
+.#..###
+
+context-attach | ai | paperclip file add
+q##..#.
+#...###
+#.#..#.
+#.#.#..
+#.#.#..
+#...#..
+z###c..
+
+stop-generating | ai | halt cancel
+q#####e
+#.....#
+#.###.#
+#.###.#
+#.###.#
+#.....#
+z#####c
+
+thinking | ai | thought reasoning
+q#####e
+#.....#
+#.....#
+z#####c
+.......
+.##....
+#......
+
+suggestion | ai | idea tip hint
+q##..#.
+#...###
+#....#.
+#......
+z#.#c..
+.#.#...
+.###...
+
+accept-change | ai | approve apply diff
+......o
+.....o.
+o...o..
+.o.o...
+..o....
+.......
+#######
+
+reject-change | ai | discard diff
+.o...o.
+..o.o..
+...o...
+..o.o..
+.o...o.
+.......
+#######
+
+tokens | ai | usage text pieces
+q#####e
+#.....#
+#.###.#
+#..#..#
+#..#..#
+#.....#
+z#####c
+
+history-chat | ai | past conversations
+q#####e
+#..#..#
+#..##.#
+#.....#
+#.####c
+##.....
+#......
+
+send-to-back | canvas | order arrange behind
+####...
+####...
+###....
+##.####
+##.#..#
+...#..#
+...####
+
+group | canvas | combine select
+#.....#
+.###...
+.#.#...
+.#####.
+...#.#.
+...###.
+#.....#
+
+ungroup | canvas | separate split
+###....
+#.#....
+###....
+.......
+....###
+....#.#
+....###
+
+frame | canvas | container section
+.#...#.
+#######
+.#...#.
+.#...#.
+.#...#.
+#######
+.#...#.
+
+artboard | canvas | page canvas named
+###....
+.......
+#######
+#.....#
+#.....#
+#.....#
+#######
+
+zoom-in | canvas | magnify bigger
+q###e..
+##.##..
+#...#..
+##.##..
+z####..
+.....o.
+......o
+
+zoom-out | canvas | smaller
+q###e..
+#####..
+#...#..
+#####..
+z####..
+.....o.
+......o
+
+fit-to-screen | canvas | zoom all
+##...##
+#.....#
+..###..
+..###..
+..###..
+#.....#
+##...##
+
+ruler | canvas | measure size
+.......
+#######
+#.#.#.#
+#.....#
+#.....#
+#######
+.......
+
+guides | canvas | lines alignment
+..#....
+..#....
+#######
+..#.###
+..#.###
+..#.###
+..#....
+
+lasso | canvas | freehand select
+..###..
+.o...o.
+#.....#
+.o...o.
+..###..
+.o.....
+..o....
+
+pencil | canvas | draw sketch
+....##.
+...o..o
+..o..o.
+.o..o..
+#..o...
+#.o....
+##.....
+
+highlighter | canvas | marker
+....Q#.
+...Q##.
+..Q##C.
+..##C..
+.#C....
+.......
+#######
+
+eraser | canvas | remove rubber
+....o..
+...o.o.
+..o...o
+.o.o.o.
+o...o..
+.o.o...
+..o....
+
+fill-bucket | canvas | paint color
+.o.o...
+..o.o..
+.o...o.
+#######
+.Z###C.
+..Z#C..
+......#
+
+text-box | canvas | type
+##...##
+#.....#
+..###..
+...#...
+...#...
+#.....#
+##...##
+
+layers | canvas | stack order overlap
+..Q#E..
+.Q###E.
+..Z#C..
+o.....o
+.o...o.
+..o.o..
+...o...
+
+arrow-connector | canvas | link flow
+..#####
+.....o#
+....o.#
+...o..#
+..o...#
+##.....
+##.....
+
+elbow-connector | canvas | link flow bend
+###....
+#.#....
+###....
+.#.....
+.#..###
+.####.#
+....###
+
+mind-map | canvas | branches ideas
+...####
+...#...
+##.#...
+#######
+##.#...
+...#...
+...####
+
+polygon | canvas | pentagon shape
+.......
+..###..
+.o...o.
+o.....o
+.o...o.
+..###..
+.......
+
+rotate | canvas | turn
+..q##e.
+..#..#.
+....O#O
+.....O.
+####...
+#..#...
+####...
+
+flip-horizontal | canvas | mirror
+..#.#..
+.##.##.
+###.###
+###.###
+###.###
+.##.##.
+..#.#..
+
+flip-vertical | canvas | mirror
+..###..
+.#####.
+#######
+.......
+#######
+.#####.
+..###..
+
+align-objects-left | canvas | arrange
+#......
+#.#####
+#.#####
+#......
+#.###..
+#.###..
+#......
+
+align-objects-center | canvas | arrange
+...#...
+#######
+#######
+...#...
+.#####.
+.#####.
+...#...
+
+align-objects-right | canvas | arrange
+......#
+#####.#
+#####.#
+......#
+..###.#
+..###.#
+......#
+
+align-objects-top | canvas | arrange
+#######
+.......
+.##.##.
+.##.##.
+.##.##.
+.##....
+.##....
+
+align-objects-middle | canvas | arrange
+.##....
+.##.##.
+.##.##.
+#######
+.##.##.
+.##.##.
+.##....
+
+align-objects-bottom | canvas | arrange
+.##....
+.##....
+.##.##.
+.##.##.
+.##.##.
+.......
+#######
+
+distribute-horizontal | canvas | space evenly
+#.....#
+#.###.#
+#.###.#
+#.###.#
+#.###.#
+#.###.#
+#.....#
+
+distribute-vertical | canvas | space evenly
+#######
+.......
+.#####.
+.#####.
+.#####.
+.......
+#######
+
+comment-pin | canvas | feedback annotate
+q#####e
+#.....#
+#.....#
+#.#.#.#
+#.....#
+#.....#
+######c
+
+presentation | canvas | slides present
+#######
+#.....#
+#.....#
+#.....#
+#######
+..o.o..
+.o...o.
+
+live-cursors | canvas | multiplayer collaborate
+#......
+##.....
+###....
+####...
+##.....
+...####
+...####
+
+model-switch | ai | swap change model
+###..o.
+#.####o
+###..o.
+.......
+.o..###
+o####.#
+.o..###
+
+hold-press | hands | gesture long
+.###...
+#...#..
+#.#.#..
+..#....
+..###..
+#.####.
+.####..
+
+image | media and editing | picture photo
+#######
+#.....#
+#.O...#
+#...o.#
+#..o.o#
+#.o...#
+#######
+
+image-add | media and editing | picture new
+#######
+#.....#
+#.O...#
+#......
+#....#.
+#...###
+###..#.
+
+before-after | media and editing | compare
+###.###
+###...#
+###...#
+###...#
+###...#
+###...#
+###.###
+
+crop-rotate | media and editing | straighten
+.#...##
+.#....#
+#####..
+.#..#..
+.#..#..
+.######
+....#..
+
+adjust | media and editing | sliders levels
+.#...#.
+.#..###
+.#..#.#
+###.###
+#.#..#.
+###..#.
+.#...#.
+
+brightness | media and editing | light exposure
+#..#..#
+.......
+..###..
+#.#.#.#
+..###..
+.......
+#..#..#
+
+opacity | media and editing | transparency fade
+#######
+#....##
+#...###
+#..####
+#.#####
+#######
+#######
+
+sharpen | media and editing | detail
+...#...
+...#...
+..#.#..
+..#.#..
+.#...#.
+.#...#.
+#######
+
+upscale | media and editing | enlarge
+...####
+.....o#
+....o.#
+...o..#
+###....
+###....
+###....
+
+mask | media and editing | hole
+#######
+##...##
+#.....#
+#.....#
+#.....#
+##...##
+#######
+
+split-clip | media and editing | cut
+...#...
+##...##
+##.#.##
+##...##
+##.#.##
+##...##
+...#...
+
+merge-clips | media and editing | join
+#.....#
+#.....#
+##...##
+###.###
+##...##
+#.....#
+#.....#
+
+film | media and editing | movie strip
+#######
+#.#.#.#
+#######
+#.....#
+#######
+#.#.#.#
+#######
+
+captions | media and editing | subtitles
+q#####e
+#.....#
+#.##..#
+#.....#
+#..##.#
+#.....#
+z#####c
+
+speed | media and editing | gauge
+.#####.
+#.....#
+#...o.#
+#..o..#
+#.....#
+##...##
+.......
+
+volume-mute | media and editing | silent
+..#....
+.##....
+#.#.O.O
+#.#..O.
+#.#.O.O
+.##....
+..#....
+
+waveform | media and editing | audio
+..#....
+..#.#..
+#.#.#..
+#.#.#.#
+#.#.#..
+..#.#..
+..#....
+
+export | media and editing | share out
+...o...
+..o#o..
+.o.#.o.
+...#...
+#..#..#
+#.....#
+#######
+
+calendar-add | calendar | new event
+.#...#.
+#######
+#.....#
+#......
+#....#.
+#...###
+###..#.
+
+calendar-check | calendar | done event
+.#...#.
+#######
+#.....#
+#......
+#.....O
+#..O.O.
+##..O..
+
+calendar-remove | calendar | delete event
+.#...#.
+#######
+#.....#
+#......
+#......
+#...###
+###....
+
+calendar-share | calendar | send
+.#...#.
+#######
+#.....#
+#......
+#....O.
+#...##O
+###..O.
+
+agenda | calendar | list
+#######
+.......
+##.####
+##.....
+.......
+##.####
+##.....
+
+today | calendar | date due-today
+.#...#.
+#######
+#.....#
+#.###.#
+#.###.#
+#.....#
+#######
+
+reminder | calendar | bell ring
+..#...#
+.q#e..#
+.#.#..#
+.#.#...
+#####.#
+.......
+..#....
+
+video-call | calendar | camera
+.......
+####..#
+####.##
+#######
+####.##
+####..#
+.......
+
+invite | calendar | mail
+#######
+#.o.o.#
+#..o..#
+#......
+#....#.
+#...###
+##...#.
+
+rsvp-yes | calendar | accept
+#######
+#.o.o.#
+#..o..#
+#......
+#.....O
+#..O.O.
+##..O..
+
+rsvp-no | calendar | decline
+#######
+#.o.o.#
+#..o..#
+#......
+#...O.O
+#....O.
+##..O.O
+
+out-of-office | calendar | holiday palm
+.##.##.
+#..#..#
+..###..
+.#.#.#.
+...#...
+...#...
+.#####.
+
+snooze | calendar | sleep later
+.#####.
+.....#.
+....o..
+...o...
+..o....
+.#.....
+.#####.
+
+page | documents | doc file-text
+#####..
+#....o.
+#.##..#
+#.....#
+#.###.#
+#.....#
+#######
+
+page-add | documents | new doc file-add
+#####..
+#....o.
+#.....#
+#......
+#....#.
+#...###
+###..#.
+
+page-lock | documents | private doc
+#####..
+#....o.
+#.....#
+#......
+#....#.
+#...###
+###.###
+
+page-duplicate | documents | copy duplicate-file
+..####.
+..#...#
+#.#...#
+#.#...#
+#.#####
+#......
+#####..
+
+template | documents | layout
+#######
+#.....#
+#######
+#..#..#
+#..#..#
+#..#..#
+#######
+
+table-of-contents | documents | outline
+####..#
+.......
+.###..#
+.......
+.###..#
+.......
+####..#
+
+numbered-list | documents | ordered
+.#.....
+##..###
+.#.....
+.#..###
+.#.....
+.#..###
+###....
+
+toggle-list | documents | collapse
+#......
+##.####
+#......
+.......
+..#####
+.......
+..#####
+
+nested-list | documents | bullets
+#.#####
+.......
+..#.###
+.......
+..#.###
+.......
+#.#####
+
+indent | documents | right
+#######
+.......
+#..####
+##.....
+#..####
+.......
+#######
+
+outdent | documents | left
+#######
+.......
+.#.####
+##.....
+.#.####
+.......
+#######
+
+strikethrough | documents | text
+.q####.
+.#.....
+.#.....
+#######
+.....#.
+.....#.
+.####c.
+
+code-block | documents | snippet
+#######
+.......
+..o.o..
+.o...o.
+..o.o..
+.......
+#######
+
+text-color | documents | letter
+..###..
+.#...#.
+.#####.
+.#...#.
+.#...#.
+.......
+#######
+
+highlight | documents | letter background
+#######
+#.....#
+###.###
+###.###
+###.###
+###.###
+#######
+
+insert-image | documents | wrap
+#######
+.......
+###.###
+#.#....
+###.###
+.......
+#######
+
+embed | documents | widget
+.......
+..o.o..
+.o...o.
+o..#..o
+.o...o.
+..o.o..
+.......
+
+columns-layout | documents | two
+#######
+.......
+###.###
+#.#.#.#
+#.#.#.#
+#.#.#.#
+###.###
+
+table-add-row | documents | insert
+#######
+#..#..#
+#######
+.......
+...#...
+..###..
+...#...
+
+table-add-column | documents | insert
+###....
+#.#....
+#.#..#.
+###.###
+#.#..#.
+#.#....
+###....
+
+inline-comment | documents | note
+#######
+.......
+##.####
+...#..#
+##.#..#
+...####
+###.#..
+
+resolve-comment | documents | done
+####..o
+#....o.
+#.o.o..
+#..o..#
+#.....#
+#######
+.#.....
+
+suggest-edit | documents | pencil
+....##.
+...o..o
+..o..o.
+.o..o..
+#..o...
+#.o....
+##..#.#
+
+restore | documents | revert version-restore
+#.###..
+#o...o.
+###...#
+......#
+#.....#
+.o...o.
+..###..
+
+publish | documents | live
+#######
+.......
+...o...
+..o#o..
+.o.#.o.
+...#...
+...#...
+
+export-pdf | documents | download
+#####..
+#....o.
+#.....#
+#......
+#....O.
+#...##O
+###..O.
+
+spellcheck | documents | grammar
+.##....
+#..#...
+####...
+#..#..O
+.....O.
+..O.O..
+...O...
+
+database | files and storage | storage
+q#####e
+#.....#
+#######
+#.....#
+#######
+#.....#
+z#####c
+
+cloud-upload | files and storage | up
+.......
+..q#e..
+q#c.z#e
+#......
+#....O.
+z##.O#O
+.....#.
+
+cloud-download | files and storage | down
+.......
+..q#e..
+q#c.z#e
+#......
+#....#.
+z##.O#O
+.....O.
+
+cloud-sync | files and storage | refresh
+.......
+..q#e..
+q#c.z#e
+#......
+#.....O
+z#.O.O.
+....O..
+
+folder-add | files and storage | new
+q##....
+#..###e
+#.....#
+#......
+#....#.
+#...###
+z##..#.
+
+folder-open | files and storage | browse
+###....
+#.####.
+#....#.
+#.#####
+#.#####
+######.
+#####..
+
+file-image | files and storage | picture
+#####..
+#....o.
+#.....#
+#..o..#
+#.o.o.#
+#o...o#
+#######
+
+file-code | files and storage | script
+#####..
+#....o.
+#.....#
+#......
+#...O..
+#....O.
+###.O..
+
+zip | files and storage | compress file-zip
+#######
+#.#...#
+#..#..#
+#.#...#
+#..#..#
+#.....#
+#######
+
+saved | files and storage | done
+######.
+#.#.###
+#.###..
+#......
+#.....O
+#..O.O.
+##..O..
+
+unsaved | files and storage | changes dot
+######.
+#.#.###
+#.###.#
+#......
+#......
+#....##
+####.##
+
+import | files and storage | in
+...#...
+...#...
+.o.#.o.
+..o#o..
+#..o..#
+#.....#
+#######
+
+version-history | documents | log clock revisions recent
+#.###..
+#o...o.
+##.#..#
+...##.#
+#.....#
+.o...o.
+..###..
+
+user-add | team and sharing | new person
+.q#e...
+.#.#...
+.z#c...
+.......
+q##..#.
+#...###
+#....#.
+
+user-remove | team and sharing | person
+.q#e...
+.#.#...
+.z#c...
+.......
+q##....
+#...###
+#......
+
+team | team and sharing | group people
+..q#e..
+..#.#..
+..z#c..
+#.....#
+..###..
+#.#.#.#
+#.#.#.#
+
+guest | team and sharing | visitor
+..q#e..
+..#.#..
+..z#c..
+.......
+#.#.#.#
+.......
+#.....#
+
+invite-link | team and sharing | person url
+.q#e...
+.#.#...
+.z#c...
+.......
+q##.###
+#...#.#
+#...###
+
+permissions | team and sharing | access shield
+#######
+#.....#
+#..#..#
+#..#..#
+##...##
+.##.##.
+..###..
+
+view-only | team and sharing | read
+..###..
+.o...o.
+#..#..#
+.o...o.
+..###..
+.......
+#######
+
+can-edit | team and sharing | person pencil
+.q#e...
+.#.#...
+.z#c...
+.......
+q##...O
+#....O.
+#...O..
+
+public | team and sharing | world
+.#####.
+##.#.##
+#..#..#
+#######
+#..#..#
+##.#.##
+.#####.
+
+private | team and sharing | person lock
+.q#e...
+.#.#...
+.z#c...
+.......
+q##..#.
+#...###
+#...###
+
+mention | team and sharing | person comment
+####.##
+#....##
+#......
+#.....#
+#.####c
+##.....
+#......
+
+reply | team and sharing | answer
+..o....
+.o.....
+o######
+.o....#
+..o...#
+......#
+......#
+
+thread | team and sharing | conversation
+#####..
+#...#..
+#####..
+#......
+..#####
+..#...#
+..#####
+
+reaction | team and sharing | emoji
+.....#.
+#.#.###
+#.#..#.
+.......
+#...#..
+z###c..
+.......
+
+online | team and sharing | status
+.q#e...
+.#.#...
+.z#c...
+.......
+q##....
+#....##
+#....##
+
+follow-user | team and sharing | person
+.q#e...
+.#.#...
+.z#c...
+.......
+q##..O.
+#...##O
+#....O.
+
+screen-share | team and sharing | present
+#..O..#
+#.O#O.#
+#..#..#
+#.....#
+#######
+...#...
+.#####.
+
+settings-gear | interface | cog
+..#.#..
+.#####.
+#######
+.##.##.
+#######
+.#####.
+..#.#..
+
+theme-dark | interface | night moon
+..###.#
+.###...
+###....
+###....
+###....
+.###...
+..###..
+
+theme-light | interface | day sun
+#..#..#
+.......
+..###..
+#.###.#
+..###..
+.......
+#..#..#
+
+command-palette | interface | search menu shortcut
+###.###
+#.#.#.#
+#######
+..#.#..
+#######
+#.#.#.#
+###.###
+
+new-tab | interface | browser
+q#####e
+#.....#
+#######
+#......
+#....#.
+#...###
+z##..#.
+
+split-view | interface | panels
+q#####e
+#..#..#
+#..#..#
+#..#..#
+#..#..#
+#..#..#
+z#####c
+
+sidebar-right | interface | panel
+q#####e
+#...#.#
+#...#.#
+#...#.#
+#...#.#
+#...#.#
+z#####c
+
+collapse-panel | interface | hide
+#....o.
+#...o..
+#..o...
+#.o....
+#..o...
+#...o..
+#....o.
+
+expand-panel | interface | show
+#.o....
+#..o...
+#...o..
+#....o.
+#...o..
+#..o...
+#.o....
+
+drag-handle | interface | move grip
+..#.#..
+.......
+..#.#..
+.......
+..#.#..
+.......
+..#.#..
+
+breadcrumb | interface | path
+.......
+..o....
+...o...
+#...o.#
+...o...
+..o....
+.......
+
+loading-dots | interface | wait
+.......
+.......
+...#...
+.......
+#.....#
+.......
+.......
+
+success-badge | interface | done
+.#####.
+#######
+#####x#
+####x##
+#x#x###
+##x####
+.#####.
+
+warning | interface | caution
+.#####.
+###.###
+###.###
+###.###
+#######
+###.###
+.#####.
+
+question-badge | interface | help
+.#####.
+##...##
+####.##
+###.###
+#######
+###.###
+.#####.
+
+feedback | interface | megaphone announce
+q#####e
+###.###
+###.###
+#######
+###.###
+######c
+##.....
+
+keyboard | interface | typing
+.......
+q#####e
+#.#.#.#
+#######
+##...##
+z#####c
+.......
+
+wifi | interface | network
+.#####.
+o.....o
+.......
+..###..
+.o...o.
+.......
+...#...
+
+qr-scan | interface | camera
+##...##
+#.....#
+.......
+#######
+.......
+#.....#
+##...##
+
+toggle-on | interface | switch
+.......
+.......
+q#####e
+####..#
+z#####c
+.......
+.......
+
+toggle-off | interface | switch
+.......
+.......
+q#####e
+##....#
+z#####c
+.......
+.......
+
+radio-on | interface | option
+.#####.
+##...##
+#.....#
+#..#..#
+#.....#
+##...##
+.#####.
+
+plan-upgrade | interface | up
+.#####.
+###.###
+##...##
+#.#.#.#
+###.###
+###.###
+.#####.
+
+briefcase | objects | work
+..###..
+..#.#..
+#######
+#.....#
+###.###
+#.....#
+#######
+
+flask | objects | lab
+..###..
+..#.#..
+..#.#..
+.o...o.
+#.....#
+#######
+#######
+
+pill | objects | medicine
+..q#e..
+..#.#..
+..#.#..
+..###..
+..###..
+..###..
+..z#c..
+
+medal | objects | award
+.##.##.
+.##.##.
+..###..
+.......
+..q#e..
+..#.#..
+..z#c..
+
+door | objects | entry
+#######
+#.....#
+#.....#
+#...#.#
+#.....#
+#.....#
+#.....#
+
+flower | nature | plant
+.##.##.
+.#####.
+..#.#..
+.#####.
+.##.##.
+...#...
+...#...
+
+infinity | math | endless
+.......
+.......
+q##.##e
+#..o..#
+z##.##c
+.......
+.......
+
+resize | canvas | scale
+####...
+##.....
+#.o....
+#..o..#
+....o.#
+.....##
+...####
+
+notification-off | interface | bell mute silent
+...#...
+..###..
+.#...#.
+.#.....
+.#..O.O
+###..O.
+....O.O
+
+wifi-off | interface | offline network
+.#####.
+o.....o
+..###..
+.o.....
+....O.O
+..#..O.
+....O.O
+
+error-badge | interface | failed problem
+.#####.
+#######
+##x#x##
+###x###
+##x#x##
+#######
+.#####.
+
+progress | interface | loading bar percent
+.#####.
+##.####
+#..####
+#..####
+#.....#
+##...##
+.#####.
+
+cloud-off | files and storage | offline
+.......
+..q#e..
+q#c.z#e
+#......
+#...O.O
+z##..O.
+....O.O
+
+file-video | files and storage | movie clip
+#####..
+#....o.
+#.....#
+#......
+#...#..
+#...##.
+###.#..
+
+folder-shared | files and storage | team people
+q##....
+#..###e
+#.....#
+#......
+#....#.
+#...###
+z##.#.#
+
+attachment | files and storage | paperclip file
+q###e..
+#...#..
+#.#.#.#
+#.#.#.#
+#.###.#
+#.....#
+z#####c
+
+storage-full | files and storage | warning disk
+q###e.#
+#...#.#
+#####.#
+#...#.#
+#####..
+#...#.#
+z###c..
+
+images | media and editing | gallery photos
+..#####
+......#
+#####.#
+#...#.#
+#.o.#.#
+#o.o#..
+#####..
+
+trim | media and editing | cut clip shorten
+##...##
+#.###.#
+#.###.#
+#.###.#
+#.###.#
+#.###.#
+##...##
+
+keyframe | media and editing | animation timeline
+...o...
+..o.o..
+.o...o.
+..o.o..
+...o...
+.......
+#.#.#.#
+
+burst | interface | sun brightness flash
+#..#..#
+.#####.
+.#####.
+#######
+.#####.
+.#####.
+#..#..#
+
+menu | interface | hamburger list
+.......
+#######
+.......
+#######
+.......
+#######
+.......
+
+stop | media and editing | square media node-square
+#######
+#######
+#######
+#######
+#######
+#######
+#######
+
+separator | documents | divider section break
+.......
+#######
+.......
+#.#.#.#
+.......
+#######
+.......
+
+circle | canvas | ring radio circle-shape
+.#####.
+##...##
+#.....#
+#.....#
+#.....#
+##...##
+.#####.
+
+note | canvas | comment sticky annotation
+q######
+#.....#
+#.....#
+#.....#
+#...###
+#...#..
+z####..
+
+target | interface | record radio button
+q#####e
+#.....#
+#.....#
+#..#..#
+#.....#
+#.....#
+z#####c
+
+connect | ai | link sparkle
+#....#.
+....###
+....o#.
+...o...
+.#o....
+###....
+.#....#
+
+sprout | nature | plant grow
+......o
+.o...o.
+..o.o..
+...o...
+...#...
+...#...
+#######
+
+plus | interface | add new sparkle
+...#...
+...#...
+...#...
+#######
+...#...
+...#...
+...#...
+
+grid | interface | apps dots
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#
+
+focus | canvas | scan capture
+#.....#
+.......
+..q#e..
+..#.#..
+..z#c..
+.......
+#.....#
+
+eject | media and editing | upload
+...o...
+..o.o..
+.o...o.
+o.....o
+.......
+.......
+#######
+
+minus | interface | remove subtract
+.......
+.......
+.......
+#######
+.......
+.......
+.......
+
+columns | documents | carousel map
+e..#..q
+#..#..#
+#..#..#
+#..#..#
+#..#..#
+#..#..#
+c..#..z
+
+download | files and storage | save
+...#...
+o..#..o
+.o.#.o.
+..o#o..
+...o...
+.......
+#######
+
+drop | nature | water liquid droplet
+...#...
+..###..
+..#.#..
+.##.##.
+.#...#.
+.##.##.
+..###..
+
+desktop | devices | monitor screen computer
+q#####e
+#.....#
+#.....#
+#.....#
+z#####c
+...#...
+.#####.
+
+plug | devices | power electric
+..#.#..
+..#.#..
+q#####e
+#.....#
+z#####c
+...#...
+...#...
+
+plus-minus | math | exposure tolerance
+...#...
+...#...
+.#####.
+...#...
+...#...
+.......
+.#####.
+
+ai-translate | ai | language convert
+.#...#.
+#.#.###
+###..#.
+#.#....
+.....O.
+######O
+.....O.
+
+ai-table | ai | make a table with AI
+###..#.
+#.#.###
+###..#.
+#.#....
+#######
+#.#.#.#
+#######
+
+ai-calendar | ai | let AI plan the day
+.#...#.
+###.###
+#....#.
+###....
+#.....#
+#.....#
+#######
+
+ai-shorter | ai | shorten
+.....#.
+....###
+.....#.
+.......
+.O...O.
+##O.O##
+.O...O.
+
+ai-fix-grammar | ai | fix grammar
+.#...#.
+#.#.###
+###..#.
+#.#....
+......O
+...O.O.
+....O..
+
+ai-explain | ai | explain
+###..#.
+#...###
+#.#..#.
+#......
+#.###.#
+#######
+##.....
+
+ai-off | ai | turn AI off
+..#....
+..#....
+#####..
+..#....
+..#.O.O
+.....O.
+....O.O
+
+tool-use | ai | AI using a tool
+#.#..#.
+#.#.###
+###..#.
+...o...
+....o..
+.....o.
+......o
+
+web-search | ai | search the web
+q###e..
+#.#.#..
+#####..
+#.#.#..
+z####..
+.....o.
+......o
+
+deep-research | ai | thorough research
+#####..
+#...#..
+#.q##e.
+#.#..#.
+#.#..#.
+#.z###.
+##....o
+
+prompt-saved | ai | saved prompt
+#######
+#.....#
+#.O...#
+#..O..#
+#.O...#
+#.....#
+###.###
+
+voice-mode | ai | talk to AI
+.#####.
+#.....#
+#...#.#
+#.#.#.#
+#.#.#.#
+#...#.#
+.#####.
+
+branch-chat | ai | split a chat
+#####..
+#...#..
+#####..
+#......
+#..####
+####..#
+...####
+
+ai-mark | ai | your AI spark sparkles ai-chat sparkle
+...#...
+...#...
+..#.#..
+##...##
+..#.#..
+...#...
+...#...
+
+snap-to-grid | canvas | magnet align
+#..#..#
+.......
+.......
+#..####
+...#..#
+...#..#
+#..####
+
+laser-pointer | canvas | point present
+.#.....
+###....
+.#.....
+...#...
+....##.
+....###
+.....##
+
+pen-tool | canvas | bezier vector
+..###..
+###.###
+..###..
+.#...#.
+#.....#
+#.....#
+#.....#
+
+eyedropper | canvas | pick color
+....###
+..#####
+...###.
+..####.
+.###.#.
+###....
+##.....
+
+sticky-note | canvas | note
+#######
+#.....#
+#.###.#
+#.....#
+#...###
+#...#..
+#####..
+
+callout | documents | info box
+#######
+##....#
+##.##.#
+##....#
+##.##.#
+##....#
+#######
+
+arrow-shape | canvas | block arrow
+...#...
+...##..
+####.#.
+#.....#
+####.#.
+...##..
+...#...
+
+select-all | canvas | select everything
+#.#.#.#
+.......
+#.###.#
+..###..
+#.###.#
+.......
+#.#.#.#
+
+multi-select | canvas | select several
+###.###
+###.###
+###.###
+.......
+###.###
+###.#.#
+###.###
+
+lock-object | canvas | lock
+##...##
+#..#..#
+..#.#..
+..###..
+..###..
+#.....#
+##...##
+
+corner-radius | canvas | round corners
+..#####
+.#.....
+#......
+#...##.
+#...##.
+#......
+#......
+
+line-style | canvas | dashed line
+.......
+#######
+.......
+###.###
+.......
+#.#.#.#
+.......
+
+color-swatch | canvas | swatch
+###....
+#.#....
+###....
+#.#....
+#######
+#.#.#.#
+#######
+
+pan | canvas | move the view
+.O...O.
+O#####O
+.O...O.
+...#...
+.#.#.#.
+.#####.
+..###..
+
+comment-off | canvas | hide comments
+q#####e
+#.....#
+#.....#
+#......
+###.O.O
+##...O.
+#...O.O
+
+stamp | canvas | stamp
+..###..
+..###..
+...#...
+..###..
+#######
+.......
+#######
+
+timer | canvas | countdown
+..###..
+...#...
+.#####.
+#..#..#
+#..#..#
+#.....#
+.#####.
+
+vote | canvas | voting
+......O
+...O.O.
+....O..
+.......
+#######
+#.....#
+#######
+
+network | canvas | graph tree nodes
+##...##
+##...##
+..o.o..
+...o...
+..o.o..
+##...##
+##...##
+
+branch-collapse | canvas | fold branch
+.......
+......O
+###..O.
+#.#.O..
+###..O.
+......O
+.......
+
+outline-view | canvas | canvas as outline
+###.###
+#.#....
+###.###
+.#.....
+.##.###
+.#.....
+.##.###
+
+auto-arrange | canvas | tidy canvas
+###..#.
+#.#.###
+###..#.
+.......
+###.###
+#.#.#.#
+###.###
+
+node-dots | canvas | canvas node first thought
+..#.#..
+.......
+#.....#
+...#...
+#.....#
+.......
+..#.#..
+
+node-ring | canvas | canvas node ring
+..###..
+.#####.
+##...##
+##.#.##
+##...##
+.#####.
+..###..
+
+node-sparkle | canvas | canvas node solid star
+...#...
+...#...
+..###..
+#######
+..###..
+...#...
+...#...
+
+node-trefoil | canvas | canvas node three
+..###..
+..###..
+..###..
+###.###
+#######
+###.###
+...#...
+
+node-diamond | canvas | canvas node solid diamond
+...#...
+..###..
+.#####.
+#######
+.#####.
+..###..
+...#...
+
+node-petal | canvas | canvas node four
+.##.##.
+###.###
+###.###
+...#...
+###.###
+###.###
+.##.##.
+
+thought-add | canvas | new thought
+.###...
+#...#..
+#...#..
+.###.#.
+....###
+.#...#.
+#......
+
+thought-merge | canvas | combine thoughts
+##.....
+####...
+...#.O.
+...###O
+...#.O.
+####...
+##.....
+
+ask | team and sharing | question message help
+.#####.
+.#...#.
+.....#.
+...###.
+...#...
+.......
+...#...
+
+chat-new | team and sharing | new message add conversation
+q#####e
+#.....#
+#.....#
+#......
+###..#.
+##..###
+#....#.
+
+quick-chat | ai | small floating chat
+#######
+####.##
+###.###
+##...##
+###.###
+##.####
+##.....
+
+temporary-chat | ai | chat not saved
+##.#.##
+#.....#
+.......
+#.....#
+#.##.##
+##.....
+#......
+
+voice-duo | ai | two voices
+#####..
+#.#.#..
+#####..
+#.#####
+..#.#.#
+..#####
+......#
+
+margin-note | documents | note beside page
+####...
+#..#.##
+#..#.##
+#..#...
+#..#...
+#..#...
+####...
+
+auto-tag | ai | tags added for you
+###..#.
+#.#.###
+###..#.
+####...
+.####..
+..###..
+...#...
+
+overdue | calendar | past date
+.#...#.
+#######
+###.###
+###.###
+###.###
+#######
+###.###
+
+deadline | calendar | due flag
+.#...#.
+#######
+#.....#
+#.###.#
+#.##..#
+#.#...#
+#######
+
+date-field | documents | date
+.......
+#######
+#...#.#
+#.#.###
+#...###
+#######
+.......
+
+recurring | calendar | recurring event
+.#...#.
+#######
+#.....#
+#......
+#...##.
+#...#.#
+###..##
+
+calendar-sync | calendar | refresh
+.#...#.
+#######
+#.....#
+#.##..#
+#.....#
+#..##.#
+#######
+
+find-time | calendar | find a slot
+.#...#.
+#######
+#.....#
+#..###.
+#..#.#.
+#..###.
+##....o
+
+focus-time | calendar | focus block
+##...##
+#.....#
+...#...
+...##..
+.......
+#.....#
+##...##
+
+working-hours | calendar | office hours
+..###..
+..#.#..
+#######
+#......
+#...#..
+#...##.
+###....
+
+guests | calendar | guests
+.#...#.
+#######
+.......
+.##.##.
+.##.##.
+.......
+###.###
+
+location | calendar | place
+..###..
+.#...#.
+.#.#.#.
+.#...#.
+..#.#..
+...#...
+##...##
+
+rsvp-maybe | calendar | maybe
+.#...#.
+#######
+##...##
+####.##
+###..##
+#######
+###.###
+
+reschedule | calendar | move an event
+.#...#.
+#######
+#.....#
+#......
+#...#..
+#...#..
+###.###
+
+year | calendar | year view
+#######
+.......
+#.#.#.#
+.......
+#.#.#.#
+.......
+#.#.#.#
+
+conflict | calendar | overlapping events
+#####..
+#...#..
+#.#####
+#.###.#
+#####.#
+..#...#
+..#####
+
+time-zone | calendar | world clock
+.###...
+#.#.#..
+#####..
+#.#....
+.##.#..
+....#..
+....###
+
+schedule-send | calendar | later
+.....O.
+######O
+.....O.
+.......
+..#....
+..#....
+..####.
+
+birthday | calendar | cake party
+.#.#.#.
+.......
+.#.#.#.
+.#.#.#.
+#######
+#.#.#.#
+#######
+
+space | documents | workspace gap
+.......
+.......
+.......
+#.....#
+#.....#
+#######
+.......
+
+divider-line | documents | divider
+###.###
+###.###
+.......
+#######
+.......
+###.###
+###.###
+
+checklist | documents | to-do list
+...O...
+O.O..##
+.O.....
+.......
+...O...
+O.O..##
+.O.....
+
+page-break | documents | break
+#.....#
+#######
+.......
+#.#.#.#
+.......
+#######
+#.....#
+
+cover-image | documents | page cover
+#######
+#######
+#######
+#.....#
+#.###.#
+#.....#
+#######
+
+font-size | documents | size of type
+#####..
+..#....
+..#.###
+..#..#.
+..#..#.
+..#..#.
+..#..#.
+
+line-height | documents | spacing of lines
+.O..###
+O#O....
+.#..###
+.#.....
+.#..###
+O#O....
+.O..###
+
+superscript | documents | superscript
+.....##
+......#
+O...O..
+.O.O...
+..O....
+.O.O...
+O...O..
+
+subscript | documents | subscript
+O...O..
+.O.O...
+..O....
+.O.O...
+O...O..
+......#
+.....##
+
+clear-formatting | documents | remove formatting
+#####..
+..#....
+..#....
+..#....
+..#.O.O
+.....O.
+....O.O
+
+find-replace | documents | find and replace
+###.##.
+#.#..#.
+###.O#O
+.....O.
+.......
+....###
+....###
+
+collapse-all | documents | close all
+..O.O..
+...O...
+.......
+#######
+.......
+...O...
+..O.O..
+
+breadcrumbs-home | documents | path from home
+..#....
+.###...
+#####..
+.###...
+.#.#.O.
+.#.#..O
+.....O.
+
+favourite-page | documents | starred page
+#####..
+#....o.
+#.....#
+#.#.#.#
+#.###.#
+#..#..#
+#######
+
+move-page | documents | move
+#####..
+#....o.
+#.....#
+#...#..
+#...#O.
+#...##O
+###..O.
+
+table-sort | documents | sort table
+###..#.
+#.#..#.
+###..#.
+#.#..#.
+###.O#O
+#.#..O.
+###....
+
+formula | documents | function
+..##...
+.#.....
+###....
+.#..O.O
+.#...O.
+.#..O.O
+#......
+
+footnote | documents | footnote
+#####.#
+......#
+#####.#
+.......
+###....
+.......
+#.#####
+
+read-time | documents | time to read
+#####..
+#....o.
+#.....#
+#......
+#...#..
+#...#..
+###.###
+
+file-pdf | files and storage | PDF
+#####..
+#....o.
+#.###.#
+#.#.#.#
+#.###.#
+#.#...#
+#######
+
+file-sheet | files and storage | spreadsheet
+#####..
+#....o.
+#######
+#..#..#
+#######
+#..#..#
+#######
+
+file-slides | files and storage | slides
+#####..
+#....o.
+#.....#
+#......
+#...###
+#...###
+###..#.
+
+file-audio | files and storage | sound music
+#####..
+#....o.
+#..#..#
+#..##.#
+#.##..#
+#.....#
+#######
+
+folder-lock | files and storage | private folder
+q##....
+#..###e
+#.....#
+#......
+#....#.
+#...###
+z##.###
+
+folder-move | files and storage | move folder
+q##....
+#..###e
+#.....#
+#......
+#....O.
+#...##O
+z##..O.
+
+rename | files and storage | rename
+....###
+.....#.
+####.#.
+#....#.
+####.#.
+.....#.
+....###
+
+upload-failed | files and storage | upload failed
+..O....
+.O#O...
+..#....
+..#....
+....O.O
+#....O.
+###.O.O
+
+link-off | team and sharing | remove link
+q##.##e
+#.###.#
+z##....
+....O.O
+.....O.
+....O.O
+.......
+
+admin | team and sharing | administrator
+.q#e...
+.#.#...
+.z#c...
+.......
+q##.#.#
+#...###
+#...###
+
+group-add | team and sharing | add a group
+##.##..
+##.##..
+.......
+####...
+#....#.
+#...###
+#....#.
+
+block-user | team and sharing | block
+.q#e...
+.#.#...
+.z#c...
+.......
+q##.O.O
+#....O.
+#...O.O
+
+user-check | team and sharing | user check
+.q#e...
+.#.#...
+.z#c...
+.......
+q#....O
+#..O.O.
+#...O..
+
+do-not-disturb | team and sharing | silence
+.#####.
+#######
+#######
+#.....#
+#######
+#######
+.#####.
+
+typing | team and sharing | someone typing
+q#####e
+#.....#
+#.#.#.#
+#.....#
+#.####c
+##.....
+#......
+
+call-end | team and sharing | hang up
+.......
+.#####.
+#######
+##...##
+##...##
+.......
+.......
+
+mic-off | team and sharing | mute
+o.q#e..
+.o..#..
+#.o.#.#
+#..o..#
+#...o.#
+z###.o#
+...#..o
+
+camera-off | team and sharing | video off
+####..#
+#..####
+####..#
+.......
+....O.O
+.....O.
+....O.O
+
+screen-share-stop | team and sharing | stop presenting
+#######
+#.....#
+#.....#
+#......
+###.O.O
+..#..O.
+.##.O.O
+
+inbox | interface | inbox
+.#####.
+.#...#.
+#.....#
+###.###
+#.###.#
+#.....#
+#######
+
+activity-feed | interface | activity
+##.####
+##.##..
+.......
+##.####
+##.##..
+.......
+##.####
+
+integrations | interface | apps and plugins
+###.###
+#.#.#.#
+###.###
+.......
+###..#.
+#.#.###
+###..#.
+
+api-key | interface | API key
+##...##
+#.###.#
+..#.#..
+..###..
+...#...
+#..##.#
+##.#.##
+
+billing | interface | payment
+#######
+#######
+#.....#
+#......
+#...###
+#...#.#
+###.###
+
+invoice | interface | receipt
+#######
+#.....#
+#.###.#
+#.....#
+#.##..#
+#.#.#.#
+##.#.##
+
+help-center | interface | help book
+.#####.
+#.###.#
+##...##
+##...##
+##...##
+#.###.#
+.#####.
+
+sort-ascending | interface | ascending
+.O.....
+O#O.#..
+.#.....
+.#..##.
+.#.....
+.#..###
+.#.....
+
+sort-descending | interface | descending
+.#.....
+.#..###
+.#.....
+.#..##.
+.#.....
+O#O.#..
+.O.....
+
+filter-clear | interface | remove filter
+#######
+.......
+.####..
+.......
+..#.O.O
+.....O.
+....O.O
+
+open-in-new-window | interface | open in new window
+..#####
+..#####
+###...#
+#.#...#
+#.#####
+#...#..
+#####..
+
+full-width | interface | wide layout
+#######
+.......
+.O...O.
+O#####O
+.O...O.
+.......
+#######
+
+sync-error | interface | sync failed
+..###.#
+.#...##
+#...###
+#......
+#...O.O
+.#...O.
+..#.O.O
+
+celebrate | interface | party
+..#..#.
+#...#..
+.....#.
+##..#..
+###...#
+####...
+#####..
+
+undo-history | interface | history of changes
+.O.....
+O####e.
+.O...#.
+.......
+#######
+.......
+#####..
+
+fingerprint | interface | biometrics
+.#####.
+#.....#
+#.###.#
+#.#.#.#
+#.#.#.#
+..#.#.#
+#...#..
+
+download-app | interface | install
+#####..
+#...#..
+#......
+#....#.
+#....#.
+#...O#O
+###..O.
+
+install-app | interface | install as app
+#..#..#
+#.O#O.#
+#..O..#
+#.....#
+#######
+...#...
+.#####.
+
+language | interface | locale
+#######
+#..#..#
+#.#.#.#
+#.###.#
+#.#.#.#
+#######
+##.....
+
+move | interface | move
+...#...
+..###..
+.#.#.#.
+#######
+.#.#.#.
+..###..
+...#...
+
+shield-check | interface | shield check
+#######
+#####x#
+####x##
+#x#x###
+##x####
+.#####.
+..###..
+
+shield-off | interface | shield off
+#######
+#.....#
+#.....#
+#......
+##..O.O
+.#...O.
+..#.O.O
+
+unpin | interface | unpin
+.###...
+.###...
+#####..
+..#....
+..#.O.O
+.....O.
+....O.O
+
+bookmark-filled | interface | bookmark filled
+.#####.
+.#####.
+.#####.
+.#####.
+.#####.
+.##.##.
+.#...#.
+
+circle-plus | interface | circle plus
+.#####.
+##...##
+#..#..#
+#.###.#
+#..#..#
+##...##
+.#####.
+
+circle-minus | interface | circle minus
+.#####.
+##...##
+#.....#
+#.###.#
+#.....#
+##...##
+.#####.
+
+play-circle | media and editing | play circle
+.#####.
+##.####
+##..###
+##...##
+##..###
+##.####
+.#####.
+
+pause-circle | media and editing | pause circle
+.#####.
+##...##
+#.#.#.#
+#.#.#.#
+#.#.#.#
+##...##
+.#####.
+
+record | media and editing | record
+.#####.
+##...##
+#.###.#
+#.###.#
+#.###.#
+##...##
+.#####.
+
+volume-low | media and editing | volume low
+..#....
+.##....
+#.#.#..
+#.#.#..
+#.#.#..
+.##....
+..#....
+
+loop | media and editing | repeat playback
+...O...
+####O.#
+#..O..#
+#.....#
+#.....#
+#######
+.......
+
+subtitles-off | media and editing | no captions
+#######
+#.....#
+#.....#
+#......
+#.#.O.O
+#....O.
+###.O.O
+
+aspect-ratio | media and editing | ratio
+#######
+#.##..#
+#.#...#
+#.....#
+#...#.#
+#..##.#
+#######
+
+frame-rate | media and editing | frames per second
+..#####
+#.#...#
+..#...#
+#.#...#
+..#...#
+#.#...#
+..#####
+
+picture-in-picture | media and editing | floating video
+#######
+#.....#
+#.....#
+#......
+#..####
+#..####
+##.####
+
+eraser-magic | media and editing | magic eraser
+.....#.
+.#..###
+###..#.
+####...
+.#.##..
+..####.
+...##..
+
+object-select | media and editing | pick an object
+##...##
+#.....#
+..#....
+..##...
+..###..
+#.....#
+##...##
+
+remove-object | media and editing | take out
+##...##
+#.....#
+..O.O..
+...O...
+..O.O..
+#.....#
+##...##
+
+background-remove | media and editing | cutout transparent
+#.###.#
+..###..
+#.###.#
+.......
+#.###.#
+.#####.
+.#####.
+
+extend-image | media and editing | outpaint
+####.#.
+####..#
+####...
+####..#
+####...
+####..#
+####.#.
+
+beat-marker | media and editing | beat
+..###..
+...#...
+.......
+...#...
+.#.#.#.
+.#.#.#.
+.#.#.#.
+
+lip-sync | media and editing | match lips
+.......
+..#.#..
+#######
+##...##
+.#####.
+..###..
+.......
+
+voice-over | media and editing | narration
+.##....
+.##.#.#
+.##.#.#
+....#.#
+###....
+.#.....
+###....
+
+color-grade | media and editing | color balance
+...#...
+..###..
+...#...
+.......
+.#...#.
+###.###
+.#...#.
+
+full-preview | media and editing | fullscreen view
+##...##
+#.#...#
+..##...
+..###..
+..##...
+#.#...#
+##...##
+
+render | media and editing | export video
+##.##.#
+#.##.##
+#######
+#.....#
+#.....#
+#.....#
+#######
+
+aperture | media and editing | lens camera
+.#####.
+#.#...#
+#..####
+#.#.#.#
+####..#
+#...#.#
+.#####.
+
+test-tube | objects | dry run experiment
+.#####.
+..#.#..
+..#.#..
+..#.#..
+..###..
+..###..
+..###..
+
+memory | devices | memory
+#######
+#.#.#.#
+#.#.#.#
+#######
+###.###
+#.#.#.#
+.......
+
+gpu | devices | gpu
+#......
+#######
+#.###.#
+#.#.#.#
+#.###.#
+#######
+#.#.#..
+
+hard-drive | devices | hard drive
+.#####.
+.#...#.
+#######
+#.....#
+#...#.#
+#.....#
+#######
+
+usb | devices | usb
+.#####.
+.#.#.#.
+.#####.
+.#####.
+.#####.
+..###..
+...#...
+
+ethernet | devices | ethernet
+#######
+#.#.#.#
+#.#.#.#
+#.....#
+##...##
+.#...#.
+.#####.
+
+printer | devices | printer
+.#####.
+.#...#.
+#######
+#######
+##...##
+.#...#.
+.#####.
+
+tablet | devices | tablet
+q#####e
+#.....#
+#.....#
+#.....#
+#.....#
+#..#..#
+z#####c
+
+spinner | interface | loading busy wait
+.####..
+##.....
+#......
+#.....#
+#.....#
+##...##
+.#####.
+
+corner-down-right | arrows | elbow turn indent
+#......
+#......
+#...O..
+#....O.
+######O
+.....O.
+....O..
+
+coins | finance | cost money price
+....###
+.......
+....###
+.......
+###.###
+.......
+###.###
+
+bar-chart | finance | progress horizontal chart
+#......
+#####..
+#......
+#######
+#......
+###....
+#......
+
+tab-group | documents | block tabs
+###.##.
+#.#.##.
+#######
+#.....#
+#.....#
+#.....#
+#######
+
+panel-warning | documents | block panel message warning callout
+#######
+###.###
+###.###
+###.###
+#######
+###.###
+#######
+
+priority-critical | interface | urgent highest level
+###x###
+##x#x##
+#x###x#
+###x###
+##x#x##
+#x###x#
+#######
+
+priority-high | interface | high level
+#######
+#######
+###x###
+##x#x##
+#x###x#
+#######
+#######
+
+priority-medium | interface | medium level
+#######
+#######
+#.....#
+#######
+#.....#
+#######
+#######
+
+priority-low | interface | low level
+#######
+#######
+#x###x#
+##x#x##
+###x###
+#######
+#######
+
+priority-chill | interface | chill lowest level
+#######
+#######
+##.####
+#.#.#.#
+####.##
+#######
+#######
+
+model-load | ai | model into memory
+...#...
+..O#O..
+...O...
+.......
+#######
+#.###.#
+#.#.#.#
+
+model-eject | ai | unload model
+...O...
+..O#O..
+...#...
+.......
+#######
+#.###.#
+#.#.#.#
+
+local-model | ai | model on this PC
+##...##
+#..#..#
+#.###.#
+#..#..#
+#.....#
+#######
+..###..
+
+offline-model | ai | server unreachable
+q#####e
+#.#...#
+z#####c
+.......
+q##.O.O
+#.#..O.
+z##.O.O
+
+context-meter | ai | context full
+#######
+#.....#
+#.....#
+#######
+#######
+#######
+#######
+
+tokens-speed | ai | tokens per second
+.......
+#..###.
+..##.##
+#.#.#.#
+..##.##
+#..###.
+.......
+
+temperature | ai | model temperature
+..###..
+..#.#.#
+..#.#..
+..#.#.#
+.##.##.
+.#####.
+..###..
+
+regenerate-branch | ai | answer again
+##.....
+##..O..
+.#.O##e
+.#..O.#
+.#....#
+.#....#
+.######
+
+subtask | documents | task inside task
+####...
+####...
+.#.....
+.#.....
+.#.####
+.###..#
+...####
+
+blocked-task | documents | waiting on something
+######.
+#....#.
+#......
+#......
+#...O.O
+##...O.
+....O.O
+
+drag-row | documents | move a row
+#.#....
+.......
+#.#.###
+....###
+#.#.###
+.......
+#.#....
+
+drive-sync | files and storage | saved to Drive
+...O...
+..O#O..
+...#...
+.......
+#######
+#...#.#
+#######
+
+sign-in-google | interface | sign in
+.q#e...
+.#.#...
+.z#c...
+.......
+q##..O.
+#...O##
+#....O.
+
+import-board | canvas | bring in tasks
+...#...
+..O#O..
+...O...
+.......
+###.###
+#.#.###
+###....
+
+briefing | calendar | morning summary
+...#...
+..###..
+.#####.
+.......
+#######
+.......
+#####..
+
+git-branch | development | git branch
+##...##
+##...##
+.#...#.
+.#####.
+.#.....
+##.....
+##.....
+
+git-merge | development | git merge
+##.....
+##.....
+.#...##
+.######
+.#.....
+##.....
+##.....
+
+git-commit | development | git commit
+.......
+..###..
+..#.#..
+###.###
+..#.#..
+..###..
+.......
+
+pull-request | development | pull request
+##..O..
+##.O###
+.#..O.#
+.#....#
+.#....#
+##...##
+##...##
+
+bug | development | bug
+.#...#.
+..###..
+#######
+..#.#..
+#######
+.##.##.
+#.###.#
+
+package | development | package
+#######
+#.###.#
+#.###.#
+#..#..#
+#.....#
+#.....#
+#######
+
+webhook | development | webhook
+..###..
+..#.#..
+..###..
+.#...#.
+###.###
+#.###.#
+###.###
+
+variable | development | variable
+.#...#.
+#.....#
+#.O.O.#
+#..O..#
+#.O.O.#
+#.....#
+.#...#.
+
+diff | development | diff
+.#.....
+###.###
+.#.....
+.......
+.......
+###.###
+.......
+
+deploy | development | deploy
+...#...
+..###..
+..#.#..
+.#####.
+.#.#.#.
+.......
+#######
+
+logs | development | logs
+#.##.##
+.......
+#.#####
+.......
+#.###..
+.......
+#.##.##
+
+subscription | finance | subscription
+#######
+#######
+#.....#
+#......
+#...##.
+#...#.#
+###..##
+
+refund | finance | refund
+.O.....
+O#####.
+.O....#
+......#
+.###..#
+.#.#.##
+.###...
+
+budget | finance | budget
+.#.....
+.#####.
+##.####
+#######
+.######
+.##.##.
+.......
+
+quota | finance | quota
+.......
+#######
+#####.#
+#####.#
+#######
+.......
+#..#..#
+
+paste | documents | paste
+..##...
+#####..
+#...#..
+#.#####
+#.#...#
+###...#
+..#####
+
+clipboard | documents | clipboard
+..###..
+#######
+#.....#
+#.....#
+#.....#
+#.....#
+#######
+
+clipboard-check | documents | clipboard check
+..###..
+###.###
+#.....#
+#......
+#.....O
+#..O.O.
+##..O..
+
+save-as | files and storage | save as
+######.
+#.#.###
+#.###..
+#......
+#.....O
+#....O.
+##..O..
+
+bag | finance | shopping basket store
+..###..
+..#.#..
+#######
+#.....#
+#.....#
+#.....#
+#######
+
+click-target | interface | click goal pointer
+.###...
+#...#..
+#.#....
+#..##..
+.#.###.
+...####
+...#...
+
+compass | places and transport | navigate explore direction
+.#####.
+##...##
+#..##.#
+#..#..#
+#.##..#
+##...##
+.#####.
+
+handoff | team and sharing | transfer assign
+.#...#.
+.......
+###.###
+.......
+....O..
+#####O.
+....O..
+
+star-filled | interface | favourite saved on node-star
+...#...
+..###..
+#######
+.#####.
+.#####.
+##...##
+#.....#
+
+heading-1 | media and editing | title h1
+.......
+#.#..#.
+#.#.##.
+###..#.
+#.#..#.
+#.#.###
+.......
+
+heading-2 | media and editing | title h2
+.......
+#.#.###
+#.#...#
+###.###
+#.#.#..
+#.#.###
+.......
+
+heading-3 | media and editing | title h3
+.......
+#.#.###
+#.#...#
+###.###
+#.#...#
+#.#.###
+.......
+
+page-new | files and storage | new file add
+.####..
+##..#..
+.#..#..
+##.....
+.###.#.
+....###
+.....#.
+
+tasks-new | files and storage | new list add
+#.####.
+.......
+#.####.
+.......
+#.#..#.
+....###
+.....#.
+
+board-new | files and storage | new canvas add
+##.###.
+##.###.
+##.....
+.......
+##...#.
+##..###
+.....#.
+
+// Drawn for the parts of the app that came after the first pack (2026-12-29).
+calculator | math | sums add count keys
+#######
+#.....#
+#######
+.......
+#.#.#.#
+.......
+#.#.#.#
+
+vibrate | devices | phone buzz haptics on
+..###..
+#.#.#.#
+#.#.#.#
+#.#.#.#
+#.#.#.#
+#.#.#.#
+..###..
+
+vibrate-off | devices | phone buzz haptics off
+O.###..
+.O..#..
+..O.#..
+..#O#..
+..#.O..
+..#.#O.
+..###.O
+
+days-off | places and transport | holiday palm vacation leave
+..###..
+.#####.
+#.#.#.#
+...#...
+...#...
+...#...
+#######
+
+light-shadow | interface | two sides half light dark
+.#####.
+#..####
+#..####
+#..####
+#..####
+#..####
+.#####.
+
+story-past | interface | compass past behind four
+##...##
+##...##
+.......
+.......
+.......
+##...##
+##...##
+
+story-present | interface | compass present now triangle
+...#...
+..#.#..
+..#.#..
+.#...#.
+.#...#.
+#.....#
+#######
+
+story-future | interface | compass future ahead star
+#..#..#
+.#.#.#.
+..###..
+###.###
+..###..
+.#.#.#.
+#..#..#
+
+reckoning | objects | scales weigh judge balance
+...#...
+#######
+#..#..#
+#..#..#
+##.#.##
+...#...
+..###..
+
+node-context | places and transport | where from origin home
+..###..
+.#...#.
+.#.#.#.
+.#...#.
+..#.#..
+...#...
+#######
+
+node-event | interface | something happened moment
+...#...
+.#...#.
+..###..
+#.###.#
+..###..
+.#...#.
+...#...
+
+node-cost | objects | cost loss coin down
+..###..
+.#...#.
+..###..
+.......
+#..#..#
+.#.#.#.
+..###..
+
+node-excuse | objects | excuse story told mask
+.#####.
+#.....#
+#.#.#.#
+#.....#
+.#####.
+.#.....
+#......
+
+node-flip | interface | flip turn over card
+....#..
+######.
+....#..
+.......
+..#....
+.######
+..#....
+
+node-turn | places and transport | turning point signpost
+###.###
+##...##
+#.#.#.#
+...#...
+...#...
+...#...
+...#...
+
+node-repeat | interface | again pattern loop dot
+.#####.
+#.....#
+#......
+#..#..#
+......#
+#.....#
+.#####.
+
+node-aim | interface | goal target arrow
+.###.##
+#....##
+#..#...
+#.#.#.#
+#..#..#
+#.....#
+.#####.
+
+node-gap | places and transport | missing bridge gap
+#.#.#.#
+.......
+#.....#
+.......
+#.....#
+.......
+#.#.#.#
+
+calibration | interface | measure self five dial gauge
+..###..
+.#...#.
+#..o..#
+#.o...#
+#..#..#
+.......
+#######
+
+body-map | interface | body self figure spot
+..###..
+..#.#..
+..###..
+#######
+...#...
+..#.#..
+.#...#.
+
+rehearse | communication | practise talk two people
+.##....
+####..#
+####.#.
+.##..#.
+.....#.
+####...
+######.
+
+sectors | interface | wheel areas of life grid
+..###..
+.#.#.#.
+#..#..#
+#######
+#..#..#
+.#.#.#.
+..###..
+
+family | status | family people relations
+...#...
+..#.#..
+.#...#.
+#.#.#.#
+#.###.#
+#..#..#
+#######
+
+inspector | interface | inspect panel details lens
+####..#
+#..#..#
+####..#
+#..#..#
+####..#
+....#.#
+.....##
+
+three-days | interface | calendar three day view
+.#...#.
+#######
+.......
+#.#.#..
+#.#.#..
+#.#.#..
+#.#.#..
+
+
+quick-note | canvas | new note jot
+q###.#.
+#...###
+#....#.
+#.##..#
+#.....#
+#.....#
+z#####c

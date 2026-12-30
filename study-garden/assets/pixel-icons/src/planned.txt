@@ -1,0 +1,99 @@
+// Not in the pack. One per line: name | category | note
+// Approved, but unreadable at this size so far. See rejected.txt for what each was mistaken for. Redraw only when asked.
+
+hand-with-pen | hands | parked
+blur | media and editing | parked
+slow-motion | media and editing | parked
+meeting-room | calendar | parked
+insert-link | documents | parked
+word-count | documents | parked
+recent | files and storage | parked
+away | team and sharing | parked
+raise-hand | team and sharing | parked
+shortcut | interface | parked
+pin-tab | interface | parked
+cherry | dropped, worth another try | parked
+church | dropped, worth another try | parked
+yen | dropped, worth another try | parked
+prompt-library | dropped, worth another try | parked
+sticky-stack | dropped, worth another try | parked
+
+
+magnet | devices | parked
+ice-pop | objects | parked
+timeline-track | media and editing | parked
+transition | media and editing | parked
+drag-event | calendar | parked
+autosave | files and storage | parked
+
+// Ideas. Not approved yet. Draw only the ones the designer picks.
+
+ai-canvas | ai | idea, AI arranges the canvas
+ai-longer | ai | idea
+ai-tone | ai | idea, change the tone
+sources | ai | idea, where the answer came from
+credits | ai | idea, usage left
+compare-answers | ai | idea
+
+zoom-reset | canvas | idea, 100 percent
+fit-selection | canvas | idea
+hide-object | canvas | idea
+stroke-width | canvas | idea
+border | canvas | idea
+shadow | canvas | idea
+gradient | canvas | idea
+crop-shape | canvas | idea
+star-shape | canvas | idea
+section | canvas | idea
+auto-layout | canvas | idea
+spacing | canvas | idea
+
+page-icon | documents | idea
+expand-all | documents | idea
+archive-page | documents | idea
+table-merge-cells | documents | idea
+status-label | documents | idea
+
+all-day | calendar | idea
+duration | calendar | idea
+
+file-text | files and storage | idea
+file-zip | files and storage | idea
+duplicate-file | files and storage | idea
+version-restore | files and storage | idea
+empty-folder | files and storage | idea
+
+copy-link | team and sharing | idea
+assign | team and sharing | idea
+busy | team and sharing | idea
+huddle | team and sharing | idea
+
+whats-new | interface | idea
+keyboard-shortcuts | interface | idea
+zoom-level | interface | idea
+density | interface | idea
+offline | interface | idea
+empty-state | interface | idea
+two-factor | interface | idea
+
+relight | media and editing | idea
+denoise | media and editing | idea
+fade-in | media and editing | idea
+fade-out | media and editing | idea
+voice-clone | media and editing | idea
+storyboard | media and editing | idea
+
+loading-dice | hand animations | idea, a hand rolls a die
+loading-coin | hand animations | idea, a hand flips a coin
+thinking-chin | hand animations | idea
+writing-ai | hand animations | idea, a hand writes on a page
+send-throw | hand animations | idea, a hand throws a paper plane
+invite-beckon | hand animations | idea, a finger beckons
+delete-crumple | hand animations | idea, a hand crumples a page
+paste-stamp | hand animations | idea, a hand stamps
+connect-hands | hand animations | idea, two fingers touch
+search-magnifier | hand animations | idea, a hand moves a lens
+limit-reached | hand animations | idea, a hand waves no
+empty-shrug | hand animations | idea
+rate-stars | hand animations | idea
+timeout-watch | hand animations | idea, a finger taps a watch

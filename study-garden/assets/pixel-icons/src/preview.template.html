@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel Icons</title>
+<style>
+/* Kept light on purpose: only what is on screen moves (one shared clock), closed categories are not drawn,
+   and there is no custom cursor. */
+*{box-sizing:border-box}
+body{margin:0;background:#EDEDEF;color:#0F0F0A;font:12px/16px ui-monospace,Consolas,monospace}
+button,input,select,textarea{font:inherit;color:inherit;border:0;border-radius:4px;background:#fff;padding:0 12px;height:36px}
+button{cursor:pointer}
+button[aria-pressed=true]{background:#0F0F0A;color:#fff}
+:focus-visible{outline:2px solid #0F0F0A;outline-offset:1px}
+header{position:sticky;top:0;z-index:2;background:#EDEDEF;display:flex;flex-wrap:wrap;gap:8px;padding:12px 24px}
+#q{flex:1;min-width:160px}
+main{padding:0 24px 120px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px}
+details{margin-top:8px}
+summary{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;background:#fff;border-radius:4px;cursor:pointer;text-transform:uppercase;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'+';width:10px}
+details[open]>summary::before{content:'-'}
+summary b{margin-left:auto;font-weight:400;color:#1F5FE0;text-transform:none}
+details>.g{margin-top:4px;content-visibility:auto;contain-intrinsic-size:auto 400px}
+.t{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;height:104px;padding:8px 4px;background:#fff;border-radius:4px;cursor:pointer}
+.big .g{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.big .t{height:168px}
+.t:hover{background:#F8F8F9}
+.key{width:100%;display:flex;gap:16px;color:#6E6E73}.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.t svg{display:block;margin:auto;overflow:visible;fill:currentColor}
+.t span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#6E6E73;font-size:10px}
+.dots{position:absolute;top:4px;left:4px;right:4px;display:none;justify-content:space-between}
+.manage .dots{display:flex}
+.dot{width:22px;height:22px;padding:0;background:none;display:grid;place-items:center}
+.dot::after{content:'';width:12px;height:12px;border-radius:50%;border:2px solid}
+.dot.del{color:#E03C34}.dot.chg{color:#E69500}.dot.top{color:#1F9D46}
+.t[data-top] .dot.top::after,.t[data-del] .dot.del::after,.t[data-chg] .dot.chg::after{background:currentColor}
+.t[data-new]{background:#DCE8FF;box-shadow:inset 0 0 0 2px #1F5FE0}
+.t[data-top]{background:#D9F2DE}
+.t[data-del]{background:#FBE3E1}.t[data-del] svg{opacity:.3}
+.t[data-chg]{background:#FFF0D1}
+#note{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;width:min(640px,calc(100vw - 32px));display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#fff;border-radius:4px;box-shadow:0 4px 24px #0003}
+#note[hidden],#out[hidden]{display:none}
+#note b{width:100%}
+#note input{flex:1;min-width:160px;background:#EDEDEF}
+#out{position:fixed;inset:72px 24px 24px;z-index:4;width:calc(100% - 48px);height:calc(100% - 96px);padding:12px;box-shadow:0 4px 24px #0003}
+#toast{position:fixed;right:16px;bottom:16px;z-index:5;background:#0F0F0A;color:#fff;padding:8px 12px;border-radius:4px}
+#toast:empty{display:none}
+</style></head><body>
+<header>
+<input type="search" id="q" placeholder="Search" aria-label="Search">
+<select id="c" aria-label="Category"></select>
+<button id="big" aria-pressed="false">Bigger</button>
+<button id="fold">Open all</button>
+<button id="all">Copy all shown</button>
+<button id="manage" aria-pressed="false">Manager mode</button>
+<button id="copy">Copy notes (0)</button>
+<button id="clear">Clear notes</button>
+<div class="key"><span><i style="background:#1F5FE0"></i>Worked on in the last round</span><span><i style="background:#1F9D46"></i>Top tier</span><span><i style="background:#E69500"></i>Needs change</span><span><i style="background:#E03C34"></i>Delete</span></div>
+</header>
+<main id="m"></main>
+<form id="note" hidden><b></b><input aria-label="What should change" placeholder="What should change? Enter saves"><button>Save</button><button type="button" id="unmark">Unmark</button></form>
+<textarea id="out" hidden readonly aria-label="Notes to copy"></textarea>
+<div id="toast" role="status"></div>
+<script>
+const icons=/*ICONS*/[];
+const animations=/*ANIMATIONS*/[];
+const cursors=/*CURSORS*/[];
+const hands=/*HANDS*/[];
+const recent=new Map(/*RECENT*/[]); // id -> why it was worked on
+const ROUND=String([...recent].join().length); // changes when a new round of work lands
+const $=id=>document.getElementById(id),KEY='pixel-icon-notes';
+// one shape for everything: a still picture (d on a g x g grid) and, if it moves, its frames
+const items=[
+  ...hands.map(h=>({id:'hand/'+h.name,name:h.name,cat:'hand set (16x16)',g:16,d:h.d,frames:h.frames,times:h.times})),
+  ...icons.map(i=>({id:(i.original?'original/':'icon/')+i.name,name:i.name,cat:i.original?'originals':i.category,tags:i.tags,g:i.grid,d:i.d,frames:i.hover?.frames,times:i.hover?.times,fg:7})),
+  ...animations.map(a=>({id:'animated/'+a.name,name:a.name,cat:'animations',tags:a.about,g:a.grid,d:a.frames[a.mode==='once'?a.frames.length-1:0],frames:a.frames,times:a.times})),
+  ...cursors.map(c=>({id:'cursor/'+c.name,name:c.name,cat:'cursors',tags:c.about,g:16,d:c.d}))];
+const byId=new Map(items.map(i=>[i.id,i]));
+let notes={};
+try{notes=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(notes))}catch{}};
+for(const id in notes){const n=notes[id];if(!byId.has(id)){delete notes[id];continue} // deleted since
+  if(n.chg!==undefined&&recent.has(id)&&n.round!==ROUND){delete n.chg;if(!Object.keys(n).some(k=>k!=='round'))delete notes[id]}} // answered by this round
+  keep();
+let big=false,manage=false,editing=null,shown=[];
+const svg=i=>{const z=i.g*(i.g===16?2:4)*(big?2:1);return `<svg width="${z}" height="${z}" viewBox="0 0 ${i.g} ${i.g}"><path d="${i.d}"/></svg>`};
+const cats=[...new Set(items.map(i=>i.cat))];
+const HANDS='hand set (16x16)',CURSORS='cursors';
+const label=k=>k===CURSORS?'cursors and cursor hands':k;
+const inCat=(i,k)=>i.cat===k||(k===CURSORS&&i.cat===HANDS);
+const title=i=>i.name+(notes[i.id]?.chg?'\nYour note: '+notes[i.id].chg:'')+(recent.has(i.id)?'\n'+recent.get(i.id):'');
+const esc=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const has=(n,k)=>k==='chg'?n?.chg!==undefined:!!n?.[k];
+const attrs=id=>['del','chg','top'].filter(k=>has(notes[id],k)).map(k=>' data-'+k).join('')+(recent.has(id)?' data-new':'');
+const dot=(k,l,i)=>`<button class="dot ${k}" data-a="${k}" aria-label="${l}: ${i.name}" title="${l}"></button>`;
+const tile=i=>`<div class="t" tabindex="0" data-id="${i.id}" title="${esc(title(i))}"${attrs(i.id)}><div class="dots">${dot('del','Delete',i)}${dot('top','Top tier',i)}${dot('chg','Needs change',i)}</div>${svg(i)}<span>${i.name}</span></div>`;
+let open=new Set([HANDS,CURSORS]);
+try{open=new Set(JSON.parse(localStorage.getItem(KEY+'-open'))||open)}catch{}
+const keepOpen=()=>{try{localStorage.setItem(KEY+'-open',JSON.stringify([...open]))}catch{}};
+$('c').innerHTML=`<option value="">All categories</option><option value="!new">Worked on (${recent.size})</option><option value="!top">Top tier</option><option value="!noted">With notes</option><option value="!still">No animation yet</option>`+cats.map(c=>`<option value="${c}">${label(c)}</option>`).join('');
+const want={'':()=>true,'!new':i=>recent.has(i.id),'!top':i=>notes[i.id]?.top,'!noted':i=>notes[i.id],'!still':i=>!i.frames};
+
+// ---------- everything on screen loops, off one clock; nothing off screen is touched ----------
+const seen=new Map(); // svg element -> {item, frame, when the next one is due}
+const watch=new IntersectionObserver(es=>{for(const e of es){const el=e.target.querySelector(':scope>svg');if(e.isIntersecting)seen.set(el,{i:byId.get(e.target.dataset.id),n:0,at:0});else seen.delete(el)}});
+setInterval(()=>{if(document.hidden)return;const now=performance.now();
+  for(const[el,a]of seen){if(now<a.at)continue;const i=a.i,len=i.frames.length+(i.fg?1:0),f=a.n%len,rest=f===i.frames.length;
+    el.firstChild.setAttribute('d',rest?i.d:i.frames[f]);if(i.fg)el.setAttribute('viewBox',rest?`0 0 ${i.g} ${i.g}`:`0 0 ${i.fg} ${i.fg}`);
+    a.n++;a.at=now+(rest?480:(i.times[f]||i.times[0]))-20}},40);
+function fill(d){if(!d.open||d.lastElementChild.childElementCount)return;const g=d.lastElementChild;g.innerHTML=shown.filter(i=>inCat(i,d.dataset.cat)).map(tile).join('');for(const t of g.children)if(byId.get(t.dataset.id).frames)watch.observe(t)}
+function draw(){
+  const q=$('q').value.toLowerCase().trim(),c=$('c').value,narrow=q||c;
+  shown=items.filter(i=>(want[c]?want[c](i):inCat(i,c))&&`${i.name} ${i.cat} ${i.tags||''}`.toLowerCase().includes(q));
+  watch.disconnect();seen.clear();
+  $('m').innerHTML=cats.filter(k=>!cats.includes(c)||k===c).map(k=>{const l=shown.filter(i=>inCat(i,k)),n=l.filter(i=>recent.has(i.id)).length;
+    return l.length?`<details data-cat="${k}"${narrow||open.has(k)?' open':''}><summary>${label(k)} (${l.length})${n?`<b>${n} worked on</b>`:''}</summary><div class="g"></div></details>`:''}).join('')||'<p>Nothing found.</p>';
+  for(const d of $('m').querySelectorAll('details')){fill(d);d.addEventListener('toggle',()=>{if(!d.isConnected)return;fill(d);if($('q').value||$('c').value)return;d.open?open.add(d.dataset.cat):open.delete(d.dataset.cat);keepOpen();foldLabel()})}
+  foldLabel();
+}
+function foldLabel(){$('fold').textContent=$('m').querySelector('details:not([open])')?'Open all':'Close all'}
+$('fold').onclick=()=>{const to=!!$('m').querySelector('details:not([open])');for(const d of $('m').querySelectorAll('details'))d.open=to};
+const count=()=>$('copy').textContent=`Copy notes (${Object.keys(notes).length})`;
+function paint(id){const n=notes[id];for(const el of $('m').querySelectorAll(`[data-id="${id}"]`)){for(const k of ['del','chg','top'])el.toggleAttribute('data-'+k,has(n,k));el.title=title(byId.get(id))}}
+function set(id,key,value){const n=notes[id]||{};if(value===undefined)delete n[key];else n[key]=value;if(key==='chg'&&value!==undefined)n.round=ROUND;if(Object.keys(n).some(k=>k!=='round'))notes[id]=n;else delete notes[id];keep();paint(id);count()}
+let timer;
+const toast=t=>{$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',1800)};
+async function copy(t,done){
+  try{await navigator.clipboard.writeText(t);toast(done);return}catch{}
+  const o=$('out');o.value=t;o.hidden=false;o.select();
+  if(document.execCommand('copy')){o.hidden=true;toast(done)}else toast('Press Ctrl+C, then Esc');
+}
+const forFigma=list=>{const cols=Math.min(12,Math.ceil(Math.sqrt(list.length)));
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${cols*32}" height="${Math.ceil(list.length/cols)*32}">${list.map((i,n)=>`<g id="${i.id.replace('/','-')}" transform="translate(${n%cols*32} ${Math.floor(n/cols)*32}) scale(${i.g===16?1:4})"><path d="${i.d}"/></g>`).join('')}</svg>`};
+const report=()=>{const of=k=>items.filter(i=>has(notes[i.id],k));const del=of('del'),chg=of('chg').filter(i=>!notes[i.id].del),top=of('top');
+  const part=(h,l,line)=>l.length?`\n${h} (${l.length}):\n${l.map(line).join('\n')}`:'';
+  return ['Pixel icon notes',part('Top tier, make more like these',top,i=>'- '+i.id),part('Delete',del,i=>'- '+i.id),part('Needs change',chg,i=>`- ${i.id}: ${notes[i.id].chg||'(no description)'}`)].filter(Boolean).join('\n')};
+
+function openNote(id){editing=id;const f=$('note');f.hidden=false;f.querySelector('b').textContent=byId.get(id).name+' needs a change';const input=f.querySelector('input');input.value=notes[id]?.chg||'';input.focus()}
+const closeNote=()=>{$('note').hidden=true;editing=null};
+$('note').querySelector('input').oninput=e=>{if(editing)set(editing,'chg',e.target.value)};
+$('note').onsubmit=e=>{e.preventDefault();closeNote()};
+$('unmark').onclick=()=>{set(editing,'chg',undefined);closeNote()};
+
+$('m').onclick=e=>{const t=e.target.closest('.t');if(!t)return;const id=t.dataset.id,a=e.target.dataset.a;
+  if(a==='del'||a==='top'){set(id,a,notes[id]?.[a]?undefined:true);return}
+  if(a==='chg'){if(notes[id]?.chg===undefined)set(id,'chg','');openNote(id);return}
+  if(!manage)copy(forFigma([byId.get(id)]),'Copied. Paste in Figma.')};
+$('q').oninput=$('c').onchange=draw;
+$('big').onclick=()=>{big=!big;$('big').setAttribute('aria-pressed',big);document.body.classList.toggle('big',big);draw()};
+$('manage').onclick=()=>{manage=!manage;$('manage').setAttribute('aria-pressed',manage);document.body.classList.toggle('manage',manage);if(!manage)closeNote()};
+$('copy').onclick=()=>copy(report(),'Copied. Paste it to Claude.');
+$('clear').onclick=()=>{const ids=Object.keys(notes);if(!ids.length)return;if($('clear').dataset.sure!=='1'){$('clear').dataset.sure='1';$('clear').textContent='Press again to clear';setTimeout(()=>{delete $('clear').dataset.sure;$('clear').textContent='Clear notes'},2500);return}
+  notes={};keep();closeNote();count();draw()};
+$('all').onclick=()=>shown.length&&copy(forFigma(shown),`Copied ${shown.length}. Paste in Figma.`);
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('out').hidden=true;closeNote()}});
+draw();count();
+</script></body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pixel Icon example</title>
+<style>
+body{margin:0;padding:48px 32px;background:#F0EFEB;color:#000;font:14px/20px ui-monospace,Consolas,monospace;max-width:880px}
+h2{font:inherit;margin:48px 0 16px}h2:first-child{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+button{font:inherit;color:inherit;background:none;border:0;min-height:44px;min-width:44px;padding:0 8px;cursor:pointer;display:inline-flex;gap:12px;align-items:center;justify-content:center}
+button:hover{background:#e2e0d8}button[aria-pressed=true]{background:#000;color:#F0EFEB}:focus-visible{outline:2px solid;outline-offset:2px}
+#hand{display:block;margin-bottom:24px}pre{margin:16px 0 0;white-space:pre-wrap}
+</style>
+<script src="pixel-icon.js"></script></head><body>
+<h2>The hand</h2>
+<px-hand id="hand" size="98" state="welcome" label="Assistant"></px-hand>
+<div class="row" id="states"></div>
+<pre id="code"></pre>
+<h2>Hover</h2>
+<div class="row" id="bar"></div>
+<h2>With text</h2>
+<div class="row"><button><px-icon name="download" size="21"></px-icon>Download</button><button><px-icon name="share" size="21"></px-icon>Share</button><button><px-icon name="trash" size="21"></px-icon>Delete</button></div>
+<h2>Sizes</h2>
+<div class="row"><px-icon name="calendar" size="14"></px-icon><px-icon name="calendar" size="21"></px-icon><px-icon name="calendar"></px-icon><px-icon name="calendar" size="35"></px-icon><px-icon name="calendar" size="42"></px-icon></div>
+<h2>Small waits</h2>
+<div class="row"><px-icon name="spinner" animated size="21" label="Loading"></px-icon><px-icon name="loading" size="21" label="Loading"></px-icon></div>
+<script>
+const hand=document.getElementById('hand'),states=['welcome','waiting','thinking','loading','writing','saved','done','sent','error','stopped'];
+const go=s=>{hand.setAttribute('state',s);document.getElementById('code').textContent='<px-hand state="'+s+'"></px-hand>';document.querySelectorAll('#states button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===s))};
+document.getElementById('states').innerHTML=states.map(s=>'<button>'+s+'</button>').join('');
+document.getElementById('states').onclick=e=>{if(e.target.matches('button'))go(e.target.textContent)};
+document.getElementById('bar').innerHTML=['home','search','bell','mail','calendar','edit','copy','trash','settings-gear','lock','heart','magic-wand','refresh','send'].map(n=>'<button aria-label="'+n+'"><px-icon name="'+n+'"></px-icon></button>').join('');
+go('welcome');
+</script></body></html>

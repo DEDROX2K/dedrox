@@ -1,0 +1,76 @@
+// Tried and dropped after a blind test. Do not redraw without a new idea.
+infinity: read as a checker pattern
+diamond-filled: read as a filled circle or sparkle
+pine: read as a chess pawn
+image: read as an edit button, and earlier as stairs
+flower: read as a fork
+door: read as the letter Q
+briefcase: read as a service bell, twice
+database: read as a bowl, and earlier as split rows
+flask: read as a text cursor, so that grid became text-cursor
+pill: read as a computer mouse, so that grid became mouse
+yen: read as a sprouting plant, twice
+medal: read as a horned animal, then as dungarees
+cherry: read as headphones, twice
+church: read as a pine tree, then as a sitting person. The first grid became pine
+ice-cream: read as a tornado, so that grid became tornado
+resize-horizontal: read as a dumbbell, so that grid became dumbbell
+conversation: read as overlapping shapes, then as nothing. The first grid became bring-to-front
+compare: read as a sidebar layout, twice
+layers: read as an anchor, then as copy
+call-me: read as stairs or a tilted hand
+fist-bump: read as an org chart or hands parting
+hand-write (7x7): read as a finger snap
+butterfly, palette (6x6): read worse than at 5x5, so the 5x5 versions stayed
+handshake (7x7): looked like a bat
+snap-to-grid: read as a drag outline, then as a smiling face
+laser-pointer: read as a connector, then as a magic wand
+pen-tool: read as a map pin, then as a service bell
+eyedropper: read as a pushpin, twice
+ai-translate: read as AI text (that grid became ai-text), then as nothing
+prompt-library: read as a list or code block
+sticky-stack: read as layers, so that grid became layers
+color-grade: read as grouped nodes
+schedule-send: read as connected nodes or a key
+hand-with-pen: read as a plug or guitar. hand-write covers it
+time-zone: read as overlapping shapes
+meeting-room: read as a divider
+folder-shared: read as remove folder. Solved at 7x7
+word-count: read as a crown
+space: read as a resize handle
+attachment: read as copy. context-attach is the paperclip. Solved at 7x7
+storage-full: read as a profile picture. Solved at 7x7
+yen: read as a bug, after two earlier misses as a plant
+raise-hand: read as a desk or bed. hand-raised covers it
+cherry: read as music notes, after two earlier misses as headphones
+pin-tab: read as a home folder
+handoff: read as a gantt chart
+church: read as a boot, after earlier misses as a pine tree and a person
+language: read as a star
+shortcut: read as a bottom panel
+full-preview: read as puzzle pieces, then as a focus frame
+images: read as a wallet, then as copy. Solved at 7x7
+error-badge: read as a life ring, then as dice. Solved at 7x7
+slow-motion: read as step forward, then as a rain cloud
+notification-off: read as a feather, then as a paint bucket. Solved at 7x7
+birthday: read as a robot, twice
+swipe-left: read as a slider, then as a sparkle with a hand. The swipe-hint animation covers it
+swipe-right: read as a slider, then as a sparkle with a hand
+trim: read as brackets, then as a film strip. Solved at 7x7
+knock: read as a hand holding a phone, then as motion blur. The knock-knock animation covers it
+render: read as a monitor, then as a calendar
+insert-link: read as a paperclip, then as a shuttlecock. link covers it
+away: read as user settings, then as remove user
+deadline: read as a T-shirt, then as a cat
+file-video: read as a bookmarked page, then as log out. Solved at 7x7
+file-audio: read as a page with a clock, then as refresh. Solved at 7x7
+callout: read as save, twice
+cloud-off: read as a checkered shape, then as incognito. Solved at 7x7
+keyframe: read as add row, then as a target. Solved at 7x7
+progress: read as a toggle, then as a text caret. Solved at 7x7
+wifi-off: read as a sum sign, then as an eraser. Solved at 7x7
+blur: read as a stopwatch, then as a halftone pattern
+calendar-sync: read as a date range, then as a calendar event
+recent: read as version history, so that grid became version-history
+away: at 7x7 read as rotate, then as edit user
+voice-over: read as sparkles beside text, then as switch user, twice

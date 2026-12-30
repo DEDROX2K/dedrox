@@ -1,0 +1,13 @@
+// The solid and outline rule.
+// Outline: anything you can click, open or edit. Solid: a state, a value, or a picture of a real thing.
+// Hands, objects, devices, places, nature and math are pictures, so they may be solid without being listed.
+// Every other icon with a solid area (3x3 cells or more) must be listed here, or the build stops.
+
+status: success-badge warning question-badge error-badge priority-critical priority-high priority-medium priority-low priority-chill overdue rsvp-maybe do-not-disturb shield-check panel-warning progress video-call stop-generating
+selected or on: heart-filled star-filled bookmark-filled toggle-on select-all multi-select minimap highlight
+playback: play play-circle pause-circle skip-forward skip-back stop record
+the filled part is the meaning: contrast before-after opacity upscale trim extend-image picture-in-picture background-remove context-meter chart-pie quota conflict cover-image bring-to-front send-to-back fit-to-screen guides distribute-horizontal distribute-vertical drag-row date-field fill-bucket layers
+canvas shapes: node-sparkle node-trefoil node-diamond burst
+small pictures: theme-dark theme-light celebrate unpin folder-open quote ai-video ai-agent paintbrush eyedropper breadcrumbs-home budget package hourglass flip-horizontal flip-vertical send
+a sign cut out of a solid bubble: ask quick-chat feedback
+compass map (2026-12-29): light-shadow node-event body-map

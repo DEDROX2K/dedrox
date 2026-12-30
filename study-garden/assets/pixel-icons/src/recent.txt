@@ -1,0 +1,17 @@
+// What was drawn or redrawn in the last round; the preview page highlights these. "id | why"
+icon/chevrons-up | changed
+icon/search | changed
+icon/bookmark | changed
+icon/send | changed
+icon/fast-forward | changed
+icon/rewind | changed
+icon/music | changed
+icon/cart | changed
+icon/pushpin | changed
+icon/pointer | changed
+icon/drag-handle | changed
+icon/eyedropper | changed
+icon/user | you asked: the head is cut off
+icon/book | you asked: Lazy animation - cant understand it
+icon/reply | you asked: cutoff
+icon/mic-off | you asked: some small cut off
