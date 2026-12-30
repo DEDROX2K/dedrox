@@ -91,7 +91,7 @@ async function loadGlyphs(names) {
 
 /* ── the window you look through ── */
 
-export function mount(canvas, { getState, onSay, onMeet, onDepth, sound }) {
+export function mount(canvas, { getState, onSay, onMeet, onDepth, onLift, sound }) {
   const ctx = canvas.getContext('2d');
   let map, depth = 0, pets = [], walk = [], hover = null, tick = 0, cond = 'healthy';
   const player = { x: W >> 1, y: H >> 1 };
@@ -169,7 +169,7 @@ export function mount(canvas, { getState, onSay, onMeet, onDepth, sound }) {
     }
     if (walk.length) box(walk.at(-1).x, walk.at(-1).y, INK.player);
     else if (hover && walkable(map, hover.x, hover.y)) box(hover.x, hover.y, INK.door);
-    icon('paw', player.x, player.y, INK.player, 0, walk.length && tick % 2 ? -2 : 0);
+    icon('paw', player.x, player.y, getState().settings.color || INK.player, 0, walk.length && tick % 2 ? -2 : 0);
   }
 
   /* pets come and go */
@@ -227,6 +227,7 @@ export function mount(canvas, { getState, onSay, onMeet, onDepth, sound }) {
   }
 
   function go(to) {
+    onLift?.(to > depth);
     depth = to;
     map = generate(getState(), depth, R.dayKey());
     player.x = W >> 1; player.y = H >> 1;
@@ -318,6 +319,7 @@ export function mount(canvas, { getState, onSay, onMeet, onDepth, sound }) {
       draw();
     },
     home() { centre(); draw(); },
+    player: () => ({ x: player.x * CELL - cam.x + CELL / 2, y: player.y * CELL - cam.y + CELL / 2 }),
     beat() {
       if (!ready) return;
       tick++;

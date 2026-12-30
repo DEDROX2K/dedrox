@@ -77,31 +77,4 @@ export function sky(canvas, w, h, frame) {
   g.paint(canvas);
 }
 
-/* ───────── Pals that join you as you level up ───────── */
 
-export const PALS = [
-  { id: 'berry', name: 'Berry', level: 1, rows: [
-    '......gg........', '....ggooogg.....', '...oopppppoo....', '..opppppppppo...', '.opwppppppwppo..', '.oppkppppkpppo..', '.opPpppppppPpo..', '.opppkkkkppppo..', '..oppppppppppo..', '...oppppppppo...', '....oppppppo....', '.....oo..oo.....'] },
-  { id: 'puff', name: 'Puff', level: 2, rows: [
-    '......ooo.......', '...ooowwwooo....', '..owwwwwwwwwo...', '.owwwwwwwwwwwo..', 'owwwkwwwwwkwwwo.', 'owwPwwwkwwwPwwo.', 'owwwwwwwwwwwwwo.', '.owwwwwwwwwwwo..', '..ooowwwwwooo...', '.....ooooo......'] },
-  { id: 'flit', name: 'Flit', level: 4, rows: [
-    '....o.....o.....', '...oyo...oyo....', 'oo.oyyoooyyo.oo.', 'oboyyyyyyyyyobo.', 'obbyykyyykyybbo.', 'obbyPyykyyPybbo.', 'ob.oyyyyyyyo.bo.', 'o...oyyyyyo...o.', '.....oo.oo......'] },
-  { id: 'nib', name: 'Nib', level: 6, rows: [
-    '.......s........', '......sss.......', '....oosssoo.....', '...ollllllllo...', '..olllllllllllo.', '..ollkllllklllo.', '..olPllkklllPlo.', '...ollllllllllo.', '....oolllllloo..', '......oo..oo....'] },
-];
-const PAL_INK = { o: '#3f2d8f', p: '#ff7fb0', P: '#ffaecd', g: '#7fd8a0', w: '#ffffff', k: '#2c1c6e', y: '#ffe27a', b: '#8d6cf0', l: '#c9b2ff', s: '#ffe27a' };
-
-export function pal(id, locked) {
-  const g = new Grid(16, 14);
-  const p = PALS.find(x => x.id === id);
-  g.art(0, 1, p.rows, locked ? Object.fromEntries(Object.keys(PAL_INK).map(k => [k, k === 'o' || k === 'k' ? '#a99ad8' : '#d8cdf5'])) : PAL_INK);
-  return g;
-}
-
-export function paintFavicon() {
-  const g = new Grid(14, 14);
-  g.art(0, 0, ['....oooooo....', '....oooooo....', '..oooooooooo..', '..oooooooooo..', 'oooooooooooooo', 'oooooooooooooo', '..oooooooooo..', '..oooooooooo..', '......oooo....', '......oooo....', '......oooo....', '......oooo....', '....oooooo....', '....oooooo....'], { o: '#3c9655' });
-  const c = document.createElement('canvas');
-  g.paint(c);
-  return c.toDataURL();
-}

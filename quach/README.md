@@ -30,3 +30,18 @@ Only finished focus sessions count.
 | Flowers | finished tasks |
 | Pets | milestones; click one to meet it |
 | Deeper layers | 120 and 600 focused minutes |
+
+## Motion
+
+Every move on Open-Benchroom's motion bench is in `js/fx.js`, in whole frames with nothing tweened. Reduced motion shows the finished state.
+
+| Bench | In Quach |
+|---|---|
+| F focus | brackets on the chosen task, ants when another tab changes things, crosshair on "Find me", arrow at Start after a break |
+| T transitions | sheets open out of the button, blinds between book tabs, a lift between forest floors |
+| H hover | brackets on rows, cards and the forest; an arrow in menus; ants while carrying a task to the timer |
+| N changes | add, delete, finish, move, save, wrong input, mailbox, number changes |
+| S on/off | sound and settings switches, power squares on Start, star pop, locked knock |
+| Y typing | each kind of text lands its own way |
+| G guide | three-step tour, replayed with `?` |
+| A components | menu, month, priority, colour, slider, hint, loading squares, mailbox |

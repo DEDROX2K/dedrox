@@ -88,7 +88,6 @@ main { display: grid; gap: var(--gap); padding: var(--gap); max-width: 1600px; m
 .btn.green { background: var(--mint); }
 .btn.yellow { background: var(--lemon); }
 .btn.small { height: 32px; padding: 0 12px; font-size: 13px; }
-.switch { background: none; border: 0; padding: 0; }
 
 /* forest: a window with a row above and below, like an old desktop game */
 .forest-panel { display: flex; flex-direction: column; gap: 12px; }
@@ -113,7 +112,6 @@ main { display: grid; gap: var(--gap); padding: var(--gap); max-width: 1600px; m
 #forest.dragging { --cursor: grabbing; cursor: grabbing; }
 #forest:focus-visible { outline-offset: -6px; }
 .message { margin: 0; min-height: 32px; padding: 4px 12px; border: 2px solid var(--line); border-radius: 4px; background: #fff; font: 500 13px/20px var(--mono); }
-.switch { background: none; border: 0; padding: 0; }
 
 /* study book */
 .book { display: flex; flex-direction: column; padding: 0; overflow: hidden; }

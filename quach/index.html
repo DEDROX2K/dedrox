@@ -6,21 +6,26 @@
   <title>Quach</title>
   <meta name="description" content="A pixel study tracker with a pomodoro timer. Focus, and your forest grows.">
   <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/motion.css">
   <script src="assets/pixel-icons/pixel-icon.js"></script>
 </head>
 <body>
   <canvas class="sky" id="sky" aria-hidden="true"></canvas>
 
   <header class="status">
-    <span class="brand"><px-icon name="sprout" size="21"></px-icon> Quach</span>
+    <span class="brand"><img src="assets/favicon.svg" alt="" width="32" height="32"> Quach <span class="saved" id="saved" hidden></span></span>
     <span class="clock"><span id="date"></span> <b id="ampm"></b> <span id="time"></span></span>
     <span class="meters">
       <span class="chip" id="goal"><span class="hearts" id="hearts" role="img"></span><b id="today">0/100</b><span class="word">min today</span></span>
       <span class="chip"><px-icon name="fire" size="14"></px-icon><b id="streak">0</b><span class="word">day streak</span></span>
       <span class="chip drop"><px-icon name="tree" size="14"></px-icon><b id="trees">0</b><span class="word">trees</span></span>
-      <button class="icon-btn" id="soundBtn" aria-label="Sound"><px-icon name="volume" size="14"></px-icon></button>
-      <button class="icon-btn" id="settingsBtn" aria-label="Settings"><px-icon name="settings-gear" size="14"></px-icon></button>
+      <button class="icon-btn" id="mailBtn" aria-label="Mailbox" title="Mailbox"></button>
+      <button class="icon-btn" id="helpBtn" aria-label="Show me round" title="Show me round"><px-icon name="help" size="14"></px-icon></button>
+      <button class="icon-btn" id="soundBtn" aria-label="Sound" title="Sound"><px-icon name="volume" size="14"></px-icon></button>
+      <button class="icon-btn" id="settingsBtn" aria-label="Settings" title="Settings"><px-icon name="settings-gear" size="14"></px-icon></button>
     </span>
   </header>
 
@@ -35,9 +40,9 @@
       <div class="squares" id="squares" aria-hidden="true"></div>
       <div class="now"><p class="say" id="say"></p><small class="on-task" id="onTask"></small></div>
       <div class="controls">
-        <button class="btn ghost" id="resetBtn" aria-label="Reset timer"><px-icon name="restore" size="21"></px-icon></button>
+        <button class="btn ghost" id="resetBtn" aria-label="Reset timer" title="Reset"><px-icon name="restore" size="21"></px-icon></button>
         <button class="btn big" id="startBtn"><px-icon name="play" size="21"></px-icon><span>Start</span></button>
-        <button class="btn ghost" id="skipBtn" aria-label="Skip to next"><px-icon name="skip-forward" size="21"></px-icon></button>
+        <button class="btn ghost" id="skipBtn" aria-label="Skip to next" title="Skip"><px-icon name="skip-forward" size="21"></px-icon></button>
       </div>
       <div class="setup">
         <div class="lengths" id="lengths"></div>
