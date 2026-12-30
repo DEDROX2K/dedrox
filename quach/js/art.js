@@ -98,38 +98,6 @@ export function mochi(mood = 'calm', frame = 0) {
   return g;
 }
 
-/* ───────── Chunky timer digits ───────── */
-
-const DIGITS = {
-  0: ['.###.', '##.##', '##.##', '##.##', '##.##', '##.##', '.###.'],
-  1: ['..##.', '.###.', '..##.', '..##.', '..##.', '..##.', '.####'],
-  2: ['.###.', '##.##', '...##', '..##.', '.##..', '##...', '#####'],
-  3: ['####.', '...##', '...##', '.###.', '...##', '...##', '####.'],
-  4: ['...##', '..###', '.#.##', '##.##', '#####', '...##', '...##'],
-  5: ['#####', '##...', '####.', '...##', '...##', '##.##', '.###.'],
-  6: ['.###.', '##...', '##...', '####.', '##.##', '##.##', '.###.'],
-  7: ['#####', '...##', '...##', '..##.', '.##..', '.##..', '.##..'],
-  8: ['.###.', '##.##', '##.##', '.###.', '##.##', '##.##', '.###.'],
-  9: ['.###.', '##.##', '##.##', '.####', '...##', '...##', '.###.'],
-  ':': ['..', '##', '##', '..', '##', '##', '..'],
-};
-
-// Every font pixel is 2x2, so the outline stays thinner than the strokes.
-export function digits(text) {
-  const chars = [...text];
-  const width = chars.reduce((n, c) => n + DIGITS[c][0].length * 2 + 3, 3);
-  const face = new Grid(width, 19);
-  let x = 2;
-  for (const c of chars) {
-    DIGITS[c].forEach((row, j) => [...row].forEach((ch, i) => {
-      if (ch === '#') face.rect(x + i * 2, 2 + j * 2, 2, 2, j < 2 ? '#ffffff' : j < 5 ? '#fff0f7' : '#ffd6ea');
-    }));
-    x += DIGITS[c][0].length * 2 + 3;
-  }
-  face.outline(INK);
-  return face;
-}
-
 /* ───────── The bottle that fills while you focus ───────── */
 
 export const BOTTLE_W = 100, BOTTLE_H = 156;

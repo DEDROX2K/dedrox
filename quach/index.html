@@ -6,9 +6,6 @@
   <title>Quach</title>
   <meta name="description" content="A pixel study tracker with a pomodoro timer. Focus, fill your bottle, water your trees.">
   <meta name="color-scheme" content="light">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="assets/pixel-icons/pixel-icon.js"></script>
 </head>
@@ -19,10 +16,10 @@
     <span class="brand"><px-icon name="sprout" size="21"></px-icon> Quach</span>
     <span class="clock"><span id="date"></span> <b id="ampm"></b> <span id="time"></span></span>
     <span class="meters">
-      <span class="hearts" id="hearts" role="img"></span>
-      <span class="chip" title="Day streak"><px-icon name="fire" size="14"></px-icon><b id="streak">0</b></span>
-      <span class="chip coin" title="Coins"><px-icon name="coins" size="14"></px-icon><b id="coins">0</b></span>
-      <span class="chip drop" title="Water saved up"><px-icon name="drop" size="14"></px-icon><b id="water">0</b></span>
+      <span class="chip" id="goal"><span class="hearts" id="hearts" role="img"></span><b id="today">0/100</b><span class="word">min today</span></span>
+      <span class="chip"><px-icon name="fire" size="14"></px-icon><b id="streak">0</b><span class="word">day streak</span></span>
+      <span class="chip coin"><px-icon name="coins" size="14"></px-icon><b id="coins">0</b><span class="word">coins</span></span>
+      <span class="chip drop"><px-icon name="drop" size="14"></px-icon><b id="water">0</b><span class="word">water</span></span>
       <button class="icon-btn" id="soundBtn" aria-label="Sound"><px-icon name="volume" size="14"></px-icon></button>
       <button class="icon-btn" id="settingsBtn" aria-label="Settings"><px-icon name="settings-gear" size="14"></px-icon></button>
     </span>
@@ -35,18 +32,19 @@
         <button data-mode="short">Short break</button>
         <button data-mode="long">Long break</button>
       </div>
-      <div class="timer" id="clock" role="timer"><canvas id="digits" aria-hidden="true"></canvas><span class="sr" id="clockText">25:00</span></div>
+      <div class="timer" id="clock" role="timer">25:00</div>
       <div class="squares" id="squares" aria-hidden="true"></div>
-      <div class="rounds" id="rounds"></div>
       <div class="bottle-wrap"><canvas id="bottle" aria-label="A bottle that fills with water as you focus, with Mochi floating inside"></canvas><div id="pals"></div></div>
-      <p class="say" id="say"></p>
+      <div class="now"><p class="say" id="say"></p><small class="on-task" id="onTask"></small></div>
       <div class="controls">
         <button class="btn ghost" id="resetBtn" aria-label="Reset timer"><px-icon name="restore" size="21"></px-icon></button>
         <button class="btn big" id="startBtn"><px-icon name="play" size="21"></px-icon><span>Start</span></button>
         <button class="btn ghost" id="skipBtn" aria-label="Skip to next"><px-icon name="skip-forward" size="21"></px-icon></button>
       </div>
-      <div class="lengths" id="lengths"></div>
-      <div class="subjects" id="subjects"></div>
+      <div class="setup">
+        <div class="lengths" id="lengths"></div>
+        <div class="subjects" id="subjects"></div>
+      </div>
     </section>
 
     <section class="panel garden-panel" aria-label="Your garden">
@@ -54,10 +52,12 @@
         <h2><px-icon name="tree" size="21"></px-icon> My garden</h2>
         <div class="level"><b id="levelName">Lv 1</b><span class="bar"><i id="levelBar"></i></span></div>
       </div>
-      <div class="garden" id="garden">
-        <canvas id="scene" aria-hidden="true"></canvas>
-        <div id="plots"></div>
-        <canvas id="can" class="can" aria-hidden="true" hidden></canvas>
+      <div class="garden-slot">
+        <div class="garden" id="garden">
+          <canvas id="scene" aria-hidden="true"></canvas>
+          <div id="plots"></div>
+          <canvas id="can" class="can" aria-hidden="true" hidden></canvas>
+        </div>
       </div>
       <div class="inspector" id="inspector" aria-live="polite"></div>
     </section>

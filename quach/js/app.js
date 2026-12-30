@@ -69,7 +69,14 @@ const running = () => !!S.timer.endAt;
 
 function setMode(mode) {
   S.timer = { mode, endAt: null, left: null, minutes: null };
-  save(); renderTimer();
+  save(); renderTimer(); renderInspector();
+}
+// Leaving a focus session loses it, so ask first.
+let after = null;
+function leave(then) {
+  if (S.timer.mode !== 'focus' || (!running() && S.timer.left == null)) return then();
+  after = then;
+  openSheet('<h2>Stop this session?</h2><div>Only finished sessions give water, so this one will not count.</div><div class="row"><button class="btn" data-leave>Stop session</button><button class="btn ghost" data-close>Keep going</button></div>');
 }
 function startPause() {
   if (running()) {
@@ -79,7 +86,7 @@ function startPause() {
     S.timer.endAt = Date.now() + left(); S.timer.left = null; play('accept');
     if (self.Notification?.permission === 'default') Notification.requestPermission();
   }
-  save(); renderTimer();
+  save(); renderTimer(); renderInspector();
 }
 function finish() {
   const { mode, endAt } = S.timer;
@@ -96,7 +103,7 @@ function finish() {
     notify('Focus done', `+${got.water} water for your trees`);
   } else {
     S.timer = { mode: 'focus', endAt: null, left: null, minutes: null };
-    play('notify'); toast('Break is over. Ready when you are', 'timer'); notify('Break over', 'Time to focus');
+    play('notify'); toast('Break is over, ready when you are', 'timer'); notify('Break over', 'Time to focus');
   }
   save(); renderAll();
 }
@@ -107,7 +114,7 @@ function notify(title, body) {
 function renderTimer() {
   const ms = left(), secs = Math.ceil(ms / 1000);
   const text = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
-  if ($('clockText').textContent !== text || !$('digits').dataset.done) { A.digits(text).paint($('digits')); $('digits').dataset.done = 1; $('clockText').textContent = text; }
+  if ($('clock').textContent !== text) $('clock').textContent = text;
   document.title = running() ? `${text} · ${S.timer.mode === 'focus' ? 'Focus' : 'Break'}` : 'Quach';
   const started = running() || S.timer.left != null;
   const state = running() ? 'pause' : started ? 'resume' : 'start';
@@ -117,11 +124,14 @@ function renderTimer() {
   }
   document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-selected', b.dataset.mode === S.timer.mode));
   const done = S.round % 4 || (S.timer.mode === 'long' ? 4 : 0);
-  $('rounds').innerHTML = [0, 1, 2, 3].map(i => icon(i < done ? 'heart-filled' : 'heart')).join('');
+  const rounds = S.timer.mode === 'focus' ? `Session ${S.round % 4 + 1} of 4` : `${done || 4} of 4 done`;
+  const task = S.tasks.find(t => t.id === S.activeTask && !t.done);
+  const onTask = `${rounds} · ${task ? task.text : S.subject}`;
+  if ($('onTask').textContent !== onTask) $('onTask').textContent = onTask;
   const line = S.timer.mode !== 'focus'
-    ? (running() ? 'Stretch, sip some water, look far away ♡' : 'A little break is waiting')
-    : running() ? 'Mochi is studying with you… the bottle is filling!'
-    : started ? 'Paused. Mochi is keeping your page.'
+    ? (running() ? 'Stretch, sip some water, look away' : 'A short break is ready')
+    : running() ? 'Mochi is studying with you'
+    : started ? 'Paused, your page is kept'
     : `Finish it to earn ${S.settings.focus} water`;
   say($('say'), line);
   drawSquares();
@@ -140,8 +150,8 @@ function drawBottle() {
 // Benchroom's squares: they fill as the time goes, and now and then one blinks.
 function drawSquares() {
   const box = $('squares');
-  if (!box.children.length) box.innerHTML = '<i></i>'.repeat(40);
-  const on = Math.floor((1 - left() / total()) * 40);
+  if (!box.children.length) box.innerHTML = '<i></i>'.repeat(20);
+  const on = Math.floor((1 - left() / total()) * 20);
   [...box.children].forEach((sq, i) => {
     sq.className = i < on ? 'on' : i === on && running() && frame % 8 < 4 ? 'next' : '';
   });
@@ -161,7 +171,7 @@ addEventListener('resize', drawSky);
 function renderChoices() {
   $('lengths').innerHTML = [15, 25, 45, 60].map(m => `<button data-len="${m}" aria-pressed="${S.settings.focus === m}">${m} min</button>`).join('');
   $('subjects').innerHTML = S.subjects.map(s => `<button data-subject="${esc(s)}" aria-pressed="${S.subject === s}">${esc(s)}</button>`).join('')
-    + '<button data-subject-add aria-label="Add subject">+</button>';
+    + '<button data-subject-add>+ Add</button>';
 }
 
 /* ── garden ── */
@@ -203,7 +213,8 @@ function renderInspector() {
     const hint = stage < 4 ? `${R.toNext(t)} water until ${R.STAGES[stage + 1].toLowerCase()}` : ready > 0 ? `Your ${sp.fruit} are ready!` : `${R.toNext(t)} water until new ${sp.fruit}`;
     html = `<div class="who"><h3>${sp.name} · ${R.STAGES[stage]}</h3><small>${hint}</small><span class="bar"><i style="width:${Math.round((ready > 0 ? 1 : R.progress(t)) * 100)}%"></i></span></div>`
       + (ready > 0 ? `<button class="btn yellow" data-act="harvest">${icon('gift', 21)} Harvest · ${ready * sp.pay}</button>` : '')
-      + `<button class="btn blue" data-act="water" ${S.water <= 0 ? 'disabled' : ''}>${icon('drop', 21)} ${S.water > 0 ? `Water · ${Math.min(S.water, R.toNext(t))}` : 'Focus to earn water'}</button>`;
+      + (S.water > 0 ? `<button class="btn blue" data-act="water">${icon('drop', 21)} Water · ${Math.min(S.water, R.toNext(t))}</button>`
+        : running() ? '' : `<button class="btn blue" data-go-focus>${icon('play', 21)} ${S.timer.left != null ? 'Resume' : 'Start'} to earn water</button>`);
   }
   $('inspector').innerHTML = html;
   paintSprites($('inspector'));
@@ -225,13 +236,13 @@ function act(name) {
     $('can').hidden = false;
     pouring = { ticks: 14 };
     play('drop');
-    if (out.grew) { toast(`It grew into a ${R.STAGES[out.stage].toLowerCase()}!`, 'sprout'); burstAt($('can'), 50); setTimeout(() => play('achievement'), 500); }
+    if (out.grew) { toast(`It grew into a ${R.STAGES[out.stage].toLowerCase()}`, 'sprout'); burstAt($('can'), 50); setTimeout(() => play('achievement'), 500); }
     badges();
   } else if (name === 'harvest') {
     const coins = R.harvest(S, i);
     if (coins) { play('success'); toast(`Harvested +${coins} coins`, 'coins'); burstAt($('inspector'), 45); }
   } else if (name === 'unlock') {
-    if (R.unlockPlot(S, i)) { play('unlock'); toast('New patch of meadow!', 'unlock'); }
+    if (R.unlockPlot(S, i)) { play('unlock'); toast('New patch of meadow', 'unlock'); }
   }
   save(); renderAll();
 }
@@ -245,9 +256,9 @@ function renderStatus() {
   const today = R.dayKey();
   const mins = R.minutesOn(S, today);
   const hearts = Math.min(3, Math.floor(mins / S.settings.goal * 3));
-  $('hearts').innerHTML = [0, 1, 2].map(i => icon(i < hearts ? 'heart-filled' : 'heart', 21)).join('');
+  $('hearts').innerHTML = [0, 1, 2].map(i => icon(i < hearts ? 'heart-filled' : 'heart', 14)).join('');
   $('hearts').setAttribute('aria-label', `Daily goal: ${mins} of ${S.settings.goal} minutes`);
-  $('hearts').title = `Daily goal: ${mins} / ${S.settings.goal} min`;
+  $('today').textContent = `${mins}/${S.settings.goal}`;
   $('streak').textContent = R.streak(S, today);
   $('coins').textContent = S.coins;
   $('water').textContent = S.water;
@@ -275,8 +286,8 @@ const views = {
             <button class="grow" data-focus-task="${t.id}">${esc(t.text)}</button>
             ${t.pomos ? `<span class="chip" title="Sessions spent">${icon('timer')}${t.pomos}</span>` : ''}
             <button class="quiet" data-del="${t.id}" aria-label="Delete task">${icon('trash')}</button></li>`).join('')}</ul>
-           <div class="empty"><small>Tap a task to count your sessions on it.</small></div>`
-        : `<div class="empty"><canvas data-mochi="calm"></canvas>No tasks yet.<br>Write one tiny thing to start.</div>`);
+           <small class="note">Tap a task to count sessions on it</small>`
+        : `<div class="empty"><canvas data-mochi="calm"></canvas>No tasks yet<br>Write one small thing to start</div>`);
   },
   journal() {
     const today = R.dayKey();
@@ -300,7 +311,7 @@ const views = {
       <div class="week">${week.map((d, i) => `<div class="${d === today ? 'today' : ''}"><span>${mins[i] || ''}</span><i style="height:${mins[i] / max * 90}px"></i><span>${new Date(d + 'T12:00').toLocaleDateString('en', { weekday: 'narrow' })}</span></div>`).join('')}</div>
       <h3>Last 12 weeks</h3><div class="heat">${heat}</div>
       <h3>By subject</h3>
-      ${top.length ? top.map(([s, m]) => `<div class="meter"><span>${esc(s)}</span><span class="bar"><i style="width:${m / top[0][1] * 100}%"></i></span><span>${hm(m)}</span></div>`).join('') : '<div class="empty">Finish a session and it shows here.</div>'}
+      ${top.length ? top.map(([s, m]) => `<div class="meter"><span>${esc(s)}</span><span class="bar"><i style="width:${m / top[0][1] * 100}%"></i></span><span>${hm(m)}</span></div>`).join('') : '<div class="empty">Finish a session and it shows here</div>'}
       ${S.sessions.length ? `<h3>Recent</h3><ul class="list">${S.sessions.slice(-6).reverse().map(x => `<li>${icon('drop')}<span class="grow">${esc(x.subject)} · ${x.minutes} min</span><small>${new Date(x.at).toLocaleString('en', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</small></li>`).join('')}</ul>` : ''}`;
   },
   quests() {
@@ -315,9 +326,9 @@ const views = {
   },
   shop() {
     return `<h3>Seeds</h3>${Object.entries(R.SPECIES).map(([id, s]) => `<div class="item"><canvas data-tree="${id}" data-stage="4"></canvas>
-        <span class="grow">${s.name}<small>${s.need[4]} water to bloom · gives ${s.pay} coins</small><small>You have ${S.seeds[id] || 0}</small></span>
+        <span class="grow"><b>${s.name}</b><small>${s.need[4]} water, pays ${s.pay}</small><small>Owned ${S.seeds[id] || 0}</small></span>
         <button class="btn yellow small" data-seed="${id}" ${S.coins < (s.price || 15) ? 'disabled' : ''}>${icon('coins')} ${s.price || 15}</button></div>`).join('')}
-      <h3>Decorations</h3>${Object.entries(R.DECOR).map(([id, d]) => `<div class="item"><span class="grow">${d.name}</span>
+      <h3>Decorations</h3>${Object.entries(R.DECOR).map(([id, d]) => `<div class="item"><span class="grow"><b>${d.name}</b></span>
         <button class="btn ${S.decor[id] ? 'green' : 'yellow'} small" data-decor="${id}" ${S.decor[id] || S.coins < d.price ? 'disabled' : ''}>${S.decor[id] ? `${icon('check')} Placed` : `${icon('coins')} ${d.price}`}</button></div>`).join('')}`;
   },
 };
@@ -348,7 +359,7 @@ function openSheet(html) {
 const closeSheet = () => { $('modal').hidden = true; };
 
 function celebrate(minutes, got) {
-  openSheet(`<h2 style="justify-content:center">You did it!</h2>
+  openSheet(`<h2 style="justify-content:center">Session done</h2>
     <canvas data-mochi="happy"></canvas>
     <div><px-hand state="done" size="48"></px-hand></div>
     <div>${minutes} minutes of focus</div>
@@ -384,12 +395,14 @@ document.addEventListener('click', e => {
   if (!b) { if (e.target === $('modal')) closeSheet(); return; }
   const d = b.dataset;
   if (b.id === 'startBtn') startPause();
-  else if (b.id === 'resetBtn') { setMode(S.timer.mode); }
-  else if (b.id === 'skipBtn') setMode(S.timer.mode === 'focus' ? 'short' : 'focus');
+  else if (b.id === 'resetBtn') leave(() => setMode(S.timer.mode));
+  else if (b.id === 'skipBtn') leave(() => setMode(S.timer.mode === 'focus' ? 'short' : 'focus'));
+  else if (d.leave !== undefined) { closeSheet(); after?.(); }
+  else if (d.goFocus !== undefined) { if (S.timer.mode !== 'focus') setMode('focus'); startPause(); }
   else if (b.id === 'soundBtn') { setSound(!soundOn()); renderStatus(); }
   else if (b.classList.contains('switch')) { const v = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', v); b.innerHTML = icon(v ? 'toggle-on' : 'toggle-off', 35); play('toggle'); }
   else if (b.id === 'settingsBtn') settings();
-  else if (d.mode) setMode(d.mode);
+  else if (d.mode) { if (d.mode !== S.timer.mode) leave(() => setMode(d.mode)); }
   else if (d.len) {
     if ((running() || S.timer.left != null) && S.timer.mode === 'focus') { toast('Reset the timer to change its length', 'timer'); play('warning'); return; }
     S.settings.focus = +d.len; setMode('focus'); renderChoices();
@@ -412,7 +425,7 @@ document.addEventListener('click', e => {
   else if (d.seed) { if (R.buySeed(S, d.seed)) { play('add'); toast(`${R.SPECIES[d.seed].name} seed is yours`, 'bag'); save(); renderAll(); } }
   else if (d.decor) { if (R.buyDecor(S, d.decor)) { play('add'); toast(`${R.DECOR[d.decor].name} added to your garden`, 'sparkles'); save(); renderAll(); } }
   else if (d.close !== undefined) closeSheet();
-  else if (d.goWater !== undefined) { closeSheet(); $('garden').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  else if (d.goWater !== undefined) { closeSheet(); if (!S.plots[selected].tree) selected = Math.max(0, S.plots.findIndex(p => p.tree)); renderPlots(); renderInspector(); $('garden').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   else if (d.export !== undefined) {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' }));
